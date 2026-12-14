@@ -40,24 +40,18 @@ C# doesn't run a file — it runs a **project**: a folder with a `.csproj` in it
 
 1. **VS Code → File → Open Folder → `dotnet-db-coursework`** — the top of your repo. **You open this folder once, and it's the only folder you ever open, all sixteen weeks.**
 2. Open the integrated terminal (`` Ctrl+` ``). It stands at the top of your repo — which is where every command in this course runs, `git` included.
-3. Make projects with `-o` ("output"), naming the week and the project in one path — it creates both folders as needed:
-
-```bash
-dotnet new console -o week-01/Haldane
-```
-
-That leaves you with `week-01/Haldane/`, containing:
+3. Each week's projects arrive ready-made, in a `week-NN` folder you copy in from the starters clone. Tonight's lab is the project in `week-01/Lab/`, and it contains:
 
 | | |
 |---|---|
-| `Program.cs` | your code |
-| `Haldane.csproj` | the project file: what version of .NET, what packages |
-| `obj/`, `bin/` | build machinery and the compiled program. **You never edit these**, and [your `.gitignore` keeps them out of your repo](#the-gitignore-written-before-your-first-commit) from the very first commit |
+| `Program.cs`, `Broadcast.cs` | the code |
+| `Lab.csproj` | the project file: what version of .NET, what packages |
+| `obj/`, `bin/` | build machinery and the compiled program, made the first time you build. **You never edit these**, and [your `.gitignore` keeps them out of your repo](#the-gitignore-written-before-your-first-commit) from the very first commit |
 
-And you run it **without moving** — same terminal, naming the week-qualified project:
+And you run it **without moving** — same terminal, naming the week and then the project:
 
 ```bash
-dotnet run --project week-01/Haldane
+dotnet run --project week-01/Lab
 ```
 
 ⚠️ **Stay at the top, and put the week in front of every project name.** That one habit removes the most common error of the whole course — and it means any command from any week works from the one place your terminal always is.
@@ -101,7 +95,7 @@ Forgetting the week prefix is the single most common way to get `MSB1003: Specif
 > **There's no `.sln` anywhere in this course, and you don't need one.** A solution file is a list of projects; it wouldn't change any of the above. You point `dotnet` at the project you mean, which is one less thing to keep in sync.
 
 > [!NOTE]
-> **If your last course used full Visual Studio**, this is the same thing without the IDE doing it for you. `dotnet new` is *File → New Project*, `dotnet run` is the green triangle, and the `.csproj` is the thing the Solution Explorer was showing you. There's no `.sln` in this course and you won't miss it.
+> **If your last course used full Visual Studio**, this is the same thing without the IDE doing it for you. `dotnet new console -o SomeFolder` is *File → New Project* (you run it yourself in week 4, for your own project), `dotnet run` is the green triangle, and the `.csproj` is the thing the Solution Explorer was showing you. There's no `.sln` in this course and you won't miss it.
 
 ---
 
@@ -120,13 +114,13 @@ The four types you need this week:
 | Type | Holds | Example |
 |---|---|---|
 | `int` | a whole number | `12`, `-40`, `0` |
-| `double` | a number with a decimal part | `-41.5`, `3.0`, `0.25` |
-| `string` | text | `"Haldane"` |
+| `double` | a number with a decimal part | `88.1`, `3.0`, `0.25` |
+| `string` | text | `"The Owl"` |
 | `bool` | true or false | `true`, `false` |
 
 ```csharp
-int personnelOnStation = 12;
-personnelOnStation = "twelve";   // does not compile. Not "crashes" — does not compile.
+int songsQueued = 8;
+songsQueued = "eight";   // does not compile. Not "crashes" — does not compile.
 ```
 
 **Naming:** `camelCase` for variables, `PascalCase` for methods and classes. `var` means "work the type out from what I'm assigning" — the variable still has exactly one type forever, you just didn't type it out.
@@ -139,16 +133,16 @@ personnelOnStation = "twelve";   // does not compile. Not "crashes" — does not
 ## Putting values into text
 
 ```csharp
-Console.WriteLine($"On station: {personnelOnStation}");
+Console.WriteLine($"Songs queued:  {songsQueued}");
 ```
 
 **The `$` goes before the opening quote**, and anything in `{ }` gets evaluated and dropped in. You can put a whole expression in there, including a method call:
 
 ```csharp
-Console.WriteLine($"That's {Conditions.Fahrenheit(temperatureC)} F.");
+Console.WriteLine($"Fills the hour: {Playlist.FillsTheHour(minutesOfMusic)}");
 ```
 
-Forget the `$` and you get the literal text `On station: {personnelOnStation}` — which is a good first thing to check when your output looks like your source code.
+Forget the `$` and you get the literal text `Songs queued:  {songsQueued}` — which is a good first thing to check when your output looks like your source code.
 
 ---
 
@@ -183,14 +177,14 @@ Those are very different promises, and the gap between them is enormous. `int / 
 ⚠️ **This is the one habit that will silently give you a wrong answer this week**, and it is worth reading even though you've divided numbers in C# before — most people meet this once, fix it by trial and error, and never get told what actually happened.
 
 ```csharp
-int fuelLiters = 4300;
-int burnPerHour = 800;
+int minutesOfMusic = 43;
+int songsQueued = 8;
 
-double hoursOfFuel = fuelLiters / burnPerHour;
-Console.WriteLine($"Generator fuel: {hoursOfFuel} hours remaining.");
+double minutesPerSong = minutesOfMusic / songsQueued;
+Console.WriteLine($"That's {minutesPerSong} minutes a song.");
 ```
 
-That prints **5**. The right answer is **5.375**. There is no error, no warning, and no squiggle in the editor.
+That prints **5**. The right answer is **5.375** — eight songs at five minutes each is 40 minutes, and there are 43 minutes of music. There is no error, no warning, and no squiggle in the editor.
 
 **In C#, whole ÷ whole = whole** — the remainder is thrown away immediately, with no announcement:
 
@@ -212,7 +206,7 @@ double perHour = 60;      // make the VARIABLE a double, then divide
 minutes / perHour
 ```
 
-The lab's check 4 is this exact trap. So is the generator fuel above.
+The lab's check 4 is this exact trap. So is the minutes-a-song line above.
 
 ---
 

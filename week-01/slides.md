@@ -27,49 +27,29 @@ style: |
 
 # Week 1 — Setup and First Contact
 
-.NET Database Development · Week 1 of 16
+**Setup night, and two ideas your first C# course didn't have room for**
+
+- Check your machine has what this course needs
+- A program that builds clean and prints the wrong answer
+- Where your code has to live so a test can reach it
+- Git and GitHub: how your work is handed in
+- **Your lab:** put KDXR 88.1 on the air
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the one idea' -->
+<!-- _footer: '🖥️ Demo §1 · welcome' -->
 
 ## Sixteen weeks, one idea
 
-**In memory** — it dies when the program stops.
+**In memory** — gone when the program stops.
 
-**In a file** — it survives. Asking questions of it hurts.
+**In a file** — it survives. Asking it questions is hard.
 
 **In a database** — both problems, solved.
 
 <br>
 
-You'll feel the first one in **week 3**.
-
----
-
-<!-- _footer: '🖥️ Demo §1 · tonight' -->
-
-## Tonight
-
-0. The paperwork — syllabus, Canvas, how grading works
-1. Toolchain check — four commands
-2. What `dotnet new console` actually made
-3. **Where your code has to live**
-4. Your work, on GitHub
-
----
-
-<!-- _footer: '🖥️ Demo §1 · you already write C#' -->
-
-## You already write C#
-
-So this is **not** a second tour of the syntax.
-
-<br>
-
-It's the part your last course didn't have room for:
-
-code a **machine can test**, git, collections, a database.
+You'll meet the first one in **week 3**.
 
 ---
 
@@ -87,287 +67,78 @@ Plus the **C#** extension in VS Code.
 
 <br>
 
-Missing one? We install it now. **Everyone** does GitHub.
+**Open the setup guide.** Run the checks at the top.
+
+Read a section only if its check failed.
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · two commands' -->
-
-## Two commands
-
-**Open Folder** → `dotnet-db-coursework` — **once, all semester:**
-
-```bash
-dotnet new console -o week-01/Haldane
-dotnet run --project week-01/Haldane
-```
-
-<br>
-
-Your terminal never leaves that folder.
-
-**Name the week, then the project.**
-
----
-
-<!-- _footer: '🖥️ Demo §3 · what it made' -->
-
-## What dotnet new made
-
-| | |
-|---|---|
-| `Program.cs` | your code |
-| `Haldane.csproj` | what to build |
-| `bin/` `obj/` | machinery — never edit |
-
-<br>
-
-A `.gitignore` keeps those last two out — **before your first commit.**
-
----
-
-<!-- _footer: '🖥️ Demo §3 · the whole file' -->
-
-## Program.cs is the whole file
-
-```csharp
-Console.WriteLine("Haldane Station");
-```
-
-<br>
-
-No class, no `Main` — statements run top to bottom.
-
-**This file is where the program starts.** Remember that in an hour.
-
-<br>
-
-Seen `static void Main`? Still works. This is the short spelling.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · a declared type' -->
-
-## Variables have types
-
-```csharp
-int personnelOnStation = 12;
-
-personnelOnStation = "twelve";   // not today
-```
-
-<br>
-
-That word at the front isn't decoration.
-
-It's a **promise the compiler will hold you to.**
-
----
-
-<!-- _footer: '🖥️ Demo §4 · the four types' -->
-
-## The four types
-
-| | |
-|---|---|
-| `int` | a whole number — `12` |
-| `double` | has a decimal part — `-41.5` |
-| `string` | text — `"Haldane"` |
-| `bool` | `true` / `false` |
-
----
-
-<!-- _footer: '🖥️ Demo §4 · putting values into text' -->
-
-## Putting values into text
-
-```csharp
-Console.WriteLine($"On station: {personnelOnStation}");
-```
-
-<br>
-
-Anything in `{ }` gets evaluated — including a method call.
-
-<br>
-
-Lose the `$` and your output looks like your source.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · the warm-up' -->
-
-## The build failed
-
-```
-Program.cs(13,26): error CS0029:
-Cannot implicitly convert 'string' to 'int'
-```
-
-<br>
-
-You've seen this. **Now read it properly.**
-
----
-
-<!-- _footer: '🖥️ Demo §5 · reading an error' -->
-
-## Reading an error
-
-```
-Program.cs(13,26): error CS0029: ...
-```
-
-<br>
-
-**Which file** · **line 13, character 26** · **what's wrong**
-
-<br>
-
-`CS0029` is searchable. Every C# error has a code.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · the limit' -->
+<!-- _footer: '🖥️ Demo §4 · a wrong answer with no message' -->
 
 ## What the compiler cannot catch
 
 ```csharp
-int fuelLiters = 4300;
-int burnPerHour = 800;
+int minutesOfMusic = 43;
+int songsQueued = 8;
 
-double hours = fuelLiters / burnPerHour;   // 5
+double minutesPerSong = minutesOfMusic / songsQueued;   // 5
 ```
 
 <br>
 
-The answer is **5.375**. No error. No warning. Nothing.
+The answer is **5.375**. No error. No warning.
 
-**It checks your types. Not your program.**
-
----
-
-<!-- _footer: '🖥️ Demo §6 · a method' -->
-
-## The words in front of a method
-
-```csharp
-public static string SignOn(string djName)
-```
-
-<br>
-
-`public` — the checks can reach it
-
-`static` — no object needed first
-
-`string` — **what comes back**
+**The compiler checks your types. It does not check your answer.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §6 · two words owed' -->
-
-## What nobody told you yet
-
-**`public` / `private`** — why a class hides anything.
-
-→ **week 4**
-
-<br>
-
-**`static`** — what it is actually doing.
-
-→ **week 5**
-
-<br>
-
-Tonight: it's the shape you type.
-
----
-
-<!-- _footer: '🖥️ Demo §6 · two files, two jobs' -->
+<!-- _footer: '🖥️ Demo §5 · the part that has to be right' -->
 
 ## Two files, two jobs
 
-**`Program.cs`** — what a human sees.
+**`Program.cs`** — what a person sees. It asks and it prints.
 
-**The class** — what has to be **right**.
-
-<br>
-
-Nothing can call into `Program.cs`. Not the checks. Not you.
+**A class** — the rules. The part that has to be **right**.
 
 <br>
 
-If your logic lives in `Program.cs` — that's tonight.
+A test can call a `public` method on a class.
+
+A test **cannot** call anything in `Program.cs`.
+
+<br>
+
+So the rules go in a class.
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · four commands' -->
+<!-- _footer: '🖥️ Demo §6 · a repository, and what is in it' -->
 
 ## Four commands
 
 ```bash
-git init
-git add .
-git commit -m "Week 1: station sign-on"
-git push
+git init                           # start the history
+git add .                          # choose what goes in the next save
+git commit -m "Week 1: lab"        # make the save
+git push                           # send your saves to GitHub
 ```
 
-**Plus four lines of `.gitignore`, before the `add`** —
+**Before the first `add`: four lines of `.gitignore`** —
 
-so the repo only ever holds what you wrote.
-
-Your terminal already stands where git lives: `dotnet-db-coursework`.
+so the repository only holds what a person wrote.
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · your repo' -->
+<!-- _footer: '🖥️ Demo §7 · wrap' -->
 
-## Your repo for the whole term
+## Tonight, three things
 
-**`dotnet-db-coursework`** · **private** · one folder per week
+**The compiler** checks your types — **not your answers.**
 
-<br>
+**Your rules** go in a class, where a test can call them.
 
-Add **jgrissom** as a collaborator —
-
-that's how I read it, and it's **3 points**.
+**Your work** is on GitHub, with nothing the compiler wrote.
 
 <br>
 
-Week 4 adds a second, **public** repo. That one's yours.
-
----
-
-<!-- _footer: '🖥️ Demo §8 · hand off' -->
-
-## Lab: KDXR signs on
-
-**KDXR 88.1 "The Owl"** — the overnight desk.
-
-Four methods in `Broadcast.cs`.
-
-```bash
-dotnet test week-01/Lab.Checks
-```
-
-**1 / 5 green** out of the box.
-
-**⏱️ 45 minutes · target tonight: 1–5 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §9 · one picture' -->
-
-## Tonight, in one picture
-
-**The compiler** checks your types — **not your program.**
-
-**Your logic** lives where a test can reach it.
-
-**Your work** is on GitHub.
-
-<br>
-
-Week 3: you type in three records, quit, and start again.
+**Homework:** a station of your own. Its Part 2 is the git you just did.

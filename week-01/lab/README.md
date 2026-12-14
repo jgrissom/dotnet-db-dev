@@ -2,16 +2,16 @@
 
 It's 11:58 PM and you're the overnight desk at **KDXR 88.1, "The Owl."** The sign-on sequence runs off this terminal, the way it has since 1987, and four of its five pieces are missing.
 
-**Time:** ~50 minutes in class — **in-class target: all five green.**
+**In class this lab comes in five blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five green.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
 > **The C# here is not the hard part, and you'll know that within five minutes.** What's new is the loop: run the checks, read what they say, change one thing, run them again. That loop is how every week of this course works, and it's what you're actually practising tonight.
 
 ## Setup
 
-Three steps, all from the **one VS Code window you'll keep all semester** — open on `dotnet-db-coursework`, the top of your repo, exactly as the demo left it.
+Three steps, all from the **one VS Code window you'll keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
 
-**1. Open your coursework window.** VS Code → **File → Open Folder → `dotnet-db-coursework` → Open** — the empty folder you made during [setup](../setup-guide.md#then-make-the-folder-that-repo-will-hold). If it's already open from the demo, you're done with this step. **This is the only folder you will ever open, all sixteen weeks.**
+**1. Open your coursework window.** VS Code → **File → Open Folder → `dotnet-db-coursework` → Open** — the empty folder you made during [setup](../setup-guide.md#then-make-the-folder-that-repo-will-hold). If it's already open, you're done with this step. **This is the only folder you will ever open, all sixteen weeks.**
 
 > [!NOTE]
 > **No `dotnet-db-coursework` folder?** Make it now: File → Open Folder → *New Folder* → name it `dotnet-db-coursework` → Open. It starts empty; the next two steps fill it.
@@ -59,7 +59,7 @@ dotnet-db-coursework/      ← your VS Code window, all semester
 
 You're copying *out* of the clone and working on the copy — never inside the clone itself, or next week's `git pull` fights your edits. Your lab work isn't graded, but it's the worked example your homework is built on, so it lives in your repo where you can find it.
 
-**Then run the checks** — from the terminal (`` Ctrl+` ``), naming the week, exactly like the demo:
+**Then run the checks** — from the terminal (`` Ctrl+` ``), naming the week:
 
 ```bash
 dotnet test week-01/Lab.Checks
@@ -82,7 +82,8 @@ dotnet test week-01/Lab.Checks
 | File | What you do to it |
 |---|---|
 | `week-01/Lab/Broadcast.cs` | **everything.** Four methods to fill in |
-| `week-01/Lab/Program.cs` | read it, don't change it — it's what a human sees |
+| `week-01/Lab/Program.cs` | read it, don't change it — it's what a human sees. **Your instructor adds to it during the demo**, and you copy the new version in at the start of Tasks 2, 4 and 5 |
+| `week-01/Lab/Playlist.cs` | **your instructor's.** It isn't in the starter — you copy it in at Task 5 (at Task 2, if you're working at home). You never write in it |
 | `week-01/Lab.Checks/` | **never edit.** It's how you know you're done |
 | `week-01/Homework/`, `Homework.Checks/` | tonight: nothing. They're the homework's starting point |
 
@@ -131,9 +132,43 @@ dotnet test week-01/Lab.Checks
 
 **1 / 5.**
 
+> [!NOTE]
+> **In class, stop here.** Task 2 comes after the next part of the demo. Working at home? Carry straight on.
+
 ### Task 2 in full
 
 **Check:** `Check2_TheSignOnGreetsTheDj`
+
+**First, bring in your instructor's code.** Pull the starters clone, then copy the file in:
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+```bash
+cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
+```
+
+**Working at home?** Then `Program.cs` is the finished one from the end of class, and it calls a second file. Copy that one too:
+
+```bash
+cp ../dotnet-db-starters/demo/week-01/Playlist.cs week-01/Lab/
+```
+
+In class, skip that line. The file doesn't exist until Task 5.
+
+Then rebuild, so the desk picks the new code up:
+
+```bash
+dotnet build week-01/Lab --no-incremental
+```
+
+Run the desk and you'll see your instructor's lines about tonight's music under your own. **Those lines are your instructor's, not a task.** Open `week-01/Lab/Program.cs` and scroll to the bottom to read the code behind them.
+
+> [!CAUTION]
+> **The copy replaces `Program.cs`.** That's fine tonight, because you haven't changed it. If you ever do, a later copy takes your changes away without asking.
+
+**Now your part.** Open `week-01/Lab/Broadcast.cs` and find `SignOn`.
 
 Return the line the DJ sees when their shift starts. It has to contain **the station's call sign** and **the DJ's name**.
 
@@ -198,9 +233,43 @@ dotnet test week-01/Lab.Checks
 
 **3 / 5.**
 
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public static int MinutesUntilSunrise(int hour, int minute)
+{
+    int nowInMinutes = (hour * 60) + minute;
+    return 360 - nowInMinutes;
+}
+```
+
+</details>
+
+> [!NOTE]
+> **In class, stop here.** Task 4 comes after the next part of the demo. Finished early? Try the sunrise item under [🚀 Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
+
 ### Task 4 in full
 
 **Check:** `Check4_TheHoursIncludeThePartHours`
+
+**First, bring in your instructor's code.** Pull the starters clone, then copy the file in:
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+```bash
+cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
+```
+
+Then rebuild, so the desk picks the new code up:
+
+```bash
+dotnet build week-01/Lab --no-incremental
+```
+
+Your desk now prints `That's 5.375 minutes a song.` That's the line your instructor just fixed. **Now the same mistake is waiting in your own method.**
 
 Given minutes already broadcast, return how many **hours** that is — including the part hours.
 
@@ -225,10 +294,10 @@ Given minutes already broadcast, return how many **hours** that is — including
 
 The remainder is gone before the `double` ever gets involved — silently, every time. It's the most common silent wrong answer in early C#, which is why it's a whole check.
 
-Run it again:
-
 > [!TIP]
 > **Stuck? Write what you can, then run the checks and *read* check 4.** It doesn't just say you're wrong — it names the call it made, what came back, and the one character that makes the difference. **It says something different depending on how far you've got**, so run it again after each change.
+
+Run the desk:
 
 ```bash
 dotnet run --project week-01/Lab
@@ -244,9 +313,34 @@ dotnet test week-01/Lab.Checks
 
 **4 / 5.**
 
+> [!NOTE]
+> **In class, stop here.** Task 5 comes after the next part of the demo. Working at home? Carry straight on.
+
 ### Task 5 in full
 
 **Check:** `Check5_TheOwlKnowsWhenItsLate`
+
+**First, bring in your instructor's code.** Pull the starters clone, then copy two files in:
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+```bash
+cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
+```
+
+```bash
+cp ../dotnet-db-starters/demo/week-01/Playlist.cs week-01/Lab/
+```
+
+Then rebuild, so the desk picks the new code up:
+
+```bash
+dotnet build week-01/Lab --no-incremental
+```
+
+`Playlist.cs` is new: it's the class your instructor just moved the minutes-a-song rule into, and `Program.cs` now calls it. (Working at home, you copied both at Task 2. Copying them again changes nothing.) **Open `week-01/Lab/Playlist.cs` and read `FillsTheHour`** — it answers a yes or no question and hands back a `bool`, which is what your Task 5 method does too.
 
 The overnight block runs **22:00 through 05:59**. Return `true` when the hour you're given (0–23) is inside it.
 
@@ -255,11 +349,16 @@ The overnight block runs **22:00 through 05:59**. Return `true` when the hour yo
 6, 9, 12, 17, 21     →  false
 ```
 
-The block **wraps past midnight**, which makes this more interesting than it looks — an hour counts if it's late enough **or** early enough. Write it yourself before you look:
+The block **wraps past midnight**, which makes this more interesting than it looks — an hour counts if it's late enough **or** early enough. The syntax you need: **`>=`** is *at least*, **`<`** is *less than*, and **`||`** is *or* — true when either side is true.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
 ```csharp
 return hour >= 22 || hour < 6;
 ```
+
+</details>
 
 Check the two boundaries when you're done: **6 is not overnight, and 22 is.** Off-by-one at a boundary is the way this one usually fails.
 
@@ -269,7 +368,7 @@ One last run — and this time read the whole thing top to bottom:
 dotnet run --project week-01/Lab
 ```
 
-`Overnight block: True`, the DJ greeted by name, `225 minutes until sunrise`, `5.5 hours on air`. **Every line that lied when you started now tells the truth, and you made each one true.** The Owl is on the air. 🦉
+`Overnight block: True`, the DJ greeted by name, `225 minutes until sunrise`, `5.5 hours on air`. **Every line that lied when you started now tells the truth, and you made each one true.** The music lines under them are your instructor's. The Owl is on the air. 🦉
 
 Now make it official:
 
@@ -279,12 +378,16 @@ dotnet test week-01/Lab.Checks
 
 **5 / 5.**
 
+> [!NOTE]
+> **In class, stop here** — or, if there's time left in the block, start on [🚀 Done early?](#-done-early). The first item is the one to do. **Your work isn't saved anywhere but this machine yet.** The last part of tonight puts it on GitHub.
+
 ## Rules
 
 > [!IMPORTANT]
 > - **Never edit `Lab.Checks`** — it's how you know you're done, and next week it's how I know too.
 > - Don't rename `Broadcast`, or its methods. The checks find them by name.
-> - `Program.cs` is fine as it is. If you want to play with it, finish the checks first.
+> - `Program.cs` is fine as it is. If you want to play with it, finish the checks first — the copy at the start of Tasks 2, 4 and 5 replaces it.
+> - Don't write in `Playlist.cs`. It's your instructor's.
 
 ## 🆘 Stuck?
 
@@ -295,6 +398,9 @@ dotnet test week-01/Lab.Checks
 - **Check 2 passes for Marisol but the message mentions Ford** — the name is typed into the text instead of coming from the parameter. A method has to work for every value it's handed.
 - **Check 4 says you returned 5** — [whole ÷ whole = whole](../lecture-notes.md#whole-numbers-and-real-numbers). Put `.0` on one side.
 - **Check 5 is never true** — you have `&&` where you need `||`.
+- **The copy line says `No such file or directory`, or that it cannot find the path** — the file isn't in your starters clone yet. Run the `git -C ../dotnet-db-starters pull` line again; in class, your instructor may still be pushing.
+- **`error CS0103: The name 'Playlist' does not exist in the current context`** — you have the finished `Program.cs` without the file it calls. Run the `Playlist.cs` copy line under [Task 2](#task-2-in-full), then build again.
+- **The desk doesn't show your instructor's new lines** — the copy landed but the old build is still running. `dotnet build week-01/Lab --no-incremental`, then run it again.
 - **`MSB1003: Specify which project or solution file to use`** — the command ran without its week in front. From the top it is always `dotnet test week-01/Lab.Checks` — week first, then the project.
 - **`dotnet test` says it can't find `Lab.Checks`** — same cause, same fix.
 - The [troubleshooting appendix](../lecture-notes.md#appendix-troubleshooting) covers the rest.
@@ -304,7 +410,7 @@ dotnet test week-01/Lab.Checks
 You will be. These are real, and the first one is the most useful thing you can do tonight.
 
 - ⭐ **Prove the split to yourself.** Cut `HoursOnAir` out of `Broadcast.cs`, paste it at the bottom of `Program.cs`, mark it `public static`, and run the checks. Watch check 4 stop being able to find it *at all* — `public` doesn't help, and neither does anything else. Then put it back. That's five minutes and it's the idea the whole course rests on.
-- **Break check 4 the silent way.** Change `60.0` back to `60`, run, and read the failure message — not the number, the message. It's telling you the same thing the generator fuel told you in the demo, and it's the shape of every failure message you'll get this term.
+- **Break check 4 the silent way.** Change `60.0` back to `60`, run, and read the failure message — not the number, the message. It's telling you the same thing the minutes-a-song line told you in the demo, and it's the shape of every failure message you'll get this term.
 - **Make the sign-on know what time it is.** Feed `SignOn` an hour as well as a name, and have it say something different before 3 AM than after.
 - **Print the sunrise countdown as hours and minutes** instead of a lump of minutes. `/` and `%` together will do it. ⚠️ Watch the `/` — you now know exactly what it does to whole numbers.
 - **Add a method of your own** — `Broadcast.NextTrackIn(int minutes)`, or a station ident that changes with the hour. Nothing checks it. That's rather the point.
