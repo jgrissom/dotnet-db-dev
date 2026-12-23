@@ -15,7 +15,7 @@ It's 11:58 PM and you're the overnight DJ at **KDXR 88.1, "The Owl."** The sign-
 
 | # | Check | What to do |
 |---|-------|------------|
-| 1 | `TheStationHasALegalCallSign` | Copy the week in, run the desk, and read what you were handed. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 1 | `TheStationIsOnTheAir` | Copy the week in, run the desk, and read what you were handed. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
 | 2 | `TheSignOnGreetsTheDj` | Return the line the DJ sees at the top of their shift, using [a `$"..."` string](../lecture-notes.md#putting-values-into-text). **[Task 2 in full ↓](#task-2-in-full)** |
 | 3 | `TheClockCountsDownToSunrise` | Minutes until 6:00 AM, from an hour and a minute. **[Task 3 in full ↓](#task-3-in-full)** |
 | 4 | `TheHoursIncludeThePartHours` | Minutes into hours — ⚠️ [and this one has a trap in it](../lecture-notes.md#whole-numbers-and-real-numbers). **[Task 4 in full ↓](#task-4-in-full)** |
@@ -129,37 +129,44 @@ public static string SignOn(string djName)
 
 **Check:** `Check2_TheSignOnGreetsTheDj`
 
-**First, bring in your instructor's code.** Pull the starters clone, then copy the file in:
+This task has two parts. First you copy in the file your instructor just finished. Then you write your first method.
+
+#### Part 1: copy in your instructor's file
+
+**1. Get the newest files from the starters repo:**
 
 ```bash
 git -C ../dotnet-db-starters pull
 ```
 
+**2. Copy your instructor's `Program.cs` over yours:**
+
 ```bash
 cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
 ```
 
-**Working at home?** Then `Program.cs` is the finished one from the end of class, and it calls a second file. Copy that one too:
+> [!CAUTION]
+> **This replaces your `Program.cs`.** That's fine, because you haven't changed it. If you ever do change it, a later copy erases your changes without asking.
+
+**3. Only if you're working at home, copy a second file.** In class, skip this step. The file isn't there until Task 5.
 
 ```bash
 cp ../dotnet-db-starters/demo/week-01/Playlist.cs week-01/Lab/
 ```
 
-In class, skip that line. The file doesn't exist until Task 5.
-
-Then rebuild, so the desk picks the new code up:
+**4. Rebuild the desk so it uses the new file:**
 
 ```bash
 dotnet build week-01/Lab --no-incremental
 ```
 
-Now run the desk:
+**5. Run the desk, and type your name when it asks `DJ on duty:`**
 
 ```bash
 dotnet run --project week-01/Lab
 ```
 
-These four lines are new. They print just above `Keep it quiet out there.`:
+Look between `0 hours on air so far tonight.` and `Keep it quiet out there.` These four lines are new:
 
 ```
 Show:          The Owl
@@ -168,46 +175,52 @@ Songs queued:  8
 Request line:  True
 ```
 
-**Your instructor wrote those lines in the demo, and they came in with the file you copied.** You don't write them or change them. (Working at home, you'll see two more lines under them, starting with `That's 5.375 minutes a song.`)
+**You didn't write those four lines, and you don't change them.** Your instructor wrote them in the demo, and they came in with the file you copied. (Working at home, you'll also see `That's 5.375 minutes a song.` and `Fills the hour: False` under them.)
 
-To see the code that prints them, open `week-01/Lab/Program.cs` and find the comment `// Tonight's music.` near the bottom. Read it, then close the file.
+**6. Read the code that prints them.** Open `week-01/Lab/Program.cs` and find the comment `// Tonight's music.` Under it are four variables: `showName`, `frequency`, `songsQueued` and `requestLineOpen`. Under those are four `Console.WriteLine` lines, one for each variable. Don't change anything. Close the file when you've read it.
 
-The greeting is still blank, and the three wrong lines are still wrong. Those are yours to fix, starting now.
+#### Part 2: write `SignOn`
 
-> [!CAUTION]
-> **The copy replaces `Program.cs`.** That's fine tonight, because you haven't changed it. If you ever do, a later copy takes your changes away without asking.
+When you typed your name, the desk didn't greet you. It printed a blank line where the greeting goes. The method that makes the greeting is `SignOn`, and right now it returns an empty string.
 
-**Now your part.** Open `week-01/Lab/Broadcast.cs` and find `SignOn`.
-
-Return the line the DJ sees when their shift starts. It has to contain **the station's call sign** and **the DJ's name**.
+**7. Open `week-01/Lab/Broadcast.cs` and find this line.** It's inside `SignOn`, and it appears only once in the file:
 
 ```csharp
-public static string SignOn(string djName)
-{
-    return $"{CallSign()} 88.1 The Owl - you're on with {djName}.";
-}
+        return "";
 ```
 
-Two things worth noticing, because both come back all term:
+**8. Replace that one line with this one, then save the file:**
 
-- **The `$` before the quote** is what makes `{djName}` become the name instead of printing literally — and [anything in the braces gets *evaluated*](../lecture-notes.md#putting-values-into-text), which is how `CallSign()` gets in there.
-- **`CallSign()` is *called*, not retyped.** Two places that both know the station's name is one place too many — and the check tests this indirectly by asking for a second DJ's sign-on.
+```csharp
+        return $"{CallSign()} 88.1 The Owl - you're on with {djName}.";
+```
 
-The words between the braces are yours. Make it sound like 3 AM.
+The greeting has to contain **the station's call sign** and **the DJ's name**, so keep `{CallSign()}` and `{djName}`. The other words are yours to change. Make it sound like 3 AM.
 
-Run it — the DJ gets greeted properly for the first time:
+Two things to notice in that line:
+
+- **The `$` before the quote** makes C# replace `{djName}` with the name. Without the `$`, the desk prints `{djName}` exactly as you see it here. [More on `$"..."` strings](../lecture-notes.md#putting-values-into-text).
+- **`{CallSign()}` calls the method above** to get `KDXR`. Don't type `KDXR` yourself. If the station ever changes its call sign, only `CallSign` has to change.
+
+**9. Run the desk again and type your name:**
 
 ```bash
 dotnet run --project week-01/Lab
 ```
 
-Then let the checks agree with you:
+The blank line is now your greeting. If you typed `Jo` and kept the wording above, it reads:
+
+```
+KDXR 88.1 The Owl - you're on with Jo.
+```
+
+**10. Run the checks:**
 
 ```bash
 dotnet test week-01/Lab.Checks
 ```
 
-**2 / 5.**
+**2 / 5.** Checks 1 and 2 are green. Three lines are still wrong. Task 3 fixes `0 minutes until sunrise.`, Task 4 fixes `0 hours on air so far tonight.`, and Task 5 fixes `Overnight block: False`.
 
 ### Task 3 in full
 
