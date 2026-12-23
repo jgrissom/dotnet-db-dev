@@ -27,281 +27,89 @@ style: |
 
 # Week 3 — Collections, and Losing Everything at Midnight
 
-.NET Database Development · Week 3 of 16
+**Programs that hold more than one of something**
+
+- A list: as many as you need
+- Your first package, and a table that measures your text
+- A dictionary: find it by name
+- Where all of it goes when the program ends
+- **Your lab:** the desk remembers who called
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the question' -->
+<!-- _footer: '🖥️ Demo §2 · three calls, three runs' -->
 
-## Three calls, three runs
+## Where are the first two calls?
 
-Your homework asked you to take three calls,
+**Run 1** held one call, and ended.
 
-one program run at a time.
+**Run 2** held one call, and ended.
+
+**Run 3** is holding one call.
 
 <br>
 
-**Where are the first two calls**
-
-**while the third one is happening?**
+The three calls **never existed at the same time**.
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · nowhere' -->
+<!-- _footer: '🖥️ Demo §4 · a package' -->
 
-## Nowhere
-
-They never existed at the same time.
-
-<br>
-
-Each run built one call, printed it, and ended.
-
-<br>
-
-**Tonight: a program that can hold more than one thing.**
-
----
-
-<!-- _footer: '🖥️ Demo §2 · who chose the 3' -->
-
-## Who chose the 3?
-
-```csharp
-string[] names = new string[3];
-names[3] = "Bhatt";
-```
-
-```
-System.IndexOutOfRangeException
-```
-
-<br>
-
-**You did. Before you knew how many there'd be.**
-
----
-
-<!-- _footer: '🖥️ Demo §2 · the list' -->
-
-## The one that grows
-
-```csharp
-List<string> outside = new List<string>();
-outside.Add("Okonkwo");
-outside.Add("Bhatt");     // no crash. It gets longer.
-
-Console.WriteLine(outside.Count);   // 2
-```
-
-`Add` puts one on the end · `Count` is the list answering
-
-<br>
-
-**`Count` is never a variable you keep updated.**
-
----
-
-<!-- _footer: '🖥️ Demo §2 · a list of your own type' -->
-
-## What the brackets are for
-
-```csharp
-List<SignOut> outside = new List<SignOut>();
-outside.Add(new SignOut("14:20", "Okonkwo",
-                        "MET RUN", "15:00"));
-```
-
-<br>
-
-A list **of** something — and that something can be
-
-a class you wrote this morning.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · counting spaces' -->
-
-## Counting spaces by hand
-
-```csharp
-Console.WriteLine($"{s.Time,-8}{s.Name,-12}{s.Reason,-10}{s.Expected}");
-```
-
-```
-14:20   Okonkwo     MET RUN   15:00
-14:57   Achterberg  DIG OUT VENT 316:30
-```
-
-**Those widths are guesses about text that didn't exist yet.**
-
-Week 2's sentence, in new clothes.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · your first package' -->
-
-## Your first NuGet package
-
-```bash
-dotnet add week-03/Haldane package Spectre.Console --version 0.57.2
-```
-
-It edited **one file** — your `.csproj`:
+## A package belongs to the project
 
 ```xml
 <PackageReference Include="Spectre.Console" Version="0.57.2" />
 ```
 
-**Nothing was installed on your machine.**
-
-Restored, not installed — so a wiped lab PC doesn't care.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · the table' -->
-
-## One line does the drawing
-
-```csharp
-foreach (SignOut s in outside)
-{
-    board.AddRow(s.Time, s.Name, s.Reason, s.Expected);
-}
-
-AnsiConsole.Write(board);
-```
-
-The loop didn't change. **The counting of spaces went away.**
-
-Padding guesses. A table **measures**.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · names not positions' -->
-
-## Names, not positions
-
-```csharp
-Dictionary<string, string> roles = new();
-
-roles["Bhatt"] = "comms";
-Console.WriteLine(roles["Bhatt"]);   // comms
-```
-
-A list finds things by **position**.
+That line is in the **`.csproj`**, so it is in your **repository**.
 
 <br>
 
-A dictionary finds them by **key** — and a key is unique.
+Build the project on any computer, and `dotnet` downloads the package if it is missing.
+
+Nothing to install again on a computer that gets wiped.
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · the key that is not there' -->
+<!-- _footer: '🖥️ Demo §5 · looking at every entry' -->
 
-## The key that isn't there
+## List or dictionary?
 
-```
-System.Collections.Generic.KeyNotFoundException:
-The given key 'Halvorsen' was not present
-in the dictionary.
-```
-
-Not `null`. Not `0`. **It throws.**
-
-<br>
-
-Assigning a missing key **creates** it. *Reading* one throws.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · tryGetValue asks first' -->
-
-## TryGetValue asks first
-
-```csharp
-if (roles.TryGetValue(who, out string? role))
-{
-    // it was there, and role is filled in
-}
-```
-
-<br>
-
-**You have seen this exact shape before.**
-
-Last week it was called `int.TryParse`.
+| | `List<Spin>` | `Dictionary<string, string>` |
+|---|---|---|
+| finds things by | position | **key** |
+| the same one twice | kept twice | **one entry per key** |
+| `Add` / store | goes on the end | goes under its key |
+| ask for one that isn't there | crashes | crashes: use `TryGetValue` |
 
 ---
 
 <!-- _footer: '🖥️ Demo §6 · run it again' -->
 
-## Run it again
+## Memory lasts as long as the program
 
-```
-4 people outside.
-```
+**Came back:** three records written in `Program.cs`. That code runs every time.
 
-```
-3 people outside.
-```
+**Gone:** the record somebody typed.
 
 <br>
 
-Nothing was typed. Nothing is broken.
+**Week 8** — your list gets a file.
 
-**The three that came back are lines of source code.**
+**Week 10** — it goes into a database.
 
 ---
 
-<!-- _footer: '🖥️ Demo §6 · where this gets answered' -->
+<!-- _footer: '🖥️ Demo §7 · wrap' -->
 
-## A place to keep things *while you work*
+## Tonight, three things
 
-A collection is not a place to keep things permanently.
+**A list** keeps everything, in order.
 
-<br>
+**A dictionary** keeps one entry for each name. Reading a name that isn't there crashes.
 
-**Week 8** — your list gets a file, and survives the night.
-
-**Week 10** — it gets a database, and leaves the building.
+**Both are gone** when the program ends.
 
 <br>
 
-*Being annoyed by this is the assignment.*
-
----
-
-<!-- _footer: '🖥️ Demo §7 · hand off' -->
-
-## Lab: the night's log
-
-**KDXR 88.1 "The Owl"** — the desk that forgot everything.
-
-Tonight it remembers: a `List` of calls,
-
-a `Dictionary` of who keeps ringing.
-
-```bash
-dotnet test week-03/Lab.Checks
-```
-
-**1 / 5 green** out of the box.
-
-**⏱️ 60 minutes · target tonight: 1–5 green, then lose it.**
-
----
-
-<!-- _footer: '🖥️ Demo §8 · one picture' -->
-
-## Tonight, in one picture
-
-**A list** is every one of them, in order.
-
-**A dictionary** is one entry per key.
-
-**Neither was ever written down.**
-
-<br>
-
-Week 4: your own topic — and a repo you keep all semester.
+**Homework:** your station keeps its calls. **Bring:** two or three topic ideas.

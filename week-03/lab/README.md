@@ -1,51 +1,51 @@
 # Week 3 Lab — The Night's Log 📻
 
-It's 2 AM at **KDXR 88.1, "The Owl."** Last week you made the desk survive its callers — anything anybody says, it answers politely and stays on the air. And then at the end of your shift it told you how many calls you'd taken and **not one single thing about any of them.**
+It's 2 AM at **KDXR 88.1, "The Owl."** Last week you made the desk survive its callers. At the end of your shift it could tell you how many calls you took, and nothing about any of them.
 
-Tonight the desk gets a memory. (The software is still older than the DJ. The station still likes it that way.)
+Tonight the desk remembers. It keeps every call in a list, and it counts who calls the most.
 
-**Time:** ~60 minutes in class — **in-class target: all five green, then lose the whole night.**
+**"The desk" is the program you work on in these labs.** It's what the DJ runs in the terminal during a shift. When a step says *run the desk*, it means run that program.
 
-> [!NOTE]
-> **Missed week 2, or didn't finish the lab?** You're not behind. `CallerLine.cs` ships in tonight's starter **already finished** — the desk answers the phone before you touch anything, and all of tonight's work is in a new file.
-
-## Setup
-
-Three steps, all from the **one VS Code window you keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
-
-**1. Confirm your coursework window is open.** If VS Code is already showing `dotnet-db-coursework` from last week — done, skip to step 2. Otherwise: **File → Open Folder → `dotnet-db-coursework` → Open.**
+**In class this lab comes in four blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five green, and then lose the whole night on purpose.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
-> **No `dotnet-db-coursework` folder at all?** Then you're starting from scratch, which is fine — [week 1's setup guide](../../week-01/setup-guide.md) makes it and connects it to GitHub. Do that first; nothing tonight depends on having been here last week.
+> **Missed week 2, or didn't finish the lab?** You're not behind. Tonight's folder comes with `CallerLine.cs` **already finished**, and all of tonight's work is in a new file.
 
-**2. Update your starters clone — from the terminal you already have.** `` Ctrl+` `` (it opens standing at the top of your repo), then:
+## The tasks
+
+**Run the checks after every task, before you start the next one.** Each task turns exactly one more check green, so the number tells you where you are.
+
+**Commit every time a check goes green.** It's three clicks in the Source Control view, and each task gives you the message to paste. Nobody collects this lab. It's practice for the homework, where your commits are graded.
+
+| # | Check | What to do |
+|---|-------|------------|
+| 1 | `TheDeskStillAnswers` | Copy the week in, take three calls, and see what the desk can't tell you. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 2 | `TheNightIsKept` | [Keep every call in a list](../lecture-notes.md#listt--the-collection-that-grows). **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `TheDeskKnowsItsRegulars` | Count the callers, and [answer for somebody who never called](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash). **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `TheDeskKnowsWhoWontStop` | [Go through the dictionary](../lecture-notes.md#walking-a-dictionary) and find who called the most. **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `TheShiftAddsUp` | The line the desk signs off with. Then lose the night. **[Task 5 in full ↓](#task-5-in-full)** |
+
+### Task 1 in full
+
+**Check:** `Check1_TheDeskStillAnswers`
+
+Nothing to write in this one. You copy the week in, commit it, take three calls, and look at what the desk doesn't know.
+
+**1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Missing one? [Make the coursework folder](../../week-01/setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../../week-01/setup-guide.md#then-clone-the-starters), then come back.
+
+**2. Get this week from the starters repo.** `` Ctrl+` `` opens the terminal at the top of your repo, which is where every command runs.
 
 ```bash
-cd ../dotnet-db-starters
-git pull
-cd ../dotnet-db-coursework
+git -C ../dotnet-db-starters pull
 ```
 
-One hop sideways into the clone, pull, hop back.
-
-> [!NOTE]
-> **`cd: no such file or directory`?** You haven't cloned it. From the same terminal:
-> ```bash
-> cd ..
-> git clone https://github.com/jgrissom/dotnet-db-starters.git
-> cd dotnet-db-coursework
-> ```
-> Now the two folders sit side by side, and the pull above will work every week after.
-
-**3. Copy this week in — one command, from the same terminal.**
-
-You haven't moved: step 2 left you standing at the top of your repo, which is exactly where this runs.
+**3. Copy this week in — one command, from the same terminal:**
 
 ```bash
 cp -r ../dotnet-db-starters/week-03 .
 ```
 
-The `.` on the end means **right here** — the top of your repo. Nothing to find, nothing to drag. Same line on Mac and Windows.
+The `.` on the end means **right here** — the top of your repo. Same line on Mac and Windows.
 
 > [!CAUTION]
 > **Run it once.** If a `week-03` folder is already there, this replaces what's inside it — **your own work included, without asking**.
@@ -59,7 +59,7 @@ The `.` on the end means **right here** — the top of your repo. Nothing to fin
 
 </details>
 
-It appears in your VS Code Explorer immediately — nothing to reopen:
+It appears in your VS Code Explorer immediately:
 
 ```
 dotnet-db-coursework/      ← your VS Code window, all semester
@@ -72,68 +72,44 @@ dotnet-db-coursework/      ← your VS Code window, all semester
    └─ Homework.Checks/     ← the homework's checks — read-only, never edit
 ```
 
-**Then run the checks** — from the terminal, naming the week:
+**4. Save it with the buttons, before you change anything.** Open the Source Control view. Then:
 
-```bash
-dotnet test week-03/Lab.Checks
-```
+- Hold the mouse over the word **Changes** and click the **+**. That stages every file.
+- Click in the message box and paste this:
 
-**1 / 5 passing.** Check 1 is weeks 1 and 2, shipped finished and still on the air. The other four are tonight.
+  ```text
+  week 3: starter
+  ```
 
-> [!IMPORTANT]
-> **The first run will pause for a few seconds and print something about `Spectre.Console`.** That's NuGet fetching this week's package — the one the demo added — because tonight's project asks for it in `Lab.csproj`. **Nothing is being installed on your machine**, and it only happens once. If it fails outright, you're offline: [see 🆘 Stuck?](#-stuck)
-
-**Commit that before you change anything** — it's the week exactly as you were handed it, and it makes every later commit obviously *your* work. Source Control view: stage (**+**), paste, **✓ Commit**, **Sync**.
-
-```
-week 3: starter
-```
-
-> [!CAUTION]
-> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-03/Lab.Checks` and `dotnet run --project week-03/Lab`, with the week in front. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
-
-## Where tonight's work happens
-
-| File | What you do to it |
-|---|---|
-| `Lab/RequestLog.cs` | **everything.** Four methods to write |
-| `Lab/Call.cs` | one call — who rang, what went out. Ships finished, don't touch |
-| `Lab/CallerLine.cs` | last week's desk, finished — don't touch it, but **do call it** |
-| `Lab/Broadcast.cs` | week 1's desk, finished — don't touch it |
-| `Lab/Program.cs` | **the shift.** You run it and live in it; nothing tonight asks you to edit it |
-| `Lab.Checks/` | **never edit.** It's how you know you're done |
-| `Homework/`, `Homework.Checks/` | tonight: nothing. They're the homework's starting point |
+- Click **✓ Commit**, then **Sync Changes**.
 
 > [!NOTE]
-> **Your two collections are already declared at the top of `RequestLog.cs`** — a `List<Call>` called `Tonight` and a `Dictionary<string, int>` called `Regulars`. They start empty. Every method you write tonight either puts something in one of them or asks one of them a question.
+> **The view is empty, or Sync has nowhere to go?** Your repository from week 1's homework isn't set up — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) does that. **The buttons are the same commands you already know**, so the terminal does the same job whenever they misbehave:
+>
+> ```bash
+> git add .
+> git commit -m "week 3: starter"
+> ```
+>
+> ```bash
+> git push
+> ```
 
-## The tasks
-
-**Run the checks after every task, and then run the program.** Each task turns exactly one more check green — **1 → 2 → 3 → 4 → 5, one per round** — and each one changes something you can *see* on the board at the end of your shift. If a task doesn't change what you see, something's wrong.
-
-**Commit every time a check goes green.** Three clicks in the Source Control view, and each task below hands you the message to paste. Nobody grades these; [the homework counts its own commits](../homework.md#part-3--repo-hygiene-graded), separately. This is practice with the safety on.
-
-| # | Check | What to do |
-|---|-------|------------|
-| 1 | *(check 1 is already green)* | Work a shift, and look at what the desk can't tell you. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `TheNightIsKept` | The desk starts [keeping the calls](../lecture-notes.md#listt--the-collection-that-grows). **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheDeskKnowsItsRegulars` | Count the callers — and [survive a stranger](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash). **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `TheDeskKnowsWhoWontStop` | [Walk the dictionary](../lecture-notes.md#walking-a-dictionary) and find who won't stop. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `TheShiftAddsUp` | The sign-off — and then the part tonight is really about. **[Task 5 in full ↓](#task-5-in-full)** |
-
-### Task 1 in full
-
-**Check 1 is already green** — this task is about seeing the hole before you fill it.
-
-**Start your shift and take a few calls:**
+**5. Run the desk.** The first run waits a few seconds, because it downloads the package that draws the tables. That happens once.
 
 ```bash
 dotnet run --project week-03/Lab
 ```
 
-Sign on with your name. The phone lights up: give a caller's name, then what they want to hear. Calls keep coming until you type `q`. Take three or four, then `q`.
+Type your name when it asks `DJ on duty:`. Then take these three calls:
 
-Now look at what came up at the end of your shift:
+| At *Who's calling?* | At *What do they want to hear?* |
+|---|---|
+| `Dorothy` | `something with strings` |
+| `Bex` | `that one again` |
+| `Dorothy` | `the slow one` |
+
+At the next *Who's calling?* type `q`. The desk ends your shift with this:
 
 ```
 ── the night so far ─────────────────────────────────────
@@ -149,25 +125,105 @@ KDXR -
 Keep it quiet out there.
 ```
 
-*(The `──` rule stretches to fit your terminal, so yours will be longer or shorter than what's printed here. Everything else should match.)*
+The line at the top stretches to fit your terminal, so yours may be longer.
 
-**Two tables with headings and nothing underneath them.** That's the shape of the night with the night missing — you took four calls and the desk has nowhere to put a single one. The blanks after `most calls tonight:` and `KDXR -` are your unwritten methods, same as every week.
+**You took three calls, and both tables are empty.** The desk has nowhere to keep a call. The two blanks, after `most calls tonight:` and after `KDXR -`, come from methods you haven't written yet.
 
-⚠️ **Notice that the tables drew themselves anyway.** That's this week's package doing its job before you've written a line — the columns are there, they're just empty.
+**6. Run the checks:**
 
 ```bash
 dotnet test week-03/Lab.Checks
 ```
 
-Still **1 / 5.** Now go and fill it in.
+**1 / 5.** Check 1 is the first two weeks, which came in finished. The other four are tonight.
+
+**That's all of Task 1. Don't write any code yet.** This table is for reference: it shows which files the later tasks use.
+
+| File | When you use it |
+|---|---|
+| `week-03/Lab/RequestLog.cs` | **Tasks 2 to 5.** One method per task, and this is the only file you write in |
+| `week-03/Lab/Call.cs` | **Never edit it.** One call: who called, and the line the DJ read on air |
+| `week-03/Lab/CallerLine.cs` | **Never edit it.** It's last week's lab, finished. Tasks 2 and 3 call its methods |
+| `week-03/Lab/Broadcast.cs` | **Never edit it.** It's week 1's lab, finished |
+| `week-03/Lab/Program.cs` | **Never edit it.** It's what a person sees. Your instructor changes it during the demo, and Tasks 2 and 3 each start by copying in the new version |
+| `Spin.cs`, `MusicLog.cs`, `RecordShelf.cs` | **Never edit them.** They're your instructor's, and you don't have them yet. Tasks 2 and 3 have you copy them in |
+| `week-03/Lab.Checks/` | **Never edit it.** You run it at the end of every task |
+| `week-03/Homework/`, `Homework.Checks/` | **Not tonight's lab.** They're where the homework starts |
+
+> [!CAUTION]
+> **Every command names its week.** It's `dotnet test week-03/Lab.Checks` and `dotnet run --project week-03/Lab`, with the week in front. Forget the week and you'll get `MSB1003`. Add the week and go again.
+
+> [!NOTE]
+> **In class, stop here.** Task 2 comes after the next part of the demo. Finished early? Open `week-03/Lab/RequestLog.cs` and read the two lines that declare `Tonight` and `Regulars`. Working at home? Carry straight on.
 
 ### Task 2 in full
 
 **Check:** `Check2_TheNightIsKept`
 
-`Log` takes a call: it builds the line the DJ reads on air, **keeps it**, and hands it back so the shift can print it.
+This task has two parts. First you copy in the files your instructor just finished. Then you write `Log`.
 
-You're not building that line yourself — [last week's method already does](../../week-02/lecture-notes.md#parse-believes-tryparse-asks), and so does the one that cleans up a caller's name. Call them.
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's `Program.cs` over yours:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/Program.cs week-03/Lab/
+```
+
+> [!CAUTION]
+> **This replaces your `Program.cs`.** That's fine, because you haven't changed it. If you ever do change it, a later copy erases your changes without asking.
+
+**3. Copy the two new files next to it, `Spin.cs` first:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/Spin.cs week-03/Lab/
+```
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/MusicLog.cs week-03/Lab/
+```
+
+**4. Only if you're working at home, copy one more file.** In class this file doesn't exist yet, so skip this step.
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/RecordShelf.cs week-03/Lab/
+```
+
+**5. Rebuild the desk so it uses the new files:**
+
+```bash
+dotnet build week-03/Lab --no-incremental
+```
+
+**6. Open `week-03/Lab/MusicLog.cs` and read the method `Play`.** It makes one record, puts it on the end of a list, and hands back a line of text. Your method for this task has the same three steps. Don't change this file.
+
+#### Part 2: write `Log`
+
+**7. Open `week-03/Lab/RequestLog.cs`.** Near the top, the list is already there for you:
+
+```csharp
+    public static List<Call> Tonight = new List<Call>();
+```
+
+It's a list of `Call` objects, and it starts empty. [The type in the angle brackets says what the list holds.](../lecture-notes.md#what-the-angle-brackets-are-for) A `Call` holds a caller's name and the line the DJ read on air.
+
+**8. Find `Log`.** It's the method under the comment `TODO — Task 2`. It's given `caller` and `request`, exactly as the DJ typed them.
+
+**9. Replace the `return "";` inside `Log`.** There are more of them lower down, in `TheRegular` and `SignOff`. Leave those alone. Your code needs four lines, in this order:
+
+- Make a `string` called `name`, and set it to `CallerLine.CallerName(caller)`. That's last week's method, and it cleans up the name.
+- Make a `string` called `onAir`, and set it to `CallerLine.TakeRequest(caller, request)`. That's the line the DJ reads.
+- Put a new call on the end of the list. Adding to a list is `Tonight.Add( ... )`, and making a call is `new Call(name, onAir)`.
+- Return `onAir`.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
 ```csharp
 public static string Log(string? caller, string? request)
@@ -181,25 +237,25 @@ public static string Log(string? caller, string? request)
 }
 ```
 
-Two things worth noticing:
+</details>
 
-- **`Tonight.Add(...)` is the whole difference between this week and last week.** A `List<Call>` starts empty and grows on the end; nothing has to be resized and nothing gets replaced.
-- **The line is built once and used twice** — stored and returned. Two places that both know how to write an on-air line is one place too many, which is week 1's lesson wearing its third shirt.
+[The notes explain why the line is built once and used twice](../lecture-notes.md#build-it-once-keep-it-hand-it-back).
 
-Now work a shift and watch it happen:
+**10. Save the file, then run the desk:**
 
 ```bash
 dotnet run --project week-03/Lab
 ```
 
-Sign on, then take these two calls, then `q`:
+Type your name, take the same three calls, then `q`:
 
-| *Who's calling?* | *What do they want to hear?* |
-|---|---|
-| `Dorothy` | `something with strings` |
-| `Bex` | `that one again` |
+| At *Who's calling?* | At *What do they want to hear?* | You should see |
+|---|---|---|
+| `Dorothy` | `something with strings` | `On air: For Dorothy: something with strings.` |
+| `Bex` | `that one again` | `On air: For Bex: that one again.` |
+| `Dorothy` | `the slow one` | `On air: For Dorothy: the slow one.` |
 
-**Expect the board to have rows in it for the first time:**
+At the end of the shift, your instructor's music log prints first. **Your first table is under it, and it has rows in it:**
 
 ```
 ╭───┬─────────┬──────────────────────────────────────╮
@@ -207,30 +263,82 @@ Sign on, then take these two calls, then `q`:
 ├───┼─────────┼──────────────────────────────────────┤
 │ 1 │ Dorothy │ For Dorothy: something with strings. │
 │ 2 │ Bex     │ For Bex: that one again.             │
+│ 3 │ Dorothy │ For Dorothy: the slow one.           │
 ╰───┴─────────┴──────────────────────────────────────╯
 ```
 
-Seen it? Now let the checks agree with you:
+**11. Run the checks:**
 
 ```bash
 dotnet test week-03/Lab.Checks
 ```
 
-**2 / 5.**
+**2 / 5.** Checks 1 and 2 are green.
 
-**Green? Commit it:**
+**12. Commit it**, with the same three clicks as in Task 1:
 
-```
+```text
 week 3 lab: the desk keeps the night
 ```
+
+> [!NOTE]
+> **In class, stop here.** Task 3 comes after the next two parts of the demo. Finished early? At *Who's calling?* type `p` and play a record of your own. Working at home? Carry straight on.
 
 ### Task 3 in full
 
 **Check:** `Check3_TheDeskKnowsItsRegulars`
 
-Some people ring every night. The desk should know.
+Some people call every night. This task counts how many times each person has called. You copy in your instructor's new files, then you go back into `Log`, and then you write `TimesCalled`.
 
-**First, go back into `Log`** and count the caller as well as keeping the line — an `if`/`else`, just above the `return`:
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's `Program.cs` over yours:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/Program.cs week-03/Lab/
+```
+
+**3. Copy the new file, `RecordShelf.cs`, next to it:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-03/RecordShelf.cs week-03/Lab/
+```
+
+(Working at home, you copied both at Task 2. Copying them again changes nothing.)
+
+**4. Rebuild the desk so it uses the new files:**
+
+```bash
+dotnet build week-03/Lab --no-incremental
+```
+
+**5. Open `week-03/Lab/RecordShelf.cs` and read the method `Find`.** It looks for a title in a dictionary. If the title isn't there, it has an answer ready and doesn't crash. Your `TimesCalled` works the same way.
+
+#### Part 2: count the caller in `Log`
+
+**6. Open `week-03/Lab/RequestLog.cs` and look at the second collection near the top:**
+
+```csharp
+    public static Dictionary<string, int> Regulars = new Dictionary<string, int>();
+```
+
+The key is a caller's name. The value is how many times that person has called tonight. [The notes show how a dictionary works.](../lecture-notes.md#dictionarykv--finding-things-by-name)
+
+**7. In `Log`, add an `if` and an `else` between the `Tonight.Add` line and the `return`.** There are two cases:
+
+- **They have called before.** The question is `Regulars.ContainsKey(name)`. If it's true, their number goes up by one: `Regulars[name] = Regulars[name] + 1;`
+- **This is their first call.** In the `else`, store a 1 for them: `Regulars[name] = 1;` There's no entry under that name yet, and this line creates it.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+This goes inside `Log`, just above `return onAir;`.
 
 ```csharp
     if (Regulars.ContainsKey(name))
@@ -243,9 +351,22 @@ Some people ring every night. The desk should know.
     }
 ```
 
-The first time somebody rings there's no number to add to, so there are genuinely two cases. **Assigning a key that doesn't exist is fine — that's what creates it.**
+</details>
 
-**Then write `TimesCalled`**, which is the other half:
+#### Part 3: write `TimesCalled`
+
+**8. Find `TimesCalled`.** It's under the comment `TODO — Task 3`. It's given `caller`, and it hands back how many times that person has called.
+
+**9. Replace the `return 0;` inside it.** Your code needs three steps:
+
+- Clean the name first, the same way `Log` does: `string name = CallerLine.CallerName(caller);`
+- Ask the dictionary for the number: `Regulars.TryGetValue(name, out int calls)`. It goes inside an `if`. When it's true, the number is in `calls`, so return `calls`.
+- Under the `if`, return `0`. Somebody who has never called has called zero times.
+
+⚠️ **Don't write `return Regulars[name];`.** It works for Dorothy, and it crashes for anybody who hasn't called yet.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
 ```csharp
 public static int TimesCalled(string? caller)
@@ -260,29 +381,23 @@ public static int TimesCalled(string? caller)
 }
 ```
 
-⚠️ **`return Regulars[name];` is the obvious version and it is a crash.** Reading a key the dictionary hasn't got throws `KeyNotFoundException` — and "somebody who has never called before" is the most ordinary question this method will ever be asked. [`TryGetValue` asks first](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash), and it is the same shape as last week's `int.TryParse`.
+</details>
 
-💡 **Both methods put the name through `CallerName` first.** That's what makes `Dorothy` and `  Dorothy  ` the same person instead of two regulars.
+[The notes explain why reading a missing name crashes](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash).
 
-Now run a shift where somebody calls twice:
+**10. Save the file, then run the desk:**
 
 ```bash
 dotnet run --project week-03/Lab
 ```
 
-| *Who's calling?* | *What do they want to hear?* |
-|---|---|
-| `Dorothy` | `something with strings` |
-| `Bex` | `that one again` |
-| `Dorothy` | `the slow one` |
-
-**On Dorothy's second call, the desk notices:**
+Type your name and take the same three calls: `Dorothy`, `Bex`, `Dorothy`. **On Dorothy's second call, the desk notices:**
 
 ```
   that's call number 2 tonight from Dorothy.
 ```
 
-**And the second table has filled in:**
+Type `q`. **The second table has filled in:**
 
 ```
 ╭─────────┬───────╮
@@ -293,19 +408,19 @@ dotnet run --project week-03/Lab
 ╰─────────┴───────╯
 ```
 
-🎯 **Stop and compare the two tables for a second.** Three rows in the first, two in the second — three calls, two callers. **That's the entire difference between a `List` and a `Dictionary`, sitting on your own screen.** The list keeps every call in order; the dictionary keeps one entry per person and counts.
+**Compare your two tables.** The first one has three rows, and the second has two. There were three calls, and they came from two people. The list keeps every call. The dictionary keeps one entry for each person. [Here they are side by side.](../lecture-notes.md#list-or-dictionary)
 
-Now let the checks agree with you:
+**11. Run the checks:**
 
 ```bash
 dotnet test week-03/Lab.Checks
 ```
 
-**3 / 5.**
+**3 / 5.** Checks 1, 2 and 3 are green.
 
-**Green? Commit it:**
+**12. Commit it:**
 
-```
+```text
 week 3 lab: the desk knows its regulars
 ```
 
@@ -313,67 +428,120 @@ week 3 lab: the desk knows its regulars
 
 **Check:** `Check4_TheDeskKnowsWhoWontStop`
 
-Who rang the most tonight? The dictionary knows, but it won't just tell you — **you have to walk it.** [The notes show the walk](../lecture-notes.md#walking-a-dictionary): a `foreach` that visits every pair in turn. That version prints them as it goes; yours has to *remember* the best one it has seen.
+Who called the most tonight? A dictionary can't answer that by name. You have to look at every entry and remember the highest one you've seen.
 
-**Two variables before the loop** — the leading name so far, and the highest count so far — **one comparison inside it**, and the name is what you hand back at the end.
+**1. Open `week-03/Lab/RecordShelf.cs` and read the method `CountOn`.** It makes a variable before the loop, changes it inside the loop, and returns it after the loop. Your method has the same three parts.
 
-> [!TIP]
-> **Stuck on this one? Write what you can, then run the checks and *read* check 4.** It doesn't only tell you it's red — it tells you what it expected, what it got, and shows you the shape it's looking for. **And it says something different depending on how far you've got**, so run it again after each change rather than saving it for the end.
+**2. In `week-03/Lab/RequestLog.cs`, find `TheRegular`.** It's under the comment `TODO — Task 4`.
 
-- **Each item is a pair** — `entry.Key` is the name, `entry.Value` is the count.
-- ⚠️ **Whatever you set that name to *before* the loop is what comes back when nobody has called**, because an empty dictionary means the loop never runs at all. It has to be exactly `"nobody yet"` — and **you'll see that line tonight**, not because you did anything wrong.
-- **There's no `break` in this loop.** You have to see everybody before you can know who called most.
+**3. Replace the `return "";` inside it with these steps:**
 
-*(In week 9 this whole loop becomes one line. It's worth writing by hand once first.)*
+- **Before the loop, make two variables.** A `string` called `best`, set to exactly `nobody yet`. An `int` called `most`, set to `0`.
+- **Go through the dictionary:** `foreach (KeyValuePair<string, int> entry in Regulars)`. In each entry, `entry.Key` is the name and `entry.Value` is the number of calls.
+- **Inside the loop, compare.** If `entry.Value` is higher than `most`, set `most` to `entry.Value` and `best` to `entry.Key`.
+- **After the loop, return `best`.**
 
-Run the same three calls as Task 3 — `Dorothy`, `Bex`, `Dorothy` — and the line under the tables now has an answer:
+**Why `nobody yet`?** If nobody has called, the dictionary is empty and the loop never runs. Then the method returns whatever `best` was set to at the start.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public static string TheRegular()
+{
+    string best = "nobody yet";
+    int most = 0;
+
+    foreach (KeyValuePair<string, int> entry in Regulars)
+    {
+        if (entry.Value > most)
+        {
+            most = entry.Value;
+            best = entry.Key;
+        }
+    }
+
+    return best;
+}
+```
+
+</details>
+
+**4. Save the file, then run the desk.** Take the same three calls: `Dorothy`, `Bex`, `Dorothy`. Then `q`:
 
 ```bash
 dotnet run --project week-03/Lab
 ```
+
+The line under your tables has an answer now:
 
 ```
 most calls tonight: Dorothy
 ```
 
-Now let the checks agree with you:
+**5. Run the checks:**
 
 ```bash
 dotnet test week-03/Lab.Checks
 ```
 
-**4 / 5.**
+**4 / 5.** Only check 5 is still red. If check 4 is red, read its message. It shows what it asked your method and what came back.
 
-**Green? Commit it:**
+**6. Commit it:**
 
-```
+```text
 week 3 lab: the desk knows who won't stop
 ```
+
+> [!NOTE]
+> **In class, stop here.** Task 5 comes after the next part of the demo. Finished early? Try **count the requests** under [🚀 Done early?](#-done-early). Working at home? Carry straight on.
 
 ### Task 5 in full
 
 **Check:** `Check5_TheShiftAddsUp`
 
-The line the desk signs off with. Two shapes, and **both of them matter tonight:**
+This is the last one, and there's nothing to copy in. You write the line the desk signs off with, and then you lose the night.
 
-- **Nobody called at all** — return exactly `Nobody called. Not one person.` Check the count first and return early, before you build anything else.
-- **Otherwise** — one sentence carrying three facts: how many calls came in, how many different people rang, and who wouldn't stop. With `Dorothy`, `Bex`, `Dorothy` it reads `3 calls from 2 people. Dorothy would not stop.` **The wording is yours; the three facts aren't.**
+**1. In `week-03/Lab/RequestLog.cs`, find `SignOff`.** It's the last method in the file, under the comment `TODO — Task 5`.
 
-All three are already sitting there waiting to be asked:
+**2. Replace the `return "";` inside it.** There are two cases:
 
-- **`Tonight.Count` is how many calls. `Regulars.Count` is how many people.** [Two collections, two different questions](../lecture-notes.md#list-or-dictionary) — different numbers, in one sentence, which is the whole week in one line of code.
-- **Ask `TheRegular()` for the name** rather than working it out a second time. You already wrote that method.
+- **Nobody called.** If `Tonight.Count` is `0`, return exactly `Nobody called. Not one person.`
+- **Somebody did.** Return one sentence with three facts in it. With tonight's three calls, it could read like this:
 
-> [!TIP]
-> **Stuck on this one? Write what you can, then run the checks and *read* check 5.** It looks for the three facts one at a time and names the one your sentence is still missing. **It says something different depending on how far you've got**, so run it again after each change rather than saving it for the end.
+  ```
+  3 calls from 2 people. Dorothy would not stop.
+  ```
 
-**Now work a proper shift.** Take four or five calls — repeat a caller, leave a name blank, put in whatever you like — and end with `q`:
+  The wording is yours. The check looks for the three facts, and each one is already there to ask for:
+  - how many calls: `Tonight.Count`
+  - how many different people: `Regulars.Count`
+  - who called the most: `TheRegular()`. You wrote it in Task 4, so call it
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public static string SignOff()
+{
+    if (Tonight.Count == 0)
+    {
+        return "Nobody called. Not one person.";
+    }
+
+    return $"{Tonight.Count} calls from {Regulars.Count} people. {TheRegular()} would not stop.";
+}
+```
+
+</details>
+
+**3. Save the file, then run the desk:**
 
 ```bash
 dotnet run --project week-03/Lab
 ```
 
-With `Dorothy`, `Bex`, `Dorothy` the desk signs off like this — the `KDXR -` and the last line come from the shift itself, and the sentence between them is however you worded it:
+Take `Dorothy`, `Bex`, `Dorothy` once more, then `q`. Your sentence is after `KDXR -`:
 
 ```
 most calls tonight: Dorothy
@@ -382,32 +550,33 @@ KDXR - 3 calls from 2 people. Dorothy would not stop.
 Keep it quiet out there.
 ```
 
-**That's the whole thing working.** The desk that couldn't tell you a single thing about your night last week now knows what came in, who rang, and who wouldn't stop.
-
-Now let the checks agree with you:
+**4. Run the checks:**
 
 ```bash
 dotnet test week-03/Lab.Checks
 ```
 
-**5 / 5.** 🎉
+**5 / 5.**
 
-**Commit it:**
+**5. Commit it:**
 
-```
+```text
 week 3 lab: the shift adds up
 ```
 
-### 🌙 Then do one more thing
+**6. Now work a real shift.** Run the desk again and take four or five calls. Repeat a caller, leave a name blank, play a record with `p`. Then `q`, and read your whole night back:
 
-**Run it again. Type `q` right away — take no calls at all.**
+```bash
+dotnet run --project week-03/Lab
+```
+
+**7. Run it one more time, and type `q` before anybody calls:**
 
 ```bash
 dotnet run --project week-03/Lab
 ```
 
 ```
-── the night so far ─────────────────────────────────────
 ╭───┬────────┬────────╮
 │ # │ CALLER │ ON AIR │
 ╰───┴────────┴────────╯
@@ -419,55 +588,53 @@ most calls tonight: nobody yet
 KDXR - Nobody called. Not one person.
 ```
 
-**Nothing is broken. You did nothing wrong.** Sit with it for a second before you read on.
+**Nothing is broken, and you did nothing wrong.** Every call from the last shift is gone. They were only in the program's memory, and a program's memory lasts until the program ends.
 
-That sentence is one *you* wrote, twenty minutes ago, for a shift where the phone never rang. It's now the desk's description of a night with five calls in it — because the calls were only ever in memory, and **memory lasts exactly as long as the program is running.** When you typed `q`, the operating system took it all back.
+**Look at the music log above your tables.** Three records are in it, every time you run the desk. Those three are lines of code in `Program.cs`, and that code runs again at every start. Your callers were typed in, so no line of code brings them back.
 
-There is nothing in this week that fixes it. Not `List`, not `Dictionary`, not the package. [The whole explanation is in the notes](../lecture-notes.md#and-then-its-gone), and the fix is:
-
-- **Week 8**, where your list gets a file and survives the night for the first time.
-- **Week 10**, where it gets a database and stops being only yours.
-
-**Being annoyed by this is the assignment.**
+Nothing in this week fixes that. [The notes have the whole explanation](../lecture-notes.md#and-then-its-gone). In **week 8** your list gets a file, and it's still there the next day. In **week 10** it goes into a database. Until then, it's fine to be annoyed.
 
 > [!NOTE]
-> **Source Control view empty, or Sync has nowhere to go?** Your repo setup from week 1's homework isn't done — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) sets the repo up. **The buttons are only a second view of the commands you already know**, so the terminal does the same job whenever they misbehave:
->
-> ```bash
-> git add .
-> git commit -m "week 3 lab: the desk keeps the night"
-> ```
+> **That's the lab.** In class, use the rest of the block to start [the homework](../homework.md). Its Part 1 is what you just finished, and its Part 2 uses the same tools on your own station. Your lab commits don't count toward the homework. [It asks for its own three](../homework.md#part-3--repo-hygiene-graded).
 
 ## Rules
 
 > [!IMPORTANT]
 > - **Never edit `Lab.Checks`** — it's how you know you're done.
-> - **Don't touch `Broadcast.cs`, `CallerLine.cs` or `Call.cs`** — they ship finished, and check 1 goes red if they change.
-> - Don't rename `RequestLog`, its methods, or the two collections (`Tonight`, `Regulars`). The checks find them by name.
-> - `"nobody yet"` and `"Nobody called. Not one person."` are the desk's house style and the checks compare them exactly.
+> - **Don't touch `Broadcast.cs`, `CallerLine.cs` or `Call.cs`.** They came in finished, and check 1 goes red if the first two change.
+> - Don't rename `RequestLog`, its methods, or the two collections, `Tonight` and `Regulars`. The checks find them by name.
+> - Don't change `Program.cs` until all five checks are green. Tasks 2 and 3 each replace it with your instructor's copy.
+> - Don't write in `Spin.cs`, `MusicLog.cs` or `RecordShelf.cs`. They're your instructor's.
+> - **Two pieces of text are checked exactly:** `nobody yet` and `Nobody called. Not one person.` Copy them from this page.
 
 ## 🆘 Stuck?
 
-- **The first `dotnet test` fails with `NU1101` or a network error** — NuGet couldn't reach the internet to fetch Spectre. Nothing is permanently broken; the package belongs to the project, so it'll restore the moment you're online. Pair up with someone for the lab hour.
-- **`error CS0246: The type or namespace name 'Spectre' could not be found`** — the restore didn't finish. Run the checks again; it retries.
-- **`KeyNotFoundException`** — you *read* a dictionary key that isn't there. [`TryGetValue`.](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash) ⚠️ Note that *assigning* `Regulars[name] = 1` is fine and is not the problem.
-- **Check 3 says your count is always 1** — the `else` branch is running every time, so `ContainsKey` is never true. Usually the name is spelled differently each call; make sure **both** methods put it through `CallerName`.
-- **Check 3 says `"  Dorothy  "` is a different person** — same fix. One method knows how to clean a name; everything else asks it.
-- **Check 4 says `TheRegular()` is `nobody yet` on a full log** — `most` is being reset inside the loop, or `best` never gets updated. Both are declared **before** the `foreach`.
-- **Check 4 gives the wrong person** — the loop is stopping early. There's no `break`; you have to see everybody.
-- **Check 5 is `⏸ BLOCKED`** — that's not a failure. `SignOff()` is built out of `TheRegular()`, so Task 4 has to be done first. The message says so.
-- **`error CS1061: 'List<Call>' does not contain a definition for 'Count()'`** — `Count` is a property, not a method. No brackets.
-- **`MSB1003: Specify which project or solution file to use`** — the command ran without its week in front. From the top it is always `dotnet test week-03/Lab.Checks`.
-- **Everything you typed is gone when you run it again** — [that's the lab.](#-then-do-one-more-thing) Nothing is broken.
+- **The first run fails with `NU1101`, or a network error** — the computer couldn't reach the internet to download Spectre.Console. It downloads as soon as you're online. In class, work with a neighbor until then.
+- **`error CS0246: The type or namespace name 'Spectre' could not be found`** — the download didn't finish. Run the command again.
+- **`KeyNotFoundException`** — you *read* a name that isn't in the dictionary. [Use `TryGetValue`.](../lecture-notes.md#reading-a-key-that-isnt-there-is-a-crash) Storing with `Regulars[name] = 1` is fine.
+- **Check 3 says the count is 1 when it should be 3** — the `else` runs every time. Check that the question is `Regulars.ContainsKey(name)`, and that the first branch adds one to the old number.
+- **Check 3 says `"  Dorothy  "` has a different count** — `TimesCalled` didn't clean the name. Start it with `CallerLine.CallerName(caller)`.
+- **Check 4 gets `nobody yet` when people have called** — `best` never changes. Both variables are made **before** the `foreach`, and both change inside the `if`.
+- **Check 4 gets the wrong person** — `most` isn't being updated, or there's a `return` inside the loop. The method has to see everybody before it answers.
+- **Check 5 says `⏸ BLOCKED`** — that isn't a failure. `SignOff` uses `TheRegular`, so finish Task 4 first.
+- **`error CS0103: The name 'MusicLog' does not exist in the current context`** (or `RecordShelf`) — you have the new `Program.cs` without the file it calls. Run that file's copy line under [Task 2](#task-2-in-full) or [Task 3](#task-3-in-full), then build again.
+- **The copy line says `No such file or directory`, or that it cannot find the path** — the file isn't in your starters clone yet. Run the `git -C ../dotnet-db-starters pull` line again; in class, your instructor may still be pushing.
+- **The desk doesn't show your instructor's changes** — the copy landed but the old build is still running. `dotnet build week-03/Lab --no-incremental`, then run it again.
+- **`MSB1003: Specify which project or solution file to use`** — the command ran without its week in front. It's always `dotnet test week-03/Lab.Checks`.
+- **Everything you typed is gone when you run it again** — that's the end of Task 5. Nothing is broken.
 - The [troubleshooting appendix](../lecture-notes.md#appendix-troubleshooting) covers the rest.
 
 ## 🚀 Done early?
 
-You will be. These are real, and the first one is week 9's homework arriving five weeks early.
+None of these are checked.
 
-- ⭐ **Count the requests, not the callers.** Add a second dictionary — `public static Dictionary<string, int> Rotation` — keyed on what people asked for, and a `MostRequested()` beside it. Now the desk knows the song of the night. *(This is exactly the shape that becomes one line of LINQ in week 9, and having written it twice by hand is what makes that land.)*
-- **Sign on as your own station.** `Program.cs` is yours to break, and the ident at the top — the owl in the box — is three `const string`s and a `Panel`. Redraw the bird, change the call sign, change the colors. `BoxBorder.Heavy`, `BoxBorder.Double`, `BoxBorder.Ascii` for the plate; `TableBorder.Heavy` or `TableBorder.Ascii` for the board; a `Rule` between sections. **No check in this course looks at what your program prints**, so none of this can cost you anything. Make it a 3 AM radio desk — *yours*, not KDXR's.
-  - ⚠️ **Keep your ASCII in a `const string`, the way the owl is.** Typed straight into the `$"..."`, C# reads `{o,o}` as an instruction to print a variable called `o`, and the project stops building.
-- **Sort the night.** The regulars table comes out in whatever order people first rang. Print the busiest first instead — you already have the loop that finds the biggest.
-- **Let the DJ ask.** Add a `?` option at the *Who's calling?* prompt that takes a name and prints `TimesCalled` for it. ⚠️ You'll want `TryGetValue`, and you'll find out fast if you didn't use it.
-- **Give Teodoro a line.** He rings every week, asks for the same song, dedicates it to the same name. Nothing checks this. That's rather the point.
+**After Task 5:**
+
+- ⭐ **Redraw the desk.** `Program.cs` is yours to change once all five checks are green. The owl at the top is three `const string` lines. Change the bird, the colors, or the borders: `TableBorder.Heavy`, `TableBorder.Double`, `BoxBorder.Double`. No check looks at what your program prints. ⚠️ Keep the drawing in a `const string`. Typed straight into a `$"..."`, C# reads `{o,o}` as a variable called `o`, and the project stops building.
+- **Print the busiest caller first.** The second table shows people in the order they first called. Go through the dictionary once for the highest count, and print that person at the top.
+- **Let the DJ ask about somebody.** Your instructor's `f` key finds a record. Add a `w` key beside it that asks for a name and prints `RequestLog.TimesCalled(name)`.
+
+**Any time after Task 4:**
+
+- ⭐ **Count the requests.** Add a second dictionary to `RequestLog`, `Dictionary<string, int> Songs`, and count what people asked for as well as who asked. Then write `MostRequested()`. It's `TheRegular` on a different dictionary. In week 9 a loop like that becomes one line.
+- **Give Teodoro his line.** He calls every week, and asks for the same song for the same name: *for Junie, again*. Take his call.

@@ -1,10 +1,10 @@
 # Week 3 — Lecture Notes
 
-Your at-home reference for the week. One subject tonight, arriving in three pieces: **a program that can hold more than one of something** (`List<T>`), **a program that can find one of them by name** (`Dictionary<K,V>`), and **a library that draws them** (Spectre.Console, your first NuGet package).
+Your at-home reference for the week. Three tools tonight: **a list**, which holds as many things as you put in it (`List<T>`), **a dictionary**, which finds one thing by its name (`Dictionary<K,V>`), and **your first package**, which draws tables (Spectre.Console).
 
-Then the fourth piece, which is the one the rest of this course is built on: **none of it is written down anywhere.**
+Then the part the rest of this course builds on: **none of it is still there when the program ends.**
 
-**Rule for reading the code blocks:** every one of them either *is* a complete file, or its first line is a comment naming the file it goes inside — except where the prose says outright that it is quoting code you already have. Nothing here is a fragment you're expected to guess the home of.
+**Reading the code blocks:** each one is either a complete file, or it has a comment on its first line saying which file it goes in. The examples come from the demo, where the desk keeps a log of every record it plays.
 
 ---
 
@@ -14,31 +14,34 @@ You were asked to run your week 2 program three times, take three calls, and ans
 
 The answer is **nowhere**. They never existed at the same time. Each run of the program built a caller's name, printed a line, and ended — and when it ended, everything it knew went with it. The second run started from nothing, exactly like the first.
 
-That isn't a flaw in what you wrote. It's the shape of every program you have written so far, and tonight is the first one that pushes back on it.
+Nothing was wrong with what you wrote. Every program you've written so far works that way. Tonight's programs can hold many things at once, and the last section of these notes comes back to what happens when they end.
 
 ---
 
 ## A fixed size is a decision somebody made
 
-You have written this:
+This is an array:
 
 ```csharp
-string[] names = new string[3];
+// Inside Program.cs:
+string[] played = new string[3];
+played[0] = "Nightjar";
+played[1] = "Slack Water";
+played[2] = "Long Way Round";
 ```
 
-...and probably never been asked the interesting question about it, which is: **who chose the 3?**
-
-You did. Before you knew how many there would be. And the moment there's a fourth:
+It has room for three titles. **Who chose the 3?** You did, before you knew how many records there would be. When the DJ plays a fourth one:
 
 ```csharp
-names[3] = "Bhatt";
+// Inside Program.cs, under the three above:
+played[3] = "Paper Boats";
 ```
 
 ```
 Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
 ```
 
-⚠️ **Making it `new string[100]` is not the fix.** It's the same decision with a bigger guess — and now `names.Length` reports **100 people outside** when four people are on the ice, because an array only ever knows the size you asked for, never how much of it you used. The real problem is that an array's size is fixed at the moment you create it, and the number of people outside a research station is not a thing anybody knows in advance.
+⚠️ **Making it `new string[100]` doesn't fix it.** Now `played.Length` says **100 records** when the DJ has played four. An array knows how many places you gave it. It doesn't know how many you used. And 100 is still a guess, because nobody knows at the start of a shift how many records will go out.
 
 ---
 
@@ -46,140 +49,132 @@ Unhandled exception. System.IndexOutOfRangeException: Index was outside the boun
 
 ```csharp
 // Inside Program.cs:
-List<string> outside = new List<string>();
+List<string> played = new List<string>();
 
-outside.Add("Okonkwo");
-outside.Add("Reyes");
-outside.Add("Lindqvist");
-outside.Add("Bhatt");        // no crash. It just gets longer.
+played.Add("Nightjar");
+played.Add("Slack Water");
+played.Add("Long Way Round");
+played.Add("Paper Boats");        // no crash. The list gets longer.
 
-Console.WriteLine(outside.Count);   // 4
+Console.WriteLine(played.Count);  // 4
 ```
 
-Three things to know and that's most of it:
+The parts you'll use:
 
 | | |
 |---|---|
-| `.Add(item)` | puts one on the **end**. Never replaces anything |
-| `.Count` | how many are in there **right now** — a property, no brackets |
-| `list[0]` | the first one, by position, same as an array |
+| `.Add(item)` | puts one on the **end**. It never replaces anything |
+| `.Count` | how many are in the list **right now** |
+| `list[0]` | the first one, by position, the same as an array |
 
-And the loop you already know works on it unchanged:
+And `foreach` goes through a list the same way it goes through an array:
 
 ```csharp
 // Inside Program.cs, after the list is built:
-foreach (string name in outside)
+foreach (string title in played)
 {
-    Console.WriteLine(name);
+    Console.WriteLine(title);
 }
 ```
 
-> **`Count` is not a variable you keep updated. It's the list answering a question about itself.** Anywhere you were about to write `int callsTaken = 0;` and `callsTaken++`, ask the collection instead — it already knows, and it can't get out of step with reality.
+> **You don't keep `Count` yourself. The list does.** Anywhere you were about to write `int callsTaken = 0;` and `callsTaken++`, ask the collection for its `Count`. It can't get the number wrong.
 
 ### Build it once, keep it, hand it back
 
-The examples above put a value straight into the list — a name that already existed. More often the thing worth keeping is one you **just made**, and then it has two jobs: it goes in the list *and* it comes back out to whoever asked.
+The examples above put a value straight into the list. More often you want to keep something you **just made**. Then it has two jobs: it goes in the list, and it goes back to whoever called the method.
 
 ```csharp
 // Inside a class that has:  public static List<string> Log = new List<string>();
 public static string Record(string? who, string? what)
 {
-    string name = Desk.CleanName(who);          // one method owns the rule
+    string name = CallerLine.CallerName(who);   // one method cleans every name
     string entry = $"{name} - {what}";          // built ONCE
 
-    Log.Add(entry);                             // the list keeps THAT string
+    Log.Add(entry);                             // the list keeps that string
     return entry;                               // and the caller gets the same one
 }
 ```
 
-⚠️ **The list keeps the finished line, not the raw ingredient.** `Log.Add(what)` compiles perfectly and stores the wrong thing — the list ends up holding the request instead of the entry, and nothing tells you until something reads it back.
+⚠️ **Put the finished line in the list.** `Log.Add(what)` also compiles, and it stores the wrong thing. The list would hold the request with no name on it, and nothing tells you until you print the list.
 
-**Name it, store it, return it.** The moment you write the line twice — once for the list and once for the return — you have two places that both know how an entry is spelled, and that is week 1's lesson wearing a third shirt. Give it a variable and use the variable twice.
+**Why the variable?** If you write the line out twice, once for the list and once for the `return`, the two can end up different. Build it once, give it a name, and use the name twice.
 
 ### What the angle brackets are for
 
-`List<string>` is a list **of strings**. The type in the brackets is what it's allowed to hold, and it can be a type *you* wrote:
+`List<string>` is a list **of strings**. The type in the brackets is what the list is allowed to hold, and it can be a type *you* wrote.
 
-**This is a whole file, `SignOut.cs`:**
+**This is a whole file, `Spin.cs`.** On the radio, playing a record once is called a spin:
 
 ```csharp
-public class SignOut
+public class Spin
 {
-    public string Time;
-    public string Name;
-    public string Reason;
-    public string Expected;
+    public string Title;
+    public string Artist;
 
-    public SignOut(string time, string name, string reason, string expected)
+    public Spin(string title, string artist)
     {
-        Time = time;
-        Name = name;
-        Reason = reason;
-        Expected = expected;
+        Title = title;
+        Artist = artist;
     }
 }
 ```
 
-You've written a class like this before. What's new is the next line:
+And this is a list of them:
 
 ```csharp
-// Inside Program.cs, replacing the List<string> above:
-List<SignOut> outside = new List<SignOut>();
-outside.Add(new SignOut("14:20", "Okonkwo", "MET RUN", "15:00"));
+// Inside Program.cs:
+List<Spin> played = new List<Spin>();
+played.Add(new Spin("Nightjar", "The Lamplighters"));
 ```
 
-Now one entry carries four facts that belong together, and `foreach` hands you whole objects:
+Now each item holds two facts that belong together, and `foreach` gives you the whole object:
 
 ```csharp
 // Inside Program.cs, after the list is built:
-foreach (SignOut s in outside)
+foreach (Spin spin in played)
 {
-    Console.WriteLine($"{s.Name} is out on a {s.Reason}, back by {s.Expected}");
+    Console.WriteLine($"{spin.Title} by {spin.Artist}");
 }
 ```
 
 > [!NOTE]
-> **Why the constructor?** Every project in this course has `<Nullable>enable</Nullable>`, and four bare `public string` fields with nothing assigning them produce four `CS8618` warnings — the compiler pointing out that a `SignOut` could exist with no name in it. Assigning them in the constructor is what keeps the build at **0 Warnings**, which [week 2 taught you to want](../week-02/lecture-notes.md#warnings-are-not-decoration).
+> **Why the constructor?** Without it, the two `public string` fields give you two `CS8618` warnings. The compiler is telling you that a `Spin` could exist with no title in it. The constructor fills both in, which keeps the build at **0 Warnings**. ([Why that matters](../week-02/lecture-notes.md#warnings-are-not-decoration).)
 
 ---
 
 ## Printing a collection, the hard way first
 
-Here's the sign-out board printed with the tools you had last week:
+Here's the music log in two columns, using only `Console.WriteLine`:
 
 ```csharp
 // Inside Program.cs, after the list is built:
-Console.WriteLine("TIME    NAME        REASON    EXPECTED");
-Console.WriteLine("-------------------------------------------");
-foreach (SignOut s in outside)
+Console.WriteLine("TITLE           ARTIST");
+Console.WriteLine("--------------------------------");
+foreach (Spin spin in played)
 {
-    Console.WriteLine($"{s.Time,-8}{s.Name,-12}{s.Reason,-10}{s.Expected}");
+    Console.WriteLine($"{spin.Title,-16}{spin.Artist}");
 }
 ```
 
-That `,-12` is an alignment instruction: *pad this out to 12 characters, left-aligned.* And it works:
+The `,-16` makes the title take up 16 characters, filling the rest with spaces. The minus sign puts the spaces on the right. It works:
 
 ```
-TIME    NAME        REASON    EXPECTED
--------------------------------------------
-14:20   Okonkwo     MET RUN   15:00
-14:20   Reyes       DIG OUT   14:45
-09:05   Lindqvist   FUEL      10:30
+TITLE           ARTIST
+--------------------------------
+Nightjar        The Lamplighters
+Slack Water     Marguerite Vance
+Long Way Round  The Ferrymen
 ```
 
-**That looks fine.** Which is the trap. Watch what a duty officer typing a slightly more specific reason does to it:
+Then somebody types a longer title:
 
 ```
-14:57   Achterberg  DIG OUT VENT 316:30
+Long Way Round (live at the ferry terminal)The Ferrymen
 ```
 
-The reason ran past its 10 characters, so the expected time got shoved against it, and the board now says a person is due back at `316:30`.
+The title is longer than 16 characters, so there's no space left and the artist runs into it.
 
-⚠️ **You cannot fix this by picking bigger numbers, and the reason should sound familiar:**
-
-> **Those widths are guesses you made about text that didn't exist yet.** It's [last week's sentence](../week-02/lecture-notes.md#parse-believes-tryparse-asks) wearing different clothes — the format string was written this afternoon, and `DIG OUT VENT 3` was typed at 14:57.
-
-What you actually want is something that **measures** the values before deciding how wide the columns are. Writing that yourself is a genuinely annoying afternoon. So you don't.
+⚠️ **A bigger number doesn't fix it.** You pick the number while you write the code, and people type the titles later. Somebody will always type a longer one. What you want is code that **measures** every title first and then decides how wide the column is. A package does that for you.
 
 ---
 
@@ -191,7 +186,7 @@ dotnet add week-03/Homework package Spectre.Console --version 0.57.2
 
 ⚠️ **The project name goes *before* the word `package`** — read it as *"add, to this project, a package."* From the top of your repo a bare `dotnet add package ...` answers `Could not find any project in ...`, because there's no project up there to add it to. Same rule as every command this semester: **name the week.**
 
-**Nothing was installed on your computer.** That command edited one file — your `.csproj`:
+**That command changed one file**, your `.csproj`:
 
 ```xml
 <ItemGroup>
@@ -199,13 +194,11 @@ dotnet add week-03/Homework package Spectre.Console --version 0.57.2
 </ItemGroup>
 ```
 
-That line is the whole thing, and it matters more than it looks:
+A package is code that somebody else wrote and shared. Those three lines say your project uses one:
 
-- **The package belongs to the project, not the machine.** It's recorded in a file that lives in your repo.
-- **`dotnet build` restores it.** Anyone who clones your repo — me, on grading night, on a different computer — gets exactly that version automatically, without being told to install anything.
-- ⚠️ **Which is why a lab PC that wipes itself overnight doesn't matter here.** The project file remembers. You never re-install anything.
-
-> **"Restore," not "install."** The distinction is the reason this course can use libraries at all on machines you don't control.
+- **The package belongs to the project.** The line is in a file in your repo.
+- **`dotnet build` downloads it if it's missing.** That's called a *restore*. Anyone who clones your repo gets the same version without being told to install anything, and that includes me when I grade it.
+- **A school computer that gets wiped doesn't matter.** The project file still asks for the package, so the next build downloads it again.
 
 ---
 
@@ -213,36 +206,32 @@ That line is the whole thing, and it matters more than it looks:
 
 ```csharp
 // Inside Program.cs — needs `using Spectre.Console;` at the top of the file.
-var board = new Table();
-board.AddColumn("TIME");
-board.AddColumn("NAME");
-board.AddColumn("REASON");
-board.AddColumn("EXPECTED");
+var log = new Table();
+log.AddColumn("TITLE");
+log.AddColumn("ARTIST");
 
-foreach (SignOut s in outside)
+foreach (Spin spin in played)
 {
-    board.AddRow(s.Time, s.Name, s.Reason, s.Expected);
+    log.AddRow(Markup.Escape(spin.Title), Markup.Escape(spin.Artist));
 }
 
-AnsiConsole.Write(board);
+AnsiConsole.Write(log);
 ```
 
-**The `foreach` didn't change.** What went away is every alignment number, and the hand-counted header line, and the row of dashes. The columns are now as wide as their contents, worked out for you at the moment of printing:
+**It's the same `foreach`.** The number 16, the line of dashes and the spaces in the heading are gone. The table measures the text and sizes each column to fit:
 
 ```
-┌───────┬────────────┬────────────────┬──────────┐
-│ TIME  │ NAME       │ REASON         │ EXPECTED │
-├───────┼────────────┼────────────────┼──────────┤
-│ 14:20 │ Okonkwo    │ MET RUN        │ 15:00    │
-│ 14:20 │ Reyes      │ DIG OUT        │ 14:45    │
-│ 09:05 │ Lindqvist  │ FUEL           │ 10:30    │
-│ 14:57 │ Achterberg │ DIG OUT VENT 3 │ 16:30    │
-└───────┴────────────┴────────────────┴──────────┘
+┌─────────────────────────────────────────────┬──────────────────┐
+│ TITLE                                       │ ARTIST           │
+├─────────────────────────────────────────────┼──────────────────┤
+│ Nightjar                                    │ The Lamplighters │
+│ Slack Water                                 │ Marguerite Vance │
+│ Long Way Round                              │ The Ferrymen     │
+│ Long Way Round (live at the ferry terminal) │ The Ferrymen     │
+└─────────────────────────────────────────────┴──────────────────┘
 ```
 
-**The same three sign-outs as the hand-printed board, plus the one that sheared it.** `DIG OUT VENT 3` fits now, because the column was measured instead of guessed.
-
-Color and borders come from the same object — `.Border(TableBorder.Rounded)`, `.BorderColor(...)`, and markup like `[#e8b04b]MET RUN[/]` inside a cell. **All of that is yours to play with and none of it is graded.** No check in this course looks at what your program prints.
+Color and borders come from the same object — `.Border(TableBorder.Rounded)`, `.BorderColor(...)`, and colored text like `[#c792ea]Nightjar[/]` inside a cell. **All of that is yours to play with and none of it is graded.** No check in this course looks at what your program prints.
 
 > [!WARNING]
 > **Spectre is for OUTPUT. `Console.ReadLine()` is still how you read input.**
@@ -256,31 +245,31 @@ Color and borders come from the same object — `.Border(TableBorder.Rounded)`, 
 > This never happens when you test by hand and always happens when I run it. **Ask with `Console.ReadLine`, draw with `AnsiConsole`**, and the 2 points for "runs without crashing" stay yours.
 
 > [!NOTE]
-> **Square brackets are formatting instructions to Spectre**, so text a *user* typed goes through `Markup.Escape(...)` before it reaches a table cell — otherwise the night somebody asks for `[hold music]` takes the desk down. The lab's `Program.cs` already does this; it's here so the crash has a name if you meet it.
+> **Square brackets are formatting instructions to Spectre**, so text a *user* typed goes through `Markup.Escape(...)` before it reaches a table cell — otherwise somebody asking for `[hold music]` crashes the desk. The lab's `Program.cs` already does this.
 
 ---
 
 ## `Dictionary<K,V>` — finding things by name
 
-A list finds things by **position**. Often you want to find them by **name**:
+A list finds things by **position**. Often you want to find them by **name**. The station keeps its records on numbered shelves, and the DJ has a title and needs the shelf:
 
 ```csharp
 // Inside Program.cs:
-Dictionary<string, string> roles = new Dictionary<string, string>();
+Dictionary<string, string> shelves = new Dictionary<string, string>();
 
-roles["Okonkwo"] = "station leader";
-roles["Lindqvist"] = "generator mech";
-roles["Bhatt"] = "comms";
+shelves["Nightjar"] = "shelf 4";
+shelves["Slack Water"] = "shelf 2";
+shelves["Long Way Round"] = "shelf 4";
 
-Console.WriteLine(roles["Bhatt"]);      // comms
-Console.WriteLine(roles.Count);         // 3
+Console.WriteLine(shelves["Nightjar"]);   // shelf 4
+Console.WriteLine(shelves.Count);         // 3
 ```
 
-`Dictionary<string, string>` is *string keys, string values*. The **key** is what you look things up by, and it's unique — assigning `roles["Bhatt"]` again replaces the value rather than adding a second Bhatt.
+There are two types in the brackets. The first is the **key**, which is what you look things up by. The second is the **value**, which is what you get back. A key is in the dictionary once. Storing something else under `shelves["Nightjar"]` replaces the old value.
 
 ### The counting dictionary
 
-The other everyday shape is `Dictionary<string, int>`, where the value is a tally:
+The value can also be a number you're counting up. That's a `Dictionary<string, int>`:
 
 ```csharp
 // Inside a method that just worked out `name`:
@@ -298,44 +287,46 @@ The first time somebody calls there's no number to add to, so there are genuinel
 
 ### Reading a key that isn't there is a crash
 
-This is the one to remember, because it's the one that will bite you tonight:
+This is the one to remember, because it's the crash you're most likely to meet this week:
 
 ```csharp
-// Inside Program.cs, with that same `roles` dictionary:
-Console.WriteLine(roles["Halvorsen"]);
+// Inside Program.cs, with that same `shelves` dictionary:
+Console.WriteLine(shelves["Bird in the Rafters"]);
 ```
 
 ```
 Unhandled exception. System.Collections.Generic.KeyNotFoundException:
-The given key 'Halvorsen' was not present in the dictionary.
+The given key 'Bird in the Rafters' was not present in the dictionary.
 ```
 
-It does **not** return `null`, and it does **not** return `0`. It throws — and "a name that isn't on the list" is the most ordinary thing that will ever happen to a lookup.
+It does **not** return `null`, and it does **not** return `0`. It crashes. And somebody asking for a name that isn't there is going to happen all the time.
 
-> **Assigning a missing key creates it. *Reading* a missing key throws.** Those are different operations that look almost identical on the page.
+> **Storing under a new key creates it. *Reading* a key that isn't there crashes.** The two look almost the same on the page.
 
-The tool that asks first has a shape you already know:
+`TryGetValue` asks first:
 
 ```csharp
-// Inside Program.cs, where `who` is a name somebody typed:
-if (roles.TryGetValue(who, out string? role))
+// Inside Program.cs, where `wanted` is a title somebody typed:
+if (shelves.TryGetValue(wanted, out string? shelf))
 {
-    Console.WriteLine($"{who} - {role}");
+    Console.WriteLine(shelf);
 }
 else
 {
-    Console.WriteLine($"No '{who}' on this station.");
+    Console.WriteLine("not in the library");
 }
 ```
 
-**That is [last week's `TryParse`](../week-02/lecture-notes.md#parse-believes-tryparse-asks) on a different question.** Returns a `bool` — was it there? — and hands you the value through `out` when it was. Never throws.
+It returns `true` or `false`, and when it's `true` the value is in `shelf`. It never crashes. **[`int.TryParse`](../week-02/lecture-notes.md#parse-believes-tryparse-asks) does the same thing with numbers.**
 
-For counting, the same idiom gives you a clean "zero for a stranger":
+The same question gives you "zero for somebody who never called":
 
 ```csharp
 // Inside your class, wherever Regulars lives:
-public static int TimesCalled(string name)
+public static int TimesCalled(string? caller)
 {
+    string name = CallerLine.CallerName(caller);
+
     if (Regulars.TryGetValue(name, out int calls))
     {
         return calls;
@@ -344,9 +335,9 @@ public static int TimesCalled(string name)
 }
 ```
 
-*(`ContainsKey` followed by `Regulars[name]` is also correct. It looks the key up twice, which nobody will ever notice at this size.)*
+*(`ContainsKey` followed by `Regulars[name]` is also correct.)*
 
-> ⚠️ **Look at that parameter: `string name`, already cleaned.** If yours takes the caller **raw** — straight off `Console.ReadLine`, spaces and all — then cleaning it is the first line of the method, exactly as it is wherever you *store* the count. Look up `"  Dorothy  "` in a dictionary whose key is `"Dorothy"` and you get a miss, which reads back as **`0` for somebody who has rung all night**. Store under one spelling, look up under another, and the two never meet.
+> ⚠️ **Clean the name before you look it up**, the same way you clean it before you store it. If the key is `"Dorothy"` and you look up `"  Dorothy  "`, the dictionary doesn't find her, and you get **`0` for somebody who has called all night**. In your homework the method that cleans a name is `Switchboard.CallerName`.
 
 ### Walking a dictionary
 
@@ -358,7 +349,7 @@ foreach (KeyValuePair<string, int> entry in Regulars)
 }
 ```
 
-Each item is a **pair**: `.Key` and `.Value`. That's how you answer questions the dictionary doesn't answer directly — like *who called most*:
+Each item is a **pair**: `.Key` and `.Value`. Use this when you need to look at every entry. For example, *who called the most*:
 
 ```csharp
 // Inside your class:
@@ -380,9 +371,9 @@ public static string TheRegular()
 }
 ```
 
-⚠️ **`best` starts at `"nobody yet"` for a real reason: an empty dictionary means the loop never runs at all**, so whatever you set up beforehand is what comes back. That's the case you'll hit first, and it's the case you'll hit again at the end of the night.
+⚠️ **Why does `best` start at `"nobody yet"`?** If the dictionary is empty, the loop never runs, and the method returns whatever `best` was set to at the start.
 
-*(In week 9 this whole loop becomes one line. It's worth writing by hand once first, so that line means something.)*
+*(In week 9 this whole loop becomes one line.)*
 
 ### List or dictionary?
 
@@ -393,7 +384,7 @@ public static string TheRegular()
 | Order | the order you added them | not something to rely on |
 | Answers | *what happened, and in what order* | *how many / which one, for this name* |
 
-**They're not rivals, and most real programs have both.** In tonight's lab your shift ends with three rows in one table and two in the other — three calls, two callers — and that's the whole distinction on one screen.
+**Most real programs use both.** Tonight's lab does. Your shift ends with three rows in one table and two in the other, because three calls came from two people.
 
 ---
 
@@ -421,22 +412,23 @@ Keep it quiet out there.
 
 Here is precisely what happened. Your `List` and your `Dictionary` are objects held in your program's memory. **A program's memory exists for exactly as long as the program is running** — start to exit, no longer. When the process ends the operating system takes the memory back, and nothing that was in it was ever recorded anywhere else.
 
-The give-away is the part that *did* come back. In the demo, three sign-outs reappeared on every run:
+Look at what *did* come back. In the demo, three records were in the music log on every run:
 
 ```csharp
-outside.Add(new SignOut("14:20", "Okonkwo", "MET RUN", "15:00"));
+// Inside Program.cs:
+MusicLog.Play("Nightjar", "The Lamplighters");
 ```
 
-Those aren't saved data. They're **lines of source code**, and they run again every time the program starts. The row somebody typed at the prompt had no line of code behind it, so there was nothing to run again.
+Those are **lines of code**, and they run again every time the program starts. The record somebody typed at the prompt had no line of code behind it, so nothing put it back.
 
-> **A collection is a place to keep things while you work. It is not a place to keep things.**
+> **A list or a dictionary keeps things while the program runs. It doesn't save them.**
 
-⚠️ **There is nothing in this week that fixes it, and that's deliberate.** You cannot solve this with `List`, `Dictionary`, or Spectre — the tool you need is a way to put bytes somewhere that outlives the process.
+⚠️ **Nothing in this week fixes it.** You need a way to put your data somewhere that's still there after the program ends:
 
-- **Week 8** gives your list a file, and it survives the night for the first time.
-- **Week 10** gives it a database, and it becomes visible from a machine that isn't yours.
+- **Week 8** gives your list a file, and it's still there the next day.
+- **Week 10** puts it in a database, and other computers can see it.
 
-The rest of this course is, more or less, that one problem being answered properly. **Being annoyed by it tonight is the assignment.**
+Until then, it's fine to be annoyed by it.
 
 ---
 
@@ -453,8 +445,6 @@ The rest of this course is, more or less, that one problem being answered proper
 **`error NU1101: Unable to find package Spectre.Console`** — no network, or a typo in the name. The package is per-project and restored on build, so this fixes itself once you're online; nothing is permanently broken.
 
 **Your table crashes on something a user typed**, with a markup or `[` complaint — Spectre reads square brackets as instructions. Wrap typed values: `Markup.Escape(theirText)`.
-
-**`error CS1061: 'List<Call>' does not contain a definition for 'Count()'`** — `Count` is a property on a collection, not a method. No brackets: `Tonight.Count`.
 
 **Your count is always 1** — the `else` branch is running every time, which means `ContainsKey` is never true. Usually the name being counted was spelled differently each time (`"  Dorothy  "` vs `"Dorothy"`); clean it the same way in *both* methods.
 

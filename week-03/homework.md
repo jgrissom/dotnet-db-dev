@@ -8,7 +8,7 @@
 
 ## Part 1 — Finish the lab (nobody collects this)
 
-All five checks green, and the night lost at least once:
+[The lab](lab/README.md) ends with all five checks green, and your whole night lost on purpose:
 
 ```bash
 dotnet test week-03/Lab.Checks
@@ -21,7 +21,7 @@ Total tests: 5
 ```
 
 > [!IMPORTANT]
-> **You should have got all five in class.** If not, finish them first — the lab's Tasks 2–5 are the guided version of exactly what Part 2 asks you to do alone. Same tools, your station.
+> **Didn't get all five in class? Finish them first.** The lab's Tasks 2 to 5 are the guided version of what Part 2 asks you to do on your own station, with the same tools.
 
 ## Part 2 — Your station keeps the night (graded)
 
@@ -37,9 +37,9 @@ The `week-03` folder you copied in for the lab **already contains your homework'
 **1. Get back to your coursework window.** Still open on `dotnet-db-coursework` from the lab? You're there. Otherwise: **VS Code → File → Open Folder → `dotnet-db-coursework` → Open**, then the terminal with **`` Ctrl+` ``** — it opens standing at the top, where every command below runs.
 
 > [!NOTE]
-> **No `week-03` folder inside it?** The lab's setup didn't happen — [do that first](lab/README.md#setup). It's one copy out of `dotnet-db-starters` and it brings the whole week in.
+> **No `week-03` folder inside it?** You haven't copied the week in yet — [do Task 1 of the lab first](lab/README.md#task-1-in-full). It's one copy out of `dotnet-db-starters` and it brings the whole week in.
 
-**2. Carry both of your classes forward** — [the same one-move copy as every week](lecture-notes.md#and-then-its-gone), except this time there are two of them:
+**2. Carry both of your classes forward** — [the same copy command as last week](../week-02/lecture-notes.md#carrying-a-class-forward), except this time there are two of them:
 
 ```bash
 cp week-02/Homework/Station.cs week-03/Homework/
@@ -228,13 +228,6 @@ dotnet test week-03/Homework.Checks
 
 **1 of 4** — exactly where the paste left you.
 
-
-```bash
-dotnet test week-03/Homework.Checks
-```
-
-**1 of 4** — exactly where the paste left you. **Each method you write turns one of those blanks into something.**
-
 ### Task 2 in full
 
 **Check:** `Check2_TheNightIsKept`
@@ -247,6 +240,25 @@ dotnet test week-03/Homework.Checks
 
 > [!TIP]
 > **Stuck? Write what you can, then run the checks and *read* check 2.** It takes the line apart one question at a time — whether it came back at all, whether it carries the name and the request, whether the list kept it, and whether a nameless caller survives. **It says something different depending on how far you've got**, so run it again after each change.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+This is the whole method. Replace `FILL_THIS_IN` with the line your station puts on air, built from `name` and `request`. A `$"..."` string does it. It won't build until you do.
+
+```csharp
+public static string Take(string? caller, string? request)
+{
+    string name = Switchboard.CallerName(caller);
+    string line = FILL_THIS_IN;
+
+    Tonight.Add(line);
+
+    return line;
+}
+```
+
+</details>
 
 ```bash
 dotnet run --project week-03/Homework
@@ -283,10 +295,43 @@ Two halves, and the first one is back inside a method you already wrote.
 
 **Then write `TimesCalled(string? caller)`**, handing back an `int`: how many times that person has rung tonight, and **`0` for somebody who never has**, without throwing.
 
-⚠️ **Clean the name in here too** — the notes' example won't show you that, because its parameter arrives already clean. There's a warning under it saying why.
+⚠️ **Clean the name in here too**, the same way `Take` does. `"  Dorothy  "` and `"Dorothy"` have to be the same person.
 
 > [!TIP]
 > **Stuck? Write what you can, then run the checks and *read* check 3.** It asks about the stranger first — the one who has never rung — then about somebody who has, then whether the count goes up rather than resetting. **It says something different depending on how far you've got**, so run it again after each change.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Two pieces. This one goes inside `Take`, just above the `return`:
+
+```csharp
+    if (Regulars.ContainsKey(name))
+    {
+        Regulars[name] = Regulars[name] + 1;
+    }
+    else
+    {
+        Regulars[name] = 1;
+    }
+```
+
+And this is the second method. Replace `FILL_THIS_IN` with the cleaned name, which you get the same way `Take` does. It won't build until you do.
+
+```csharp
+public static int TimesCalled(string? caller)
+{
+    string name = FILL_THIS_IN;
+
+    if (Regulars.TryGetValue(name, out int calls))
+    {
+        return calls;
+    }
+    return 0;
+}
+```
+
+</details>
 
 ```bash
 dotnet run --project week-03/Homework
@@ -324,6 +369,25 @@ git commit -m "week 3: the desk knows its regulars"
 > [!TIP]
 > **Stuck? Write what you can, then run the checks and *read* check 4.** It reads the quiet night first, then the busy one, then whether the two actually differ — a sign-off that says the same thing either way is the one it catches. **It says something different depending on how far you've got**, so run it again after each change.
 
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace both `FILL_THIS_IN`s with your station's own words. The second one needs the number of calls in it, and that's `Tonight.Count`. It won't build until you do.
+
+```csharp
+public static string SignOff()
+{
+    if (Tonight.Count == 0)
+    {
+        return FILL_THIS_IN;
+    }
+
+    return FILL_THIS_IN;
+}
+```
+
+</details>
+
 ```bash
 dotnet run --project week-03/Homework
 ```
@@ -341,7 +405,6 @@ dotnet run --project week-03/Homework
 
 > [!IMPORTANT]
 > **Now run it the way I will run it: press Enter at every prompt and type nothing else.** That is exactly what the grader does. **If your program crashes on that, it scores 0 for "builds and runs" no matter how green your checks are.**
-
 
 Then let the checks have their say:
 
@@ -369,14 +432,14 @@ git commit -m "week 3: the request line renders"
 dotnet run --project week-03/Homework
 ```
 
-**Three rows again — but read who's in them.** Rows 1 and 2 are Dorothy, exactly as they were. Row 3 is the call you *just* made. **The caller from your last run is nowhere on this board**, and there is no way to get them back.
+**Three rows again, but read who's in them.** Rows 1 and 2 are Dorothy, exactly as they were. Row 3 is the call you *just* made. **The caller from your last run is nowhere on this board**, and there is no way to get them back.
 
 Dorothy came back because those two calls are **lines of code** in `Program.cs`, and lines of code run again every time. Your caller was only ever in memory. [The whole explanation is in the notes](lecture-notes.md#and-then-its-gone), and nothing you learned this week can fix it:
 
-- **Week 8** — your list gets a file, and survives the night for the first time.
-- **Week 10** — it gets a database, and stops being only yours.
+- **Week 8** — your list gets a file, and it's still there the next day.
+- **Week 10** — it goes into a database, and other computers can see it.
 
-**Nothing is broken. Being annoyed by this is the assignment.**
+**Nothing is broken.** Until then, it's fine to be annoyed by it.
 
 ## Part 3 — Repo hygiene (graded)
 
@@ -435,6 +498,7 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 
 ## 🆘 Stuck?
 
+- **`error CS0103: The name 'FILL_THIS_IN' does not exist in the current context`** — you pasted one of the *Show me the shape* hints and its blank is still there. The sentence above the hint says what goes in it.
 - **The checks can't find `Playlist`** — it needs to be `public`, spelled `Playlist`, in its own file **inside** `week-03/Homework/`.
 - **The checks can't find `Switchboard`** — `Switchboard.cs` didn't make the trip from week-02. Both classes come forward this week.
 - **`error CS0246: The type or namespace name 'Spectre' could not be found`** — `using Spectre.Console;` without the package. Run the `dotnet add` command from step 3 — project name before the word `package`. ⚠️ **This zeroes all four checks at once**, because nothing compiles.
@@ -463,7 +527,7 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 | 3+ commits touching `week-03/Homework/` 👀 | 2 | your repo |
 | `README.md` at the repo root that says whose repo this is 👀 | 1 | your repo |
 
-*The explain-it standard applies — I ask a couple of people in person each week. This week's likely questions: "what does your dictionary do when I ask it about somebody who's never called, and where in your code is that decided?", "your table has three rows and your regulars list has two — why?", and "which file changed when you ran `dotnet add package`, and what does that mean for a lab PC that wipes overnight?"*
+*The explain-it standard applies — I ask a couple of people in person each week. This week's likely questions: "what does your dictionary do when I ask it about somebody who's never called, and where in your code is that decided?", "your table has three rows and your regulars list has two — why?", and "which file changed when you ran `dotnet add package`, and what does that mean for a school computer that gets wiped?"*
 
 ## 📖 Reading for next week (~10 min)
 
@@ -471,4 +535,4 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 
 - **Come with two or three ideas.** Anything you find interesting: a tea collection, a climbing log, ghost sightings, a fantasy league, the contents of your fridge. The weirder the better — I'd rather grade fifteen odd projects than fifteen libraries.
 - ⚠️ **One rule, and it's the one that bites in week 12:** your topic must be able to grow **a second, related thing.** Albums *and reviews*. Trails *and the times you walked them*. Stations *and the calls they took*. If your idea is only ever one list of one kind of thing, it runs out of road — bring a different one.
-- **Then, in tonight's program:** you kept `Tonight` as a `List<string>`. If you wanted to know **what time each call came in**, what would have to change about that list? Write down your answer and bring it. *(You built the answer in the lab without being told that's what it was.)*
+- **Then, in tonight's program:** you kept `Tonight` as a `List<string>`. If you wanted to know **what time each call came in**, what would have to change about that list? Write down your answer and bring it. *(The lab's `Call` class is a hint.)*
