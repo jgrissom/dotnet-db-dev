@@ -206,6 +206,20 @@ git commit -m "Week 1: station class"
 - ⚠️ **Build it [by calling your own two methods](lecture-notes.md#methods-and-what-the-words-in-front-of-them-mean), not by retyping the text.** Two places that know your station’s name is one place too many — change the call sign later and a hard-coded sign-on quietly starts lying.
 - **The wording around them is yours.**
 
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with a call to your other method, the one that returns your city. It won’t build until you do. The words around the two calls are yours to change.
+
+```csharp
+public static string SignOn()
+{
+    return $"You're listening to {CallSign()}, broadcasting from {FILL_THIS_IN}.";
+}
+```
+
+</details>
+
 ```bash
 dotnet test week-01/Homework.Checks
 ```
@@ -232,6 +246,22 @@ MinutesUntilSignOff(2, 30)  →  150
 ```
 
 Both times become minutes past midnight, then you subtract: 5:00 is `5 * 60` = 300, and 2:30 is `(2 * 60) + 30` = 150. **300 − 150 = 150.** ⚠️ **Multiply the hour by 60 *before* adding the minutes** — brackets make it obvious, and getting it backwards is off-by-a-multiple-of-59, which the check names for you.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+This is the second method. Replace `FILL_THIS_IN` with your sign-off hour turned into minutes: call `SignOffHour()` and multiply it by 60. It won’t build until you do.
+
+```csharp
+public static int MinutesUntilSignOff(int hour, int minute)
+{
+    int now = (hour * 60) + minute;
+    int signOff = FILL_THIS_IN;
+    return signOff - now;
+}
+```
+
+</details>
 
 ```bash
 dotnet test week-01/Homework.Checks
@@ -333,6 +363,7 @@ git push
 
 ## 🆘 Stuck?
 
+- **`error CS0103: The name 'FILL_THIS_IN' does not exist in the current context`** — you pasted one of the *Show me the shape* hints and its blank is still there. The sentence above the hint says what goes in it.
 - **The checks say they can't find `Station`** — it needs to be `public`, spelled `Station` exactly, in `Homework/Station.cs`. ⚠️ **Methods written on their own in `Program.cs`, with no `Station` class around them, can't be found** — [they have to be inside a class](lecture-notes.md#where-your-code-has-to-live).
 - **`error CS0161: not all code paths return a value`** — you left `MinutesUntilSignOff` without a `return`, or its only `return` is inside an `if`.
 - **"Station has no public static method called SignOn"** but you wrote one — check the capital letters (`signOn` and `SignOn` are different names), and that it says `static`.

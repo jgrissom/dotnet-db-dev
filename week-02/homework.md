@@ -187,6 +187,20 @@ dotnet test week-02/Homework.Checks
 - Build it [on `TryParse`](lecture-notes.md#parse-believes-tryparse-asks), so words, blanks and `null` lose **without throwing**.
 - ⚠️ **`IsWinner` works the winning number out from `LuckyCallerNumber()`.** Type the number in twice and the two can disagree — and the check says so by name. Same single-source-of-truth rule as last week's sign-off countdown.
 
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+This is the second method. Replace `FILL_THIS_IN` with a call to your method that returns the winning number. It won’t build until you do.
+
+```csharp
+public static bool IsWinner(string? typed)
+{
+    return int.TryParse(typed, out int number) && number == FILL_THIS_IN;
+}
+```
+
+</details>
+
 ```bash
 dotnet test week-02/Homework.Checks
 ```
@@ -330,6 +344,7 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 
 ## 🆘 Stuck?
 
+- **`error CS0103: The name 'FILL_THIS_IN' does not exist in the current context`** — you pasted one of the *Show me the shape* hints and its blank is still there. The sentence above the hint says what goes in it.
 - **The checks can't find `Station`** — it didn't make the trip. `Station.cs` goes **inside** `Homework/`, next to `Program.cs`, and the class stays `public` and spelled `Station`.
 - **The checks can't find `Switchboard`** — same rules: `public`, exact spelling, and the file inside `Homework/`.
 - **`NullReferenceException` in `CallerName`** — `.Trim()` before the nothing-test. [Test first.](lecture-notes.md#readline-and-null)
