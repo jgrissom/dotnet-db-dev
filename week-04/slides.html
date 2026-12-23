@@ -457,7 +457,7 @@ section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 
 <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Count =&gt; _items.Count;
 
-<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">List</span>&lt;<span class="hljs-title">Lighthouse</span>&gt; <span class="hljs-title">All</span>()</span>
+<span class="hljs-function"><span class="hljs-keyword">public</span> List&lt;Lighthouse&gt; <span class="hljs-title">All</span>()</span>
 {
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;Lighthouse&gt;(_items);  <span class="hljs-comment">// a COPY</span>
 }
@@ -589,8 +589,8 @@ section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 ;" data-marpit-pagination-total="15">
 <h2 id="nothing-goes-straight-to-main-again">Nothing goes straight to <code>main</code> again</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git checkout -b the-registry
-git push -u origin the-registry
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git checkout <span class="hljs-attr">-b</span> the-registry
+git push <span class="hljs-attr">-u</span> origin the-registry
 </code></pre>
 <p>Then: open the pull request, read your own diff,</p>
 <p>and press <strong>Merge pull request</strong>.</p>
