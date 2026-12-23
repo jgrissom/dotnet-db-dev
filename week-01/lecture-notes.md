@@ -333,7 +333,7 @@ dotnet-db-coursework/     ← your VS Code window. git lives HERE. So does your 
 
 ### The gitignore, written before your first commit
 
-Run `git init`, then `git status`, and you get one line: `week-01/`. That is git being tidy — **it summarizes an untracked folder rather than listing what is inside it** — and it is hiding the problem. Ask for all of it:
+Run `git init`, then `git status`, and you get one line for everything in the week: `week-01/`. (On a Mac you may also see `.DS_Store`, a file Finder adds.) That is git being tidy — **it summarizes an untracked folder rather than listing what is inside it** — and it is hiding the problem. Ask for all of it:
 
 ```bash
 git status -u

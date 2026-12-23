@@ -472,7 +472,8 @@ Anyone still installing keeps going, and you help them.
   	week-01/
   ```
 
-- [ ] ⚠️ **Ask, and wait for an answer:** *"The terminal lists one line. The number on the icon is much bigger. Why are they different?"*
+- [ ] 💡 **On a Mac you may also see `.DS_Store`.** Finder adds that file when you open the folder. It goes away with the `.gitignore`
+- [ ] ⚠️ **Ask, and wait for an answer:** *"The terminal lists the week-01 folder on one line. The number on the icon is much bigger. Why are they different?"*
 - [ ] 📖 **Then explain:** *"git status lists a new folder as one line. It does not list what is inside it. This next command lists every file."*
 
   ```bash
