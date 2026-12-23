@@ -149,7 +149,7 @@ Anyone still installing keeps going, and you help them.
 
 - [ ] **Lids down. In the Explorer, open `week-01/Lab/Lab.csproj`.** Most of them have never looked inside one
 - [ ] 📖 *"C# does not run a file. It runs a project, and a project is a folder with one of these in it. This file says which version of .NET to build with. Later this term, commands add lines to it for you. You almost never edit it by hand."*
-- [ ] **Point at `bin` and `obj` in the Explorer, inside `Lab`.** 📖 *"These two folders were not in the folder you copied. Running the checks made them. The compiler writes its working files and the finished program in here. You never edit anything in them. Remember the two names. They come back when we get to git."*
+- [ ] **Point at `bin` and `obj` in the Explorer, inside `Lab`.** 📖 *"These two folders were not in the folder you copied. Running the desk made them. The compiler writes its working files and the finished program in here. You never edit anything in them. Remember the two names. They come back when we get to git."*
 - [ ] **Open `week-01/Lab/Program.cs`.** 📖 *"This is the whole program. Statements, top to bottom, with no class around them. The program starts at the first line of this file."*
 - [ ] 💡 **Ask, don't assume:** *"Has anyone written static void Main before?"* Hands up: *"static void Main is the older way to write the same thing, and both still work."* No hands: move on
 
@@ -216,7 +216,7 @@ Anyone still installing keeps going, and you help them.
 
 - [ ] **Lids up. The lab README, at *Task 2 in full*.** Its first step is pulling your file and copying it in
 - [ ] 📖 *"Task 2: first copy my file in. Then write SignOn, so the desk greets the DJ by name. It uses a dollar-sign string, like the four lines I just wrote. Task 3: work out the minutes until sunrise. Stop at the stop note after Task 3."*
-- [ ] 🎯 **Circulating:** the first thing to look for is the two copy commands. Somebody will have run them from the wrong folder. The terminal has to be standing in `dotnet-db-coursework`
+- [ ] 🎯 **Circulating:** look first at the pull and the copy at the start of Task 2. Somebody will have run them from the wrong folder. The terminal has to be standing in `dotnet-db-coursework`
 - [ ] 🎯 **Over a shoulder at Task 2:** *"Where does the station's name come from in your line?"* The answer you want is a call to `CallSign()`, not the letters typed again
 - [ ] ⚠️ **If your push is still going when the block starts,** they start Task 2 without your file. Their task doesn't need it, and the copy can wait a minute
 
@@ -335,9 +335,9 @@ Anyone still installing keeps going, and you help them.
 
 ## Lab C · Task 4 — 8 minutes
 
-- [ ] **Lids up. The lab README, at *Task 4 in full*.** Its first step is pulling your file and copying it in
-- [ ] 📖 *"Task 4: turn minutes on air into hours, and keep the half hours. This is the mistake I just made, in your own method. The compiler will not catch it for you. Check 4 will. Read what check 4 says when it fails. Stop at the stop note after Task 4."*
-- [ ] 🎯 **Circulating:** when a student's desk prints `5 hours on air`, ask *"Is that right for 330 minutes?"* and let them say what happened
+- [ ] **Lids up. The lab README, at *Task 4 in full*.** It starts by pulling your file and copying it in
+- [ ] 📖 *"Task 4: turn minutes on air into hours, and keep the half hours. The lab has you make the same mistake I just made, on purpose. The compiler will not catch it. Check 4 will. Read what check 4 says, then fix it. Stop at the stop note after Task 4."*
+- [ ] 🎯 **Circulating:** every desk prints `5 hours on air` partway through, because step 6 has them write the mistake. Ask *"Why is it 5?"* and let them say what happened
 - [ ] 💡 **Their fix is not the same as yours, and that is fine.** You changed a variable's type. They have the number `60` written in the method, and `60.0` does the same job
 
 ---
@@ -424,7 +424,7 @@ Anyone still installing keeps going, and you help them.
   Fills the hour: False
   ```
 
-- [ ] 🎞️ **GO TO SLIDE 5** — *Two files, two jobs* · *"Program.cs is what a person sees. It asks questions and prints answers. Playlist.cs holds the rules, and the rules are the part that has to be right. A test can call a public method on a class. A test cannot call anything in Program.cs. So the rules go in a class."*
+- [ ] 🎞️ **GO TO SLIDE 5** — *Two files, two jobs* · *"Program.cs is what a person sees. It asks questions and prints answers. Playlist.cs holds the rules, and the rules are the part that has to be right. A test can call a public method on a class. A test cannot call a method written in Program.cs. So the rules go in a class."*
 - [ ] 📖 **Tie it to their lab:** *"Your Broadcast.cs is the same idea. Every check tonight calls one of your methods in Broadcast.cs and looks at what comes back. No check reads what your program prints."*
 - [ ] 📖 **The forward line:** *"There is a folder in tonight's lab called Lab.Checks, and it is what counts your five checks. In week 7 you write one of your own."*
 - [ ] **Push it to the starters repo — both files this time, one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
@@ -440,7 +440,7 @@ Anyone still installing keeps going, and you help them.
 - [ ] **Lids up. The lab README, at *Task 5 in full*.** Its first step is pulling your files and copying them in
 - [ ] 📖 *"Task 5: answer a yes or no question. Is this hour in the overnight block? It hands back a bool, like my FillsTheHour. Then run the whole desk and read every line. You are done when the checks say five out of five and every line on the desk is true."*
 - [ ] 🎯 **Circulating:** the usual mistake is `&&` where `||` is needed. Ask *"Can an hour be 22 or later and also before 6?"*
-- [ ] 📖 **For anyone who's finished:** *"If you have five out of five, do the first item under Done early. It moves one of your methods into Program.cs and shows you the checks can no longer find it."*
+- [ ] 📖 **For anyone who's finished:** *"If you have five out of five, do the first item under Done early. You move one of your methods into Program.cs. The desk still works, and the checks can no longer find the method."*
 - [ ] ⚠️ **Stop when the timing table says to, wherever the room is.** The rest of the lab is the homework's Part 1
 
 ---
@@ -536,8 +536,8 @@ Anyone still installing keeps going, and you help them.
 - [ ] 📖 *"One repository for the whole course. Its address is what you hand in every week, and it never changes. It is private, because weeks 1 to 3 are the same exercises for all of you."*
 - [ ] **Show where collaborators are added: the repository's *Settings* → *Collaborators* → *Add people*.** You cannot finish this step on your own repository, because you are the person they add. 📖 **Say your GitHub username, and why:** *"Add me as a collaborator. It is three points, and it is the only way I can read your work."*
 - [ ] **Ask for hands:** *"Who has not added me yet?"* The setup guide asked for it. Sort those out during the next lab block. `Pending Invite` on their page is fine
-- [ ] **Connect and push. Copy the two lines from GitHub's own page**, under *…or push an existing repository from the command line*. Paste and run the `git remote add origin` line first, then the `git push -u origin main` line
-- [ ] 📖 *"GitHub gives you these two lines with your own username already in them. The first one tells git where the repository is. The second one sends my commit there."*
+- [ ] **Connect and push. Copy the lines from GitHub's own page**, under *…or push an existing repository from the command line*. Paste and run them one at a time, top to bottom. They start with `git remote add origin` and end with `git push -u origin main`
+- [ ] 📖 *"GitHub gives you these lines with your own username already in them. The first one tells git where the repository is. The last one sends my commit there."*
 - [ ] **Reload the GitHub page.** The `week-01` folder and the `.gitignore` are there, and no `bin` or `obj`
 - [ ] **✓ CHECKPOINT:** ask whether anyone has pushed to GitHub before. Tell the rest that a password prompt or a rejected push is normal the first time, and the homework's 🆘 section has both
 
@@ -549,7 +549,7 @@ Anyone still installing keeps going, and you help them.
 - [ ] 📖 *"Open the homework and do Part 2 now, while I am here. init, the four lines, your first commit, and your first push. It is graded, and it is the part most likely to ask you for a sign-in. Find that out now, with me in the room."*
 - [ ] 📖 *"Your first commit holds tonight's lab, however far you got. That is fine. Finishing the lab is Part 1 of the homework."*
 - [ ] 🎯 **Circulating:** go first to anyone whose `git push` asks for a password. GitHub does not accept passwords on the command line. The homework's 🆘 section has the fix
-- [ ] 🎯 **Check each screen for the number on the Source Control icon after the four lines are typed.** A number in the hundreds means the `.gitignore` is inside `week-01` and not at the top of the folder
+- [ ] 🎯 **Check each screen for the number on the Source Control icon after the four lines are typed.** If it is still over a hundred, the `.gitignore` isn't saved, has the wrong name, or is inside `Lab`. If the number looks right, check where the file is anyway. A `.gitignore` inside `week-01` works tonight and does nothing for week 2
 - [ ] ⚠️ **Stop when the timing table says to.** Anyone who has not pushed finishes Part 2 at home, before they write anything else
 
 ---
@@ -558,6 +558,6 @@ Anyone still installing keeps going, and you help them.
 
 - [ ] 🎞️ **GO TO SLIDE 7** — *Tonight, three things* · *"Three things. The compiler checks your types, and it does not check your answers. Your rules go in a class, where a test can call them. And your work is on GitHub, with nothing in it that the compiler wrote."*
 - [ ] 📖 **Say what the homework is:** *"The homework is a radio station of your own. You pick the call sign and the city. You write a Station class, the same shape as tonight's Broadcast. Part 1 is finishing tonight's lab, and Part 2 is the git you just did."*
-- [ ] ⚠️ **Repeat the two that cost points without any message:** *"Add me as a collaborator. And your class goes in its own file, and it is public."*
+- [ ] ⚠️ **Repeat the two the checks can't tell them about:** *"Add me as a collaborator. And commit as you go. I look for at least three commits on your homework."*
 - [ ] **Homework: the coursework repo URL in Canvas**
 - [ ] 🎯 **The forward line:** *"Next week a person types something your program did not expect, and the program has to deal with it."*

@@ -282,7 +282,7 @@ You've written a class before. What you probably haven't been told is **why the 
 
 The checks in tonight's lab call `Broadcast.SignOn("Marisol")` **directly** and look at what comes back. They never look at your output. They never look at `Program.cs`. They can't — nothing can.
 
-⚠️ **A method written at the bottom of `Program.cs` is invisible from outside**, even if you mark it `public`. It has to be in a class, in its own file. If the checks say they can't find your method and you're sure you wrote it, this is why.
+⚠️ **A method written at the bottom of `Program.cs` is invisible from outside.** You can't mark it `public` either: C# stops the build with `error CS0106`. It has to be inside a class. This course also puts each class in its own file, so you can find it, and so next week can copy it. If the checks say they can't find your method and you're sure you wrote it, this is why.
 
 **If your programs so far have been one file, top to bottom** — and for most people coming out of an intro course, they have been — this is the habit to break tonight. It's not tidiness:
 
@@ -339,7 +339,7 @@ Run `git init`, then `git status`, and you get one line: `week-01/`. That is git
 git status -u
 ```
 
-Now you see everything git can see: your three source files, and screen after screen of `bin/` and `obj/`. *(`git status` on its own is the one you'll type every day; `-u` is for when a folder is hiding its contents from you.)* That machinery is regenerated from your source on every build; nothing in it is yours, and none of it belongs in a repo:
+Now you see everything git can see: the source files, and screen after screen of `bin/` and `obj/`. *(`git status` on its own is the one you'll type every day; `-u` is for when a folder is hiding its contents from you.)* That machinery is regenerated from your source on every build; nothing in it is yours, and none of it belongs in a repo:
 
 > **A repo holds what you wrote. Everything generated can be regenerated — by anyone, from your source, any time.**
 
@@ -377,7 +377,7 @@ Then connect it to the repo you made on GitHub and push.
 > [!IMPORTANT]
 > **The repo has to exist on GitHub first — `git push` cannot create it.** If you haven't made it, it's two minutes: [`setup-guide.md` §5](setup-guide.md#5-github-an-account-your-coursework-repo-and-the-course-repo). Name it `dotnet-db-coursework`, set it **Private**, **don't** add a README, and add `jgrissom` as a collaborator. A push to a repo that isn't there fails with `Repository not found`.
 
-**GitHub shows you these two lines on the new-repo page** — use the ones it gives you, since they contain your username:
+**GitHub shows you these lines on the new-repo page** — use the ones it gives you, since they contain your username:
 
 ```bash
 git remote add origin https://github.com/YOUR-USERNAME/dotnet-db-coursework.git
@@ -393,7 +393,7 @@ git push
 ```
 
 > [!NOTE]
-> **Your first push will include `bin/` and `obj/`** — folders full of files you didn't write. That's normal, it's what everybody's first repo looks like, and **week 2 is where we clean it up** and make sure it never happens again. Don't go hunting for a fix now.
+> **Look at the repo on GitHub after your first push.** You should see your source files and the `.gitignore`, and no `bin/` or `obj/`. If they're there, the `.gitignore` was written after `git add`. Week 2 starts with how to fix that.
 
 ---
 
@@ -419,7 +419,7 @@ git push
 
 **Your answer is a whole number when it shouldn't be** — [whole ÷ whole = whole](#whole-numbers-and-real-numbers). Put a `.0` on one side, *before* the division.
 
-**The checks can't find your class** — it has to be `public`, in its own file, spelled exactly as the assignment says. [A method at the bottom of `Program.cs` is invisible to them.](#where-your-code-has-to-live)
+**The checks can't find your class** — it has to be `public`, in its own file, spelled exactly as the assignment says. [A method on its own at the bottom of `Program.cs`, outside any class, is invisible to them.](#where-your-code-has-to-live)
 
 **`fatal: not a git repository`** — you're not in the folder you ran `git init` in.
 

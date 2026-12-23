@@ -111,5 +111,5 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 | Your push asks you to sign in, on the projector | §0's push test is there to prevent this. Sign in, and carry on. |
 | Nobody says the `5` is wrong | Ask *"is that right?"* If it is still quiet: *"Eight songs at five minutes each. How many minutes is that?"* |
 | A student's `git push` asks for a password | GitHub does not accept passwords on the command line. The homework's 🆘 section has the fix. |
-| A student's Source Control number stays in the hundreds after the four lines | The `.gitignore` is inside `week-01`. It has to be at the top of `dotnet-db-coursework`. |
+| A student's Source Control number stays over a hundred after the four lines | The `.gitignore` isn't saved, has the wrong name, or is inside `Lab`. It has to be at the top of `dotnet-db-coursework`. |
 | The lab is finished early | The first item under *Done early?* in the lab README. It moves a method into `Program.cs` and shows that the checks can no longer find it. |

@@ -37,7 +37,7 @@ Then the terminal: **`` Ctrl+` ``**. It opens standing at the top of your repo, 
 git init
 ```
 
-The Source Control icon in the sidebar grows a badge with a number on it — every file in the folder, including hundreds you never wrote.
+The Source Control icon in the sidebar grows a badge with a number on it — every file in the folder, and you never wrote most of them.
 
 **2. Then the `.gitignore`, exactly as the demo did it** — [the four lines, before your first commit](lecture-notes.md#the-gitignore-written-before-your-first-commit). In the Explorer, click the empty space below the file list (so it lands at the root), **New File → `.gitignore`**, and type it **with that badge in view**:
 
@@ -108,7 +108,7 @@ dotnet-db-coursework/
 
 ### Write it
 
-**2. [A `Station` class in its own file](lecture-notes.md#where-your-code-has-to-live)** — `week-01/Homework/Station.cs`, `public`, holding five methods. ⚠️ **Its own file, not the bottom of `Program.cs`** — that’s the single most expensive mistake available this week. **This is the whole file’s shape, with every answer taken out** — the blanks are where your station shows up, and each one says which check it fails until you fill it:
+**2. [A `Station` class in its own file](lecture-notes.md#where-your-code-has-to-live)** — `week-01/Homework/Station.cs`, `public`, holding five methods. ⚠️ **Put every method inside the class, in this file, and none in `Program.cs`.** The checks can't call a method written on its own in `Program.cs`. Week 2 also copies `Station.cs` forward, so it has to be its own file. **This is the whole file’s shape, with every answer taken out** — the blanks are where your station shows up, and each one says which check it fails until you fill it:
 
 ```csharp
 public static class Station
@@ -147,7 +147,7 @@ public static class Station
 
 **Paste that and it builds — and all four checks are red.** That’s deliberate, and it’s what makes the loop below work: it compiles from the first minute, so you can fill in one method, run the checks, and watch exactly one go green.
 
-**Every command in this assignment runs from your terminal in `dotnet-db-coursework`, naming the week** — [the one place every command runs from](lecture-notes.md#the-project-not-the-file). Each task below gives you both, in the same order every time: **run your program first, then run the checks.** A green check ends the step, and a step that’s already over doesn’t get run — so look at your own program while you still have a question about it.
+**Every command in this assignment runs from your terminal in `dotnet-db-coursework`, naming the week** — [the one place every command runs from](lecture-notes.md#the-project-not-the-file). **Tasks 1 to 4 only run the checks.** Nothing in `Program.cs` calls your methods yet, so running the program would only show the placeholder line it came with. After Task 4 you replace `Program.cs`, and then you run it.
 
 | # | Check | What to do |
 |---|---|---|
@@ -167,12 +167,6 @@ public static class Station
 - **Four capital letters, starting with K or W.** That’s the real US convention, and the check enforces it.
 
 ```bash
-dotnet run --project week-01/Homework
-```
-
-Nothing has changed on screen yet — `Program.cs` is still the placeholder it shipped as, and you replace it in step 3. The checks are what can see this one.
-
-```bash
 dotnet test week-01/Homework.Checks
 ```
 
@@ -185,10 +179,6 @@ dotnet test week-01/Homework.Checks
 `City()` returns wherever your station broadcasts from.
 
 - A real town or an invented one — the code is the same either way, and the more specific it is, the better it reads at 3 AM.
-
-```bash
-dotnet run --project week-01/Homework
-```
 
 ```bash
 dotnet test week-01/Homework.Checks
@@ -215,10 +205,6 @@ git commit -m "Week 1: station class"
 - It must contain **your call sign and your city**.
 - ⚠️ **Build it [by calling your own two methods](lecture-notes.md#methods-and-what-the-words-in-front-of-them-mean), not by retyping the text.** Two places that know your station’s name is one place too many — change the call sign later and a hard-coded sign-on quietly starts lying.
 - **The wording around them is yours.**
-
-```bash
-dotnet run --project week-01/Homework
-```
 
 ```bash
 dotnet test week-01/Homework.Checks
@@ -248,10 +234,6 @@ MinutesUntilSignOff(2, 30)  →  150
 Both times become minutes past midnight, then you subtract: 5:00 is `5 * 60` = 300, and 2:30 is `(2 * 60) + 30` = 150. **300 − 150 = 150.** ⚠️ **Multiply the hour by 60 *before* adding the minutes** — brackets make it obvious, and getting it backwards is off-by-a-multiple-of-59, which the check names for you.
 
 ```bash
-dotnet run --project week-01/Homework
-```
-
-```bash
 dotnet test week-01/Homework.Checks
 ```
 
@@ -269,14 +251,14 @@ git commit -m "Week 1: countdown working"
 
 ### Then make it print
 
-**3. `week-01/Homework/Program.cs` prints the sign-on** and a countdown. The starter ships it with a placeholder line — replace the whole file with this. Small on purpose; everything worth checking lives in `Station.cs`:
+**`week-01/Homework/Program.cs` prints the sign-on** and a countdown. The starter ships it with a placeholder line — replace the whole file with this. Small on purpose; everything worth checking lives in `Station.cs`:
 
 ```csharp
 Console.WriteLine(Station.SignOn());
 Console.WriteLine($"{Station.MinutesUntilSignOff(2, 30)} minutes until sign-off.");
 ```
 
-Same two commands again. The program first — it’s the half the checks never look at:
+Save it, then run your program. The checks never look at this file, so this is the only way to see if it works:
 
 ```bash
 dotnet run --project week-01/Homework
@@ -341,7 +323,7 @@ Total tests: 4
 git push
 ```
 
-**Three or more commits touching `week-01/Homework/`, and they should mean something.** ⚠️ **Only commits that change your homework project count** — lab commits don't, so this measures the work being graded. If you followed the parts in order you already have them — `week 1 lab`, `station class`, `countdown working` tells a story; `a`, `b`, `asdf` doesn't. I read these.
+**Three or more commits touching `week-01/Homework/`, and they should mean something.** ⚠️ **Only commits that change your homework project count** — lab commits don't, so this measures the work being graded. If you followed the parts in order you already have them — `station class`, `countdown working`, `the station signs on` tells a story; `a`, `b`, `asdf` doesn't. I read these.
 
 > [!IMPORTANT]
 > **Check that `jgrissom` is on your repo's collaborator list** (Settings → Collaborators). It's worth 3 points, it's how I read your work at all, and a private repo I can't open is indistinguishable from an empty one.
@@ -351,7 +333,7 @@ git push
 
 ## 🆘 Stuck?
 
-- **The checks say they can't find `Station`** — it needs to be `public`, spelled `Station` exactly, in `Homework/Station.cs`. ⚠️ **A class written at the bottom of `Program.cs` is invisible to them, `public` or not** — [it has to be its own file](lecture-notes.md#where-your-code-has-to-live).
+- **The checks say they can't find `Station`** — it needs to be `public`, spelled `Station` exactly, in `Homework/Station.cs`. ⚠️ **Methods written on their own in `Program.cs`, with no `Station` class around them, can't be found** — [they have to be inside a class](lecture-notes.md#where-your-code-has-to-live).
 - **`error CS0161: not all code paths return a value`** — you left `MinutesUntilSignOff` without a `return`, or its only `return` is inside an `if`.
 - **"Station has no public static method called SignOn"** but you wrote one — check the capital letters (`signOn` and `SignOn` are different names), and that it says `static`.
 - **Check 4 says your countdown disagrees with your sign-off hour** — you typed a number instead of working it out from `SignOffHour()`.

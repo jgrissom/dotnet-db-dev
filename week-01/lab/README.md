@@ -226,18 +226,22 @@ dotnet test week-01/Lab.Checks
 
 **Check:** `Check3_TheClockCountsDownToSunrise`
 
-The Owl runs midnight to 6:00 AM. Given the time as an hour and a minute, return how many minutes are left until sunrise.
+The desk says `0 minutes until sunrise.` It should say how many minutes are left until 6:00 AM. The method that works that out is `MinutesUntilSunrise`, and right now it always returns 0.
+
+**1. Open `week-01/Lab/Broadcast.cs` and find `MinutesUntilSunrise`.** It's the method under the comment `TODO — Task 3`. It's given the time as two whole numbers, `hour` and `minute`.
+
+**2. Replace the `return 0;` inside that method.** There's another `return 0;` lower down, in `HoursOnAir`. Leave that one alone. Your code needs to do two things:
+
+- Turn the time into **minutes past midnight**: the hour times 60, plus the minutes. 2:15 is 2 × 60 + 15, which is 135.
+- Subtract that from **360** and return the result. 360 is 6:00 AM in minutes past midnight.
+
+Your method should give these answers:
 
 ```
 2:15 AM  →  225
 0:00     →  360
 5:59     →  1
 ```
-
-Two steps: turn the time you were given into **minutes past midnight**, then subtract that from **360**, which is what 6:00 AM is worth.
-
-> [!TIP]
-> If your answer is off by a multiple of 59, that's the order of operations — the hour has to be multiplied by 60 *before* the minutes are added. Brackets make it obvious: `(hour * 60) + minute`.
 
 <details>
 <summary><b>Stuck? Show me the shape</b></summary>
@@ -252,126 +256,189 @@ public static int MinutesUntilSunrise(int hour, int minute)
 
 </details>
 
-Now run the desk and read that line:
+**3. Save the file, then run the desk and type your name:**
 
 ```bash
 dotnet run --project week-01/Lab
 ```
 
-`0 minutes until sunrise` has become **`225 minutes until sunrise`**. Second lie, gone.
+`0 minutes until sunrise.` has changed to:
 
-Then let the checks agree with you:
+```
+225 minutes until sunrise.
+```
+
+**4. Run the checks:**
 
 ```bash
 dotnet test week-01/Lab.Checks
 ```
 
-**3 / 5.**
+**3 / 5.** Checks 1, 2 and 3 are green. If check 3 is still red, read its message. It shows the time it tried, the answer it wanted and the answer your method gave.
 
 > [!NOTE]
-> **In class, stop here.** Task 4 comes after the next part of the demo. Finished early? Try the sunrise item under [🚀 Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
+> **In class, stop here.** Task 4 comes after the next part of the demo. Finished early? Try **a second greeting** under [🚀 Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
 
 ### Task 4 in full
 
 **Check:** `Check4_TheHoursIncludeThePartHours`
 
-**First, bring in your instructor's code.** Pull the starters clone, then copy the file in:
+This task has two parts again. You copy in your instructor's new `Program.cs`, then you fix the hours.
+
+#### Part 1: copy in your instructor's file
+
+**1. Get the newest files from the starters repo:**
 
 ```bash
 git -C ../dotnet-db-starters pull
 ```
 
+**2. Copy your instructor's `Program.cs` over yours:**
+
 ```bash
 cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
 ```
 
-Then rebuild, so the desk picks the new code up:
+**3. Rebuild the desk so it uses the new file:**
 
 ```bash
 dotnet build week-01/Lab --no-incremental
 ```
 
-Your desk now prints `That's 5.375 minutes a song.` That's the line your instructor just fixed. **Now the same mistake is waiting in your own method.**
-
-Given minutes already broadcast, return how many **hours** that is — including the part hours.
-
-```
-330 minutes  →  5.5
-90 minutes   →  1.5
-60 minutes   →  1
-```
-
-> [!CAUTION]
-> **This is the one you watched break during the demo.** The obvious answer is wrong, it's wrong *silently*, and there is no error and no warning of any kind:
->
-> ```csharp
-> return minutes / 60;      // 330 minutes -> 5.   Not 5.5.
-> ```
->
-> Both sides are whole numbers, so C# does whole-number division and drops the remainder — **before** the answer ever becomes a `double`. [The full explanation is in the notes](../lecture-notes.md#whole-numbers-and-real-numbers), and the fix is one character:
->
-> ```csharp
-> return minutes / 60.0;
-> ```
-
-The remainder is gone before the `double` ever gets involved — silently, every time. It's the most common silent wrong answer in early C#, which is why it's a whole check.
-
-> [!TIP]
-> **Stuck? Write what you can, then run the checks and *read* check 4.** It doesn't just say you're wrong — it names the call it made, what came back, and the one character that makes the difference. **It says something different depending on how far you've got**, so run it again after each change.
-
-Run the desk:
+**4. Run the desk and type your name:**
 
 ```bash
 dotnet run --project week-01/Lab
 ```
 
-**`5.5 hours on air so far tonight`** — with `minutes / 60` it would say `5`, and nothing would warn you it was wrong.
+There's one new line, just under `Request line:  True`:
 
-The checks are what notice:
+```
+That's 5.375 minutes a song.
+```
+
+That's the line your instructor fixed in the demo. You don't change it. (Working at home, you've had this line since Task 2.)
+
+#### Part 2: write `HoursOnAir`
+
+The desk still says `0 hours on air so far tonight.` The station has been on air for 330 minutes, which is five and a half hours. In this part you'll make the same mistake your instructor made in the demo, see what catches it, and then fix it.
+
+**5. Open `week-01/Lab/Broadcast.cs` and find `HoursOnAir`.** It's the method under the comment `TODO — Task 4`. It's given a number of minutes as an `int`.
+
+**6. Replace the `return 0;` inside that method with this line, and save.** It's wrong on purpose:
+
+```csharp
+        return minutes / 60;
+```
+
+**7. Run the desk and type your name:**
+
+```bash
+dotnet run --project week-01/Lab
+```
+
+```
+5 hours on air so far tonight.
+```
+
+It should be 5.5. The program built with no error and no warning, and the half hour is missing. `minutes` and `60` are both whole numbers, so C# does whole-number division and drops the remainder. [The notes explain why](../lecture-notes.md#whole-numbers-and-real-numbers).
+
+**8. Run the checks:**
 
 ```bash
 dotnet test week-01/Lab.Checks
 ```
 
-**4 / 5.**
+**Still 3 / 5.** Find check 4 in the output and read its message. It starts like this:
+
+```
+330 minutes is five and a half hours. HoursOnAir(330) returned 5.
+```
+
+**9. Fix it. Change `60` to `60.0`, and save:**
+
+```csharp
+        return minutes / 60.0;
+```
+
+`60.0` is a `double`. When either side of a division is a `double`, C# keeps the decimals.
+
+**10. Run the desk and type your name:**
+
+```bash
+dotnet run --project week-01/Lab
+```
+
+```
+5.5 hours on air so far tonight.
+```
+
+**11. Run the checks:**
+
+```bash
+dotnet test week-01/Lab.Checks
+```
+
+**4 / 5.** Only check 5 is still red.
 
 > [!NOTE]
-> **In class, stop here.** Task 5 comes after the next part of the demo. Working at home? Carry straight on.
+> **In class, stop here.** Task 5 comes after the next part of the demo. Finished early? Try **a second greeting** under [🚀 Done early?](#-done-early). Working at home? Carry straight on.
 
 ### Task 5 in full
 
 **Check:** `Check5_TheOwlKnowsWhenItsLate`
 
-**First, bring in your instructor's code.** Pull the starters clone, then copy two files in:
+This is the last one. You copy in your instructor's two files, then you write a method that answers a yes or no question.
+
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
 
 ```bash
 git -C ../dotnet-db-starters pull
 ```
 
+**2. Copy your instructor's `Program.cs` over yours:**
+
 ```bash
 cp ../dotnet-db-starters/demo/week-01/Program.cs week-01/Lab/
 ```
+
+**3. Copy the new file, `Playlist.cs`, next to it:**
 
 ```bash
 cp ../dotnet-db-starters/demo/week-01/Playlist.cs week-01/Lab/
 ```
 
-Then rebuild, so the desk picks the new code up:
+(Working at home, you copied both files at Task 2. Copying them again changes nothing.)
+
+**4. Rebuild the desk so it uses the new files:**
 
 ```bash
 dotnet build week-01/Lab --no-incremental
 ```
 
-`Playlist.cs` is new: it's the class your instructor just moved the minutes-a-song rule into, and `Program.cs` now calls it. (Working at home, you copied both at Task 2. Copying them again changes nothing.) **Open `week-01/Lab/Playlist.cs` and read `FillsTheHour`** — it answers a yes or no question and hands back a `bool`, which is what your Task 5 method does too.
+**5. Open `week-01/Lab/Playlist.cs` and read the method `FillsTheHour`.** It answers a yes or no question, so it returns a `bool`, which is `true` or `false`. Your method for this task works the same way. Don't change this file.
 
-The overnight block runs **22:00 through 05:59**. Return `true` when the hour you're given (0–23) is inside it.
+#### Part 2: write `IsOvernight`
+
+The desk says `Overnight block: False`, and it's 2:15 in the morning. The overnight block runs from 10:00 PM to 6:00 AM. On a 24-hour clock, that's hours 22 and 23, then hours 0 to 5.
+
+**6. Open `week-01/Lab/Broadcast.cs` and find `IsOvernight`.** It's the method under the comment `TODO — Task 5`. It's given an `hour` from 0 to 23.
+
+**7. Replace the `return false;` inside that method.** An hour is overnight if **either** of these is true:
+
+- it's 22 or later
+- it's before 6
+
+You need three pieces of C#: `>=` means *at least*, `<` means *less than*, and `||` means *or*.
+
+Your method should give these answers:
 
 ```
 22, 23, 0, 1, 3, 5   →  true
 6, 9, 12, 17, 21     →  false
 ```
-
-The block **wraps past midnight**, which makes this more interesting than it looks — an hour counts if it's late enough **or** early enough. The syntax you need: **`>=`** is *at least*, **`<`** is *less than*, and **`||`** is *or* — true when either side is true.
 
 <details>
 <summary><b>Stuck? Show me the shape</b></summary>
@@ -382,17 +449,26 @@ return hour >= 22 || hour < 6;
 
 </details>
 
-Check the two boundaries when you're done: **6 is not overnight, and 22 is.** Off-by-one at a boundary is the way this one usually fails.
-
-One last run — and this time read the whole thing top to bottom:
+**8. Save the file, then run the desk and type your name:**
 
 ```bash
 dotnet run --project week-01/Lab
 ```
 
-`Overnight block: True`, the DJ greeted by name, `225 minutes until sunrise`, `5.5 hours on air`. **Every line that lied when you started now tells the truth, and you made each one true.** The music lines under them are your instructor's. The Owl is on the air. 🦉
+Read every line from the greeting down. If you typed `Jo` and kept the greeting from Task 2, you see:
 
-Now make it official:
+```
+KDXR 88.1 The Owl - you're on with Jo.
+
+Local time is 2:15 AM.
+Overnight block: True
+225 minutes until sunrise.
+5.5 hours on air so far tonight.
+```
+
+**All four things that were wrong at the start are fixed, and you fixed every one.** Your instructor's lines about tonight's music come after them. The Owl is on the air. 🦉
+
+**9. Run the checks:**
 
 ```bash
 dotnet test week-01/Lab.Checks
@@ -401,14 +477,14 @@ dotnet test week-01/Lab.Checks
 **5 / 5.**
 
 > [!NOTE]
-> **In class, stop here** — or, if there's time left in the block, start on [🚀 Done early?](#-done-early). The first item is the one to do. **Your work isn't saved anywhere but this machine yet.** The last part of tonight puts it on GitHub.
+> **In class, stop here.** If there's time left in the block, do the first item under [🚀 Done early?](#-done-early). **Your work is only on this machine so far.** The last part of tonight puts it on GitHub.
 
 ## Rules
 
 > [!IMPORTANT]
 > - **Never edit `Lab.Checks`** — it's how you know you're done, and next week it's how I know too.
 > - Don't rename `Broadcast`, or its methods. The checks find them by name.
-> - `Program.cs` is fine as it is. If you want to play with it, finish the checks first — the copy at the start of Tasks 2, 4 and 5 replaces it.
+> - Don't change `Program.cs` until all five checks are green. Tasks 2, 4 and 5 each replace it with your instructor's copy.
 > - Don't write in `Playlist.cs`. It's your instructor's.
 
 ## 🆘 Stuck?
@@ -429,10 +505,19 @@ dotnet test week-01/Lab.Checks
 
 ## 🚀 Done early?
 
-You will be. These are real, and the first one is the most useful thing you can do tonight.
+None of these are checked.
 
-- ⭐ **Prove the split to yourself.** Cut `HoursOnAir` out of `Broadcast.cs`, paste it at the bottom of `Program.cs`, mark it `public static`, and run the checks. Watch check 4 stop being able to find it *at all* — `public` doesn't help, and neither does anything else. Then put it back. That's five minutes and it's the idea the whole course rests on.
-- **Break check 4 the silent way.** Change `60.0` back to `60`, run, and read the failure message — not the number, the message. It's telling you the same thing the minutes-a-song line told you in the demo, and it's the shape of every failure message you'll get this term.
-- **Make the sign-on know what time it is.** Feed `SignOn` an hour as well as a name, and have it say something different before 3 AM than after.
-- **Print the sunrise countdown as hours and minutes** instead of a lump of minutes. `/` and `%` together will do it. ⚠️ Watch the `/` — you now know exactly what it does to whole numbers.
-- **Add a method of your own** — `Broadcast.NextTrackIn(int minutes)`, or a station ident that changes with the hour. Nothing checks it. That's rather the point.
+**After Task 5:**
+
+- ⭐ **See why your methods go in `Broadcast.cs`.** This is the one to do first.
+  1. Cut the whole `HoursOnAir` method out of `Broadcast.cs`.
+  2. Paste it at the very bottom of `Program.cs`, and delete the word `public` from it. C# doesn't allow `public` there.
+  3. In `Program.cs`, change `Broadcast.HoursOnAir(330)` to `HoursOnAir(330)`. Save both files.
+  4. Run the desk. It still says `5.5 hours on air so far tonight.`
+  5. Run the checks. They don't even build: `error CS0117: 'Broadcast' does not contain a definition for 'HoursOnAir'`. The method works, but the checks can't reach it inside `Program.cs`.
+  6. Undo all of it in both files (<kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>), save, and run the checks again. You should be back to **5 / 5**.
+- **Print the sunrise countdown as hours and minutes**, like `3 hours and 45 minutes until sunrise.` `225 / 60` gives you the hours, and `225 % 60` gives you the minutes left over. This time, dropping the remainder is what you want.
+
+**Any time after Task 3:**
+
+- **Write a second greeting.** Add a new method to `Broadcast.cs` called `LateSignOn`, which takes the DJ's name and the hour, and says something different before 3 AM. Leave `SignOn` as it is, because check 2 calls it with only a name. To see yours, call it from `Program.cs`. If you still have Task 4 or 5 to do, their copy step replaces `Program.cs`, so you'd have to add that call again.

@@ -104,7 +104,7 @@ The answer is **5.375**. No error. No warning.
 
 A test can call a `public` method on a class.
 
-A test **cannot** call anything in `Program.cs`.
+A test **cannot** call a method written in `Program.cs`.
 
 <br>
 
