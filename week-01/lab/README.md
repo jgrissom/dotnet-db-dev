@@ -107,15 +107,15 @@ public static string SignOn(string djName)
 
 ⚠️ **What's worth noticing before you start:** all of tonight's work happens in `Broadcast.cs` and none of it in `Program.cs`. That isn't a filing preference — it's the only reason the checks can see your work at all.
 
-**Here is every file in the folder, and what you do to it:**
+**That's all of Task 1. Don't write any code yet.** This table is for reference: it shows which files the later tasks use.
 
-| File | What you do to it |
+| File | When you use it |
 |---|---|
-| `week-01/Lab/Broadcast.cs` | **everything.** Four methods to fill in |
-| `week-01/Lab/Program.cs` | read it, don't change it — it's what a human sees. **Your instructor adds to it during the demo**, and you copy the new version in at the start of Tasks 2, 4 and 5 |
-| `week-01/Lab/Playlist.cs` | **your instructor's.** It isn't in the starter — you copy it in at Task 5 (at Task 2, if you're working at home). You never write in it |
-| `week-01/Lab.Checks/` | **never edit.** It's how you know you're done |
-| `week-01/Homework/`, `Homework.Checks/` | tonight: nothing. They're the homework's starting point |
+| `week-01/Lab/Broadcast.cs` | **Tasks 2 to 5.** You fill in one method per task, and this is the only file you write in |
+| `week-01/Lab/Program.cs` | **Never edit it.** It prints what a person sees. Your instructor adds to it during the demo, and Tasks 2, 4 and 5 each start by copying in the new version |
+| `week-01/Lab/Playlist.cs` | **Never edit it.** It's your instructor's, and you don't have it yet. Task 5 has you copy it in (Task 2, if you're working at home) |
+| `week-01/Lab.Checks/` | **Never edit it.** You run it at the end of every task |
+| `week-01/Homework/`, `Homework.Checks/` | **Not tonight's lab.** They're where the homework starts |
 
 > [!NOTE]
 > **Notice what the checks never look at: your output.** They call your methods and inspect what comes back. That's why `Broadcast.cs` exists separately from `Program.cs` — and it's the shape [every homework this term asks for](../lecture-notes.md#where-your-code-has-to-live). Put a method in `Program.cs` instead and nothing can reach it, `public` or not.
