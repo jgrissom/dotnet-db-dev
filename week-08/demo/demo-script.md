@@ -212,18 +212,10 @@ Tonight the desk's night survives the program that keeps it. From this week on, 
 
 - [ ] 📖 *"There it is. The switchboard, on disk, and it outlived the program. Dorothy, four calls, and the song she asked for. Every property the serializer could read went in."*
 
-- [ ] **Push it — the file, then the commit, then the push.** Silent; they watch
+- [ ] **Push it to the starters repo — one block copies the file there, commits there, and pushes.** Silent; they watch. `main -> main` at the end means it reached GitHub
 
   ```bash
-  mkdir -p ../dotnet-db-starters/demo/week-08 && cp week-08/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-08/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: the switchboard saves"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  mkdir -p ../dotnet-db-starters/demo/week-08 && cp week-08/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-08/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: the switchboard saves" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 - [ ] 📖 *"My switchboard is in the starters repo now. You copy it into your project, so it's sitting there while you write the rotation's Save."*
@@ -320,18 +312,10 @@ Tonight the desk's night survives the program that keeps it. From this week on, 
 - [ ] **Press `q`.** Then open the file again
 - [ ] 📖 *"And quitting just wrote the zeros back over the file. Load got the calls wrong, and Save wrote the wrong number to disk."*
 
-- [ ] **Push it.** Silent
+- [ ] **Push it to the starters repo — one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-08/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-08/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: the switchboard loads"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-08/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-08/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: the switchboard loads" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
@@ -483,18 +467,10 @@ Tonight the desk's night survives the program that keeps it. From this week on, 
 - [ ] 🎯 *"Four calls and Nightjar, after a restart. The switchboard remembers the night."*
 - [ ] **Press `q`**
 
-- [ ] **Push both files.** Silent
+- [ ] **Push it to the starters repo — both files, one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-08/Lab/Caller.cs week-08/Lab.Tests/SwitchboardTests.cs ../dotnet-db-starters/demo/week-08/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: callers keep their calls, and the fact that proves it"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-08/Lab/Caller.cs week-08/Lab.Tests/SwitchboardTests.cs ../dotnet-db-starters/demo/week-08/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 8 demo: callers keep their calls, and the fact that proves it" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---

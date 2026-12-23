@@ -201,15 +201,13 @@ Anyone still installing keeps going, and you help them.
   Request line:  True
   ```
 
-- [ ] **Push it to the starters repo — one block: copy the file, commit, push.** They watch
+- [ ] **Push it to the starters repo — one block copies the file there, commits there, and pushes.** They watch. `main -> main` at the end means it reached GitHub
 
   ```bash
-  mkdir -p ../dotnet-db-starters/demo/week-01 && cp week-01/Lab/Program.cs ../dotnet-db-starters/demo/week-01/ &&
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: four types" &&
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  mkdir -p ../dotnet-db-starters/demo/week-01 && cp week-01/Lab/Program.cs ../dotnet-db-starters/demo/week-01/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: four types" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
-- [ ] ⚠️ **An error stops the block where it happened.** If the commit went through and only the push failed, don't run the block again: it stops at *nothing to commit*. Run only its last line
+- [ ] ⚠️ **An error stops the block where it happened.** If the commit went through and only the push failed, don't run the block again: it stops at *nothing to commit*. Run only the last part, from `git -C ../dotnet-db-starters pull --rebase` on
 - [ ] 📖 *"That sent my Program.cs to the starters repo. Most of it was git, and git is the last thing we do tonight. For now, your lab gives you the commands that bring my file to you."*
 
 ---
@@ -327,12 +325,10 @@ Anyone still installing keeps going, and you help them.
   ```
 
 - [ ] 🎞️ **GO TO SLIDE 4** — *What the compiler cannot catch* · *"The compiler checks that your types line up. It does not check that your answer is right. The first mistake tonight broke a type promise, and the compiler stopped me. The second one broke no promise, so it said nothing. Something other than the compiler has to check the answer."*
-- [ ] **Push it to the starters repo — one block: copy the file, commit, push**
+- [ ] **Push it to the starters repo — one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-01/Lab/Program.cs ../dotnet-db-starters/demo/week-01/ &&
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: minutes a song" &&
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-01/Lab/Program.cs ../dotnet-db-starters/demo/week-01/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: minutes a song" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
@@ -431,12 +427,10 @@ Anyone still installing keeps going, and you help them.
 - [ ] 🎞️ **GO TO SLIDE 5** — *Two files, two jobs* · *"Program.cs is what a person sees. It asks questions and prints answers. Playlist.cs holds the rules, and the rules are the part that has to be right. A test can call a public method on a class. A test cannot call anything in Program.cs. So the rules go in a class."*
 - [ ] 📖 **Tie it to their lab:** *"Your Broadcast.cs is the same idea. Every check tonight calls one of your methods in Broadcast.cs and looks at what comes back. No check reads what your program prints."*
 - [ ] 📖 **The forward line:** *"There is a folder in tonight's lab called Lab.Checks, and it is what counts your five checks. In week 7 you write one of your own."*
-- [ ] **Push it to the starters repo — one block, both files this time**
+- [ ] **Push it to the starters repo — both files this time, one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-01/Lab/Program.cs week-01/Lab/Playlist.cs ../dotnet-db-starters/demo/week-01/ &&
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: the rule moves into a class" &&
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-01/Lab/Program.cs week-01/Lab/Playlist.cs ../dotnet-db-starters/demo/week-01/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 1 demo: the rule moves into a class" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---

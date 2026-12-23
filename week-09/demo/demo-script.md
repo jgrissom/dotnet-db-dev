@@ -297,18 +297,10 @@ Tonight the desk learns to answer questions. You work on the **switchboard** and
   git add . && git commit -m "week 9: Find and Load, one line each"
   ```
 
-- [ ] **Push it to the starters repo — copy the files there, commit there, then push.** Silent; they watch
+- [ ] **Push it to the starters repo — one block copies the files there, commits there, and pushes.** Silent; they watch. `main -> main` at the end means it reached GitHub
 
   ```bash
-  mkdir -p ../dotnet-db-starters/demo/week-09 && cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/ && cp week-09/Lab.Tests/SwitchboardTests.cs ../dotnet-db-starters/demo/week-09/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: Find and Load, one line each, and the fact"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  mkdir -p ../dotnet-db-starters/demo/week-09 && cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/ && cp week-09/Lab.Tests/SwitchboardTests.cs ../dotnet-db-starters/demo/week-09/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: Find and Load, one line each, and the fact" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 - [ ] 📖 *"My switchboard and my test are in the starters repo now. You copy both in before you start."*
@@ -459,18 +451,10 @@ Tonight the desk learns to answer questions. You work on the **switchboard** and
   git add . && git commit -m "week 9: Sum and Where"
   ```
 
-- [ ] **Push it to the starters repo.** Silent
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/ && cp week-09/Lab/Hour.cs ../dotnet-db-starters/demo/week-09/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: Sum and Where"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/ && cp week-09/Lab/Hour.cs ../dotnet-db-starters/demo/week-09/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: Sum and Where" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
@@ -586,18 +570,10 @@ Tonight the desk learns to answer questions. You work on the **switchboard** and
   git add . && git commit -m "week 9: the running order, read without airing it"
   ```
 
-- [ ] **Push it to the starters repo.** Silent
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-09/Lab/Hour.cs ../dotnet-db-starters/demo/week-09/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: the running order, read without airing it"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-09/Lab/Hour.cs ../dotnet-db-starters/demo/week-09/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: the running order, read without airing it" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
@@ -770,18 +746,10 @@ Tonight the desk learns to answer questions. You work on the **switchboard** and
   git add . && git commit -m "week 9: the busiest two, and the regular"
   ```
 
-- [ ] **Push it to the starters repo.** Silent
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: the busiest two, and the regular"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-09/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-09/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: the busiest two, and the regular" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
@@ -890,18 +858,10 @@ Tonight the desk learns to answer questions. You work on the **switchboard** and
   git add . && git commit -m "week 9: a question, and an answer"
   ```
 
-- [ ] **Push it to the starters repo.** Silent
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  cp week-09/Lab.Tests/BusyCallerTests.cs ../dotnet-db-starters/demo/week-09/
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: a question, and an answer"
-  ```
-
-  ```bash
-  git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  cp week-09/Lab.Tests/BusyCallerTests.cs ../dotnet-db-starters/demo/week-09/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 9 demo: a question, and an answer" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 - [ ] 🎯 **Define done on their machine:** *"You are done when `dotnet test week-09/Lab.Checks` says five out of five. When you press n, all three of your lines have an answer. And when you press f and type Water, the desk finds Slack Water."*
