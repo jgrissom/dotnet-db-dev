@@ -1,6 +1,6 @@
 # Week 2 — Lecture Notes
 
-Your at-home reference for the week. Two subjects tonight, and they meet at the same idea — **the limits of things that protect you**: what your `.gitignore` *can't* do (and the three-command repair), and the mistakes the compiler can't catch, because they happen after compiling is over.
+Your at-home reference for the week. Two subjects: what your `.gitignore` *can't* do and how to get a file back out of a repository, and the mistakes the compiler can't catch, because they happen after it has finished.
 
 **Rule for reading the code blocks:** every one of them either *is* a complete file, or the line above it says which file it goes inside. Nothing here is a fragment you're expected to guess the home of.
 
@@ -145,8 +145,8 @@ A repo's `README.md` renders on its front page — it's the first thing anyone s
 
 Ada Lovelace · .NET Database Development, one folder per week.
 
-- week-01 — toolchain, first program, my own station
-- week-02 — input that lies, .gitignore, the request line
+- week-01 — KDXR signs on, and a station of my own
+- week-02 — input a program can't trust, and the request line
 ```
 
 That's genuinely enough. Growing the list by a line each week is a nice habit and takes ten seconds.
@@ -192,13 +192,13 @@ return typed.Trim();
 
 ## Warnings are not decoration
 
-Write `string raw = Console.ReadLine();` — no `??` — and the editor puts a squiggle under it, and every build prints:
+Write `string raw = Console.ReadLine();`, with no `??`, and the compiler prints this when it builds:
 
 ```
 warning CS8600: Converting null literal or possible null value to non-nullable type.
 ```
 
-**The program still builds and still runs.** That's what makes it a warning and not an error — and it's also what makes it dangerous, because you've been scrolling past these for a semester.
+**The program still builds and still runs.** That's what makes it a warning and not an error — and it's also what makes it dangerous, because a warning is easy to scroll past.
 
 Here's the precise difference, and it's worth having exactly:
 
@@ -212,12 +212,12 @@ Warnings have codes like errors do (`CS8600`, `CS8604`) and they're just as sear
 
 ## Parse believes, TryParse asks
 
-Everything `ReadLine` gives you is **text**. `"-41.5"` — quotes on, a string. Arithmetic needs the number, and there are two ways to get it:
+Everything `ReadLine` gives you is **text**. `"41"`, with the quotes on, is a string. Arithmetic needs the number, and there are two ways to get it:
 
 **`Parse` believes the input:**
 
 ```csharp
-double reading = double.Parse(raw);   // works — until raw is "-41.5 C"
+int degrees = int.Parse(raw);   // works — until raw is "41 F"
 ```
 
 Hand `Parse` anything that isn't exactly a number and it **throws a `FormatException` and the program dies right there.** Not a compile error, not a warning — the build was clean. A *runtime* crash, caused by input that didn't exist until someone typed it. **No compiler in any language can check a value that arrives after compiling is over.** This is the week's whole point:
@@ -269,7 +269,7 @@ Your program isn't only run by patient humans. The grader feeds it a few blank l
 
 The shape this course uses instead, everywhere:
 
-> **Ask once. If the answer is unusable, return something graceful and move on.** A caller who won't give a name is "some night owl". A marker that isn't a number is "he'll call back". A reading that won't parse is a console that *says so* and stays up.
+> **Ask once. If the answer is unusable, return something graceful and move on.** A caller who won't give a name is "some night owl". A marker that isn't a number is "he'll call back". A temperature that isn't a number is "no reading". The desk keeps running every time.
 
 That's not a workaround — it's the same *testable shape* rule from week 1 applied to input: a method that takes a `string?` and **returns a value no matter what** can be called, tested, and graded. A method that argues with the user can only be operated. (Retrying, exceptions, and when a program *should* refuse to continue get their real treatment in **week 13**.)
 
@@ -308,11 +308,11 @@ This is the first taste of a rhythm the whole course runs on: **from week 4, you
 
 **The Source Control view is empty but `git status` works in some terminal** — VS Code is open on a week folder instead of the top. File → Open Folder → `dotnet-db-coursework`, and the view comes alive.
 
-**The checks say they can't find `Switchboard`** — it needs to be `public`, spelled `Switchboard`, in its own file **inside** the `Homework` folder. Same rules as `Station` last week, [same fix if the file's in the wrong place](../week-01/lecture-notes.md#appendix-troubleshooting).
+**The checks say they can't find `Switchboard`** — it needs to be `public`, spelled `Switchboard`, in a file **inside** the `Homework` folder. Same rules as `Station` last week, [same fix if the file's in the wrong place](../week-01/lecture-notes.md#appendix-troubleshooting).
 
 **Check 4 says your contest and your lucky number disagree** — `IsWinner` has a number typed into it instead of asking `LuckyCallerNumber()`. One of them is wrong; make one ask the other.
 
-**`error CS8936` or `'out' variable` complaints** — the `out int marker` declaration needs to be inside the `TryParse(...)` call's brackets, exactly as [shown above](#parse-believes-tryparse-asks).
+**`error CS0103: The name 'marker' does not exist in the current context`** — you wrote `out marker` without its type. The type goes inside the brackets: `out int marker`, exactly as [shown above](#parse-believes-tryparse-asks).
 
 **`MSB1003: Specify which project or solution file to use`** — the command is missing its week prefix. From your coursework window it is always `dotnet test week-02/Homework.Checks` — week first, then the project.
 

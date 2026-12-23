@@ -27,279 +27,92 @@ style: |
 
 # Week 2 — The Mistakes the Compiler Can't Catch
 
-.NET Database Development · Week 2 of 16
+**What people type, and what your program does about it**
+
+- Git: getting a file out that should not have gone in
+- The git buttons in VS Code
+- An answer that is nothing at all
+- An answer that is not a number
+- **Your lab:** the desk answers the phone, and nobody can crash it
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · four lines recapped' -->
+<!-- _footer: '🖥️ Demo §2 · a commit I did not want' -->
 
-## Four lines, working since day one
+## Have you pushed it?
 
-```
-bin/
-obj/
-*.user
-.DS_Store
-```
-
-<br>
-
-Your repo has never held a file you didn't write.
-
-**Tonight: the one thing those lines can't do.**
-
----
-
-<!-- _footer: '🖥️ Demo §1 · the slip' -->
-
-## The slip
-
-One `add .`, one tired commit — and the password is in the repo.
-
-<br>
-
-**One question decides what happens next: have you pushed it?**
-
-<br>
-
-**Not yet?** Then it never really happened:
+**No** — undo the commit. Nobody else ever saw it.
 
 ```bash
 git reset HEAD~1
 ```
 
-*(never `--hard` — that one throws your work away)*
+**Yes** — take the file out, commit, and push again.
+
+<br>
+
+If it was a password, **change the password** as well.
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · ignored is not untracked' -->
+<!-- _footer: '🖥️ Demo §2 · this time I push it' -->
 
 ## Ignored is not untracked
 
-`.gitignore` only covers files git hasn't met yet.
+**`.gitignore`** keeps **new** files out.
+
+It does nothing to a file that is **already in** the repository.
 
 <br>
-
-What's already committed **stays tracked** —
-
-ignoring does not reach back.
-
----
-
-<!-- _footer: '🖥️ Demo §1 · the eviction' -->
-
-## The eviction
 
 ```bash
-git rm -r --cached .
-git add .
-git commit -m "take out the trash"
+git rm -r --cached .     # stop keeping everything. Your disk is untouched
+git add .                # add it back, without the ignored files
 ```
-
-Untrack everything · re-add · the ignore file filters.
-
-<br>
-
-Nothing leaves your disk. It leaves the **repo** —
-
-**but a pushed secret is already gone. Change it.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · the view' -->
+<!-- _footer: '🖥️ Demo §4 · the source control view' -->
 
-## The view reads the tree
+## The buttons are the commands
 
-**An empty *Changes* list is `git status` saying: clean.**
-
-| Region | Verb |
+| In the view | The command |
 |---|---|
-| *Changes* list | `git status` |
+| the **Changes** list | `git status` |
 | **+** | `git add` |
-| message + **✓ Commit** | `git commit -m` |
-| **Sync** | `git push` (and pull) |
-
-Verbs first, buttons second. **Watch one file make the trip.**
+| the message box and **✓ Commit** | `git commit -m "..."` |
+| **Sync Changes** | `git pull`, then `git push` |
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · a readme' -->
+<!-- _footer: '🖥️ Demo §6 · the temperature' -->
 
-## A README
+## An error, a warning, a crash
 
-The first thing anyone sees on your repo — including me.
+**Error** — the compiler can't build it. Nothing runs.
+
+**Warning** — it built. The compiler found a risk.
+
+**Crash** — it was running, and somebody typed `41 F`.
 
 <br>
 
-Who you are, what this is, one line per week.
+The compiler finishes **before** anybody types.
 
-<br>
-
-**Tonight: 1 point for it existing and saying something.**
+**So your program has to check what they typed.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §3 · input arrives' -->
+<!-- _footer: '🖥️ Demo §8 · wrap' -->
 
-## Input arrives
+## Tonight, three things
 
-```csharp
-Console.Write("Outside temperature (C): ");
-string raw = Console.ReadLine();
-```
+**`.gitignore`** keeps new files out. It does not take old ones out.
 
-<br>
+**A warning** is worth reading.
 
-You've called `ReadLine` a hundred times.
+**What a person types** — only your program can check that.
 
 <br>
 
-**That squiggle is not decoration.**
-
----
-
-<!-- _footer: '🖥️ Demo §3 · the warning' -->
-
-## The warning you'd have ignored
-
-```
-warning CS8600: Converting null literal or
-possible null value to non-nullable type.
-```
-
-**Warning ≠ error.** It built. It ran.
-
-<br>
-
-A warning is the compiler saying:
-
-**"this is the part I can't promise."**
-
----
-
-<!-- _footer: '🖥️ Demo §3 · or use this instead' -->
-
-## ?? — or use this instead
-
-```csharp
-string raw = Console.ReadLine() ?? "";
-```
-
-<br>
-
-`ReadLine` can hand back **nothing at all** — that's `null`,
-
-and `??` means *"or use this instead."*
-
-<br>
-
-The full story of `null` is **week 5**.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · text becomes a number' -->
-
-## Text becomes a number
-
-```csharp
-double reading = double.Parse(raw);
-```
-
-<br>
-
-`"-41.5"` is **text**. The board needs a **number**.
-
-<br>
-
-`Parse` is the converter — and it takes the string's word for it.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · the lie' -->
-
-## Input that lies
-
-```
-Unhandled exception. System.FormatException:
-The input string '-41.5 C' was not
-in a correct format.
-```
-
-<br>
-
-Compiled clean. Ran fine every rehearsal.
-
-Went down over a **unit of measurement**, at 3 AM.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · tryparse asks' -->
-
-## TryParse asks first
-
-```csharp
-if (double.TryParse(raw, out double reading))
-{
-    // a real reading — use it
-}
-else
-{
-    // the console STAYS UP
-}
-```
-
-**false**, never a crash — for words, blanks, even `null`.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · the sentence' -->
-
-## What no compiler can check
-
-Week 1: it checks your **types** — not your program.
-
-<br>
-
-Week 2: input happens **after compiling is over**.
-
-<br>
-
-**The compiler cannot check your users.**
-
-Your program has to.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · hand off' -->
-
-## Lab: the caller line
-
-**KDXR 88.1 "The Owl"** — the 2 AM call sweep.
-
-Last week's desk answers the phone tonight —
-
-and the phone can **crash it**. You'll fix that.
-
-```bash
-dotnet test week-02/Lab.Checks
-```
-
-**1 / 5 green** out of the box.
-
-**⏱️ 75 minutes · target tonight: 1–5 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §6 · one picture' -->
-
-## Tonight, in one picture
-
-**Your repo** holds what you wrote — nothing generated.
-
-**A warning** marks the edge of the compiler's promise.
-
-**Parse believes. TryParse asks.** The desk stays up.
-
-<br>
-
-Week 3: the station gets a memory — and loses it at midnight.
+**Homework:** your station's request line, a README, and three commits.

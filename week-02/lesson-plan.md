@@ -1,88 +1,116 @@
 # Week 2 — Lesson Plan
 
-**Topic:** The mistakes the compiler *can't* catch — input that lies, `null`, and reading a warning you'd have ignored. Git: what the four lines *can't* do (the slip, and the eviction drill), the Source Control view's promised slot, and a README.
+**Topic:** The mistakes the compiler *can't* catch — `null`, and text that isn't what the program expected. Git: getting a file out that should not have gone in, and the Source Control view
 **Session length:** 3h 45m
 
-> Two halves, and the order is a kept promise: week 1 ended with *"next week: what those four lines can't do."* So the night opens on git — the slip manufactured live, the eviction drill taught while it's cheap — and then turns to the compiler's limit, part two: last week it was silent about a wrong answer; this week it *warns* and gets ignored, and then something no compiler could ever catch takes the console down. **Input happens after compiling is over.**
+> Two parts. Git comes first: a password is committed on purpose, then taken out, and the room learns what a `.gitignore` cannot do. Then the desk starts asking questions. The compiler warns that an answer might be missing. It says nothing about an answer that is the wrong kind of thing, because it finished its work before anybody typed. **The program has to check what people type, while it is running.**
 
 ## 🎯 The payoff moment — the demo's
 
-**A program that ran perfectly all week goes down over a unit of measurement.** The watch officer types `-41.5 C` — the way a human writes a log entry — and the console dies mid-handover with a `FormatException` the compiler never had a chance to see: the input didn't exist until compiling was long over. *"Compiled clean. Ran fine every rehearsal. Dead at 3 AM over two characters."*
+**A program with no errors and no warnings crashes on `41 F`.** In §6 the desk asks for the temperature. `41` works. Then the instructor runs it again and types `41 F`, the way a person would write it:
 
-It only lands if the break is **unannounced** (say the reading aloud as you type it) and slide 12 comes **after** the crash. The `??` warning beat earlier is the setup: the compiler warned about the one thing it *could* see, and said nothing about this — because it couldn't.
+```
+Unhandled exception. System.FormatException: The input string '41 F' was not in a correct format.
+```
+
+**It only works if the instructor does not announce it.** Then ask why the compiler warned about `null` and said nothing about this. Slide 5 comes after the room has answered, so the deck cannot give it away.
 
 ## 🎯 The payoff moment — the lab's
 
-**The same sentence that crashed the desk twenty minutes ago now gets a civil answer — typed by the same student.** Task 1 has them crash `WhereIsRay` with their own words (*"somewhere past the truck stop"*); Task 4 has them rebuild it on `TryParse` and **re-run the exact crash**. The lab README stages the re-run explicitly, and the handoff demo models it (the answer key fed garbage, staying up).
+**A student types the exact sentence that crashed their desk an hour ago, and the desk answers it.** Task 1 has them crash `WhereIsRay` by typing `somewhere past the truck stop`. Task 4 has them fix it and type the same sentence again.
 
-It's the week's sentence made physical: the compiler never saw the crash coming and never could — *their program* is what stands between a typing human and dead air. **Circulate for the Task 1 crash** — the moment someone's own typing kills the desk is worth being nearby for, and the Task 4 re-run is theirs to feel, not yours to announce.
+⚠️ **Circulate for this one.** When a student reaches Task 4's run, ask them to type the sentence that crashed it.
 
 ## Learning objectives
 
 By the end of this session, students can:
 
-1. Say what `bin/` and `obj/` contain, and why a repo holds only what a human wrote.
-2. Write a root `.gitignore` — and explain precisely why it doesn't untrack already-committed files. Given a bad commit, ask **"have I pushed it?"** and pick the right repair: `git reset HEAD~1` if not, `git rm -r --cached .` if so (and say what `--cached` spares) — plus why a *pushed secret* must be changed either way.
-3. Read the Source Control view as the four git verbs they already know, and commit from it.
-4. Read a compiler **warning** as the edge of the compiler's promise — different from an error, and not decoration.
-5. Handle `null` and blank input with `??`, `IsNullOrWhiteSpace` and `Trim`, in a method that never crashes.
-6. Say why `Parse` throws on bad input and `TryParse` doesn't, and write the `TryParse(...) && range` idiom.
-7. Explain why "ask once, answer gracefully" beats a re-asking loop for any program a grader (or test) has to run.
+1. Say what a `.gitignore` does and does not do, and explain why it leaves an already-committed file in the repository.
+2. Given a bad commit, ask **"have I pushed it?"** and choose the right fix: `git reset HEAD~1`, or `git rm -r --cached .` and a new commit. Say why a pushed password has to be changed either way.
+3. Name the git command behind each button in the Source Control view, and commit from it.
+4. Say what a warning is, how it differs from an error, and read one.
+5. Handle a missing or blank answer with `IsNullOrWhiteSpace`, `Trim` and `??`, in a method that never crashes.
+6. Say why `Parse` crashes on bad text and `TryParse` doesn't, and write `TryParse(...) && range`.
+7. Explain why a program that keeps asking until the answer is right cannot be graded or tested.
 
 > [!NOTE]
-> **Objectives 2, 4 and 6 are the week.** The view and the README are quick payoffs on week 1's setup; protect the eviction drill and both halves of §4 if the night runs short.
+> **Objectives 1, 5 and 6 are the week.** If the night runs short, protect §2, §5 and §6.
 
 ## Materials
 
-- `slides.md` / `slides.html` — the deck (hosted at jgrissom.github.io/dotnet-db-dev)
-- `lecture-notes.md` on your second screen
+- `slides.md` / `slides.html` — the deck, six slides
 - **Demo cue sheet:** [`demo/demo-script.md`](demo/demo-script.md) ([clickable version](https://jgrissom.github.io/dotnet-db-dev/week-02/demo/script.html))
-- ⚠️ **The instructor demo repo from week 1, CLEAN** — four-line `.gitignore` at its root, zero tracked machinery. §0 of the cue sheet has the verification command and a rebuild block. §1 manufactures its own mess, live, one file
-- A mental list of who struggled in week 1 — the **loose-ends slot** exists for them
+- ⚠️ **Your `dotnet-db-coursework` where week 1 left it** — `week-01`, a `.gitignore` with four lines, everything pushed. §0 checks it, and says how to put it back after a rehearsal
+- ⚠️ **A starters clone you can push to, next to it.** §0 tests a push
+- **Browser tabs on your repository on GitHub, the lab README and the homework**
+- A short list of who struggled in week 1. §3 is for them
+
+## The chunked night, on one station
+
+Each demo segment is followed by the lab task that practices it. **The demo works on the desk's `Program.cs` and a new `Weather.cs` while the lab works on `CallerLine.cs`** — the same techniques, on different questions.
+
+| You write, in `Weather.cs` | They write, in `CallerLine.cs` | The technique |
+|---|---|---|
+| `Sky` | `CallerName` | null, empty and blank in one question, then `Trim` |
+| `Temperature` | `IsOnTheStretch`, then `WhereIsRay` | `TryParse`, then a range |
+| `Report` | `TakeRequest` | a method that calls the ones that already know the rule |
+
+- **After §5, §6 and §7 you push both files to `demo/week-02/` in the starters repo.** Tasks 2, 3 and 5 each open with the student pulling and copying them in. Students never edit `Program.cs` or `Weather.cs` in this lab, so a copy cannot overwrite their work.
+- ⚠️ **Nothing in the lab waits on a push.** Their tasks are all in `CallerLine.cs`. If a push stalls, they start the task and copy your files when they land. With every push copied in, their check count does not move.
+- **Push only what you just ran.** Each push comes right after the segment's last run.
+- **Every lab block ends at an "In class, stop here" note** in the README.
+- **This week's starter is unchanged by the demo**, and `Weather.cs` is for this week only. Week 3's starter does not have it.
 
 ## Timed agenda
 
 | Time | Duration | Segment |
 |------|----------|---------|
-| 0:00 | 22 min | **The four lines, revisited** *(slides 2–5, demo §1)*. Thirty-second recap of what the `.gitignore` has been doing, the lab-PC drill, then **`secrets.txt` committed live, on purpose — twice.** Case 1, unpushed: `git reset HEAD~1`, and it never happened. Case 2, pushed: adding it to the `.gitignore` changes nothing (*ignored is not untracked*), the eviction drill clears the repo, **and the password is still readable in the commit history on GitHub** — so the only real fix is to change it. The one git skill everyone eventually needs, taught while it's cheap. |
-| 0:22 | 13 min | **Loose ends** *(no slides)*. Circulate: failed week-1 pushes, missing collaborator invites, broken toolchains, anyone who couldn't finish the homework. The room that leaves this slot healthy stays healthy all term. Early finishers: re-run their week-1 shift or read this week's lab intro. |
-| 0:35 | 15 min | **The view, and a README** *(slides 6–7, demo §2)*. The promised Source Control slot: every region mapped to a verb they know. README typed and committed **with the buttons**. |
-| 0:50 | 10 min | **☕ Break** |
-| 1:00 | 30 min | **The console takes a reading** *(slides 8–11, demo §3)*. `week-02/Haldane` created by command, `Conditions.cs` carried forward in one `cp` (the homework's move, modeled). `ReadLine`, **the squiggle read properly and ignored knowingly**, `?? ""`, `double.Parse`, happy-path run. |
-| 1:30 | 35 min | **Input that lies** *(slides 12–14, demo §4)*. 💥 The unannounced break: `-41.5 C` → `FormatException` 🎯. Read the crash's anatomy. Why the compiler warned about `null` but *couldn't* warn about this. `TryParse`, both paths run, the console stays up. The save-point and closing commits. The week's sentence. |
-| 2:05 | 10 min | **☕ Break** |
-| 2:15 | 5 min | **Lab launch** *(slide 15, demo §5)*. The frame — *"one method ships already written and already wrong — crash it"* — and "done" defined on **their** machines: after check 4, re-feed the sentence that crashed it and watch the desk survive. |
-| 2:20 | 75 min | **Lab: the caller line** *(slide 15 stays up)*. **In-class target: all five green, then fail to crash your own desk.** Circulate for Task 1's crash and Task 4's re-run. The generous clock is deliberate — this is the room's first real building session, and the *Done early?* list is real work. |
-| 3:35 | 10 min | **Wrap-up** *(slide 16, demo §6)*. Repo holds what you wrote · warnings mark the promise's edge · Parse believes, TryParse asks. Homework: the switchboard + README, graded. Week 3 tease: the list, and losing it at midnight. |
+| 0:00 | 5 min | **Welcome** *(slide 1, demo §1)*. The theme slide, read aloud, and how the night works. |
+| 0:05 | 22 min | 💥 **A file that should not be in there** *(slides 2–3, demo §2)*. A password committed on purpose, twice. Not pushed: `git reset HEAD~1`. Pushed: the `.gitignore` does nothing, `git rm -r --cached .` takes it out, and the password is still in the history on GitHub. The only real fix is to change it. |
+| 0:27 | 12 min | **Your own repository** *(demo §3)*. Students run the homework's two repository checks on their own folder. You find the failed pushes and missing collaborators from week 1. |
+| 0:39 | 14 min | **The Source Control view** *(slide 4, demo §4)*. Every button named as a command they know, then a `README.md` committed with the buttons. |
+| 0:53 | 18 min | **Lab A: Task 1, and a first commit with the buttons** — copy the week in, commit it, take calls, and 💥 crash the desk by typing. **1 / 5.** |
+| 1:11 | 10 min | **☕ Break** |
+| 1:21 | 20 min | **An answer that is nothing at all** *(demo §5)*. The desk asks about the sky. Two warnings, read properly. The input ends, and the desk crashes on the line the warning named. `Weather.Sky`. **Push #1.** |
+| 1:41 | 17 min | **Lab B: Task 2** — copy your files in, then `CallerName`. |
+| 1:58 | 25 min | 💥 **An answer that is not a number** *(slide 5, demo §6)*. `Parse` works on `41` and crashes on `41 F`. Why no warning? `TryParse`. Then `400` gets through, and needs a range. **Push #2.** |
+| 2:23 | 25 min | 🎯 **Lab C: Tasks 3 and 4** — `IsOnTheStretch`, then fix `WhereIsRay` and type the sentence that crashed it. |
+| 2:48 | 10 min | **☕ Break** |
+| 2:58 | 10 min | **One method that uses the others** *(demo §7)*. `Report` calls `Sky` and `Temperature`, and gets both rules without repeating them. **Push #3.** |
+| 3:08 | 27 min | **Lab D: Task 5, then try to break it** — `TakeRequest`, four calls, then anything they like. **5 / 5.** The rest of the block starts the homework, with you in the room. |
+| 3:35 | 10 min | **Wrap-up** *(slide 6, demo §8)*. Three things. The homework, and the two parts the checks can't tell them about. Week 3's list, and losing it. |
+
+> [!NOTE]
+> **The table sums to exactly 225 minutes: 118 at the front of the room in eight segments (12 of it students checking their own repository), 87 of lab in four blocks, and two breaks.** If the night runs long, take it from §4 and from the end of Lab D. **Do not take it from §6 or Lab C.** If §3 finds nothing broken, start §4 early and give the minutes to Lab D.
 
 ## Instructor notes
 
-- ⚠️ **The slip has to be framed as inevitable, not hypothetical.** *"One day you'll do this by accident"* is the sentence that makes §1 land — a tired `git add .` at the end of a session is all it takes, and everyone has done one. The room watched the four lines work last week; tonight they learn the lines have an edge, which is this course's favorite shape of lesson (week 1: the compiler's edge; tonight: the gitignore's).
-- ⚠️ **Ignored-is-not-untracked is still the hill to die on.** The sequence is: slip in → *ask them for the fix* and let somebody say "add it to the gitignore" → do exactly that → show `git ls-files` still finding it → *then* evict. If you evict before letting the powerlessness register, the lesson evaporates.
-- ⚠️ **The two cases are one question, not two demos.** *"Have you pushed it?"* is the thing to repeat; the commands are its two answers. If it lands as "here are two more git commands," the segment has cost seven minutes for nothing.
-- ⚠️ **Do not let case 2 end on the eviction.** The last beat is the commit history on GitHub with the password still in it, and the sentence *"a pushed secret is burned — you change it."* That is the beat the whole redesign exists for, and it is the one a running-late instinct will cut.
-- 💡 **Adding `secrets.txt` is a fifth line in a file week 1 promised you'd never reopen.** Say why out loud — the four lines are the *machinery* rule and still settled; a secret is a different category. Unaddressed, it reads as the promise breaking.
-- 🎯 **The loose-ends slot is load-bearing, not slack.** Week 1 always leaves two or three students quietly broken — a rejected push, a missing invite, a machine that fought the install. Twenty minutes in week 2 is the cheapest possible repair window; the same problems discovered on grading night cost points and confidence. Say what the slot is for out loud so nobody feels singled out.
-- ⚠️ **Do not oversell the view.** It gets fifteen minutes and it's a *translation*, not a tour — every button named as its verb, one README committed with it, done. The CLI stays the taught path; the graders read repos, not editors.
-- 🎯 **The warning beat lives or dies on the pause.** Hover the squiggle, read `CS8600` aloud, ask who read their warnings last semester — and then **build and run anyway.** Ignoring it *knowingly* is the setup; the crash in §4 is what the ignoring costs. If you fix the warning the moment it appears, §4 loses its teeth.
-- ⚠️ **§4's break is unannounced, as always.** Type `-41.5 C` while saying the reading out loud like a log entry — the room should realize what's about to happen about half a second before it does. If nobody reacts to the crash, read the exception type aloud and ask *"is that a compile error?"* — the distinction is the segment.
-- 🎯 **Take the loop-until-valid question seriously when it comes** (it will, and it's a good instinct): the grader answers with silence, a loop that insists spins forever, ask once and answer gracefully. It's testable-shape thinking applied to input — and promise week 13 honestly for the full retry/exception story.
-- ⚠️ **The handoff shows no answer key — deliberately** *(decided at rehearsal, 2026-08-04: it was the one beat that needed a third folder, for ninety seconds of value the lab now delivers itself)*. The reframe from "make checks pass" to "make the desk unkillable" is carried by the target line instead: **done is their own program surviving the sentence that crashed it.** Say it like you mean it; it's the lab's payoff being scheduled.
-- **The two exact strings in the lab** (`"some night owl"`, `"dealer's choice"`) are checked exactly, and the lab says so. A student burned by capitalization is having a normal week 2; point at the Rules block.
-- **No color, no Spectre, nothing pretty.** Week 3 earns the library; two weeks of hand-aligned console output is the ache that pays for it. If the output looks sad tonight, good.
+- ⚠️ **In §2, let the `.gitignore` fail before you fix it.** Ask the room for the fix, add the line they suggest, and show that git still has the file. If you go straight to `git rm`, nobody learns why it was needed.
+- ⚠️ **§2 is one question with two answers.** *"Have you pushed it?"* is the thing to repeat.
+- ⚠️ **Do not end §2 on the file list that looks fixed.** The last step is the commit history on GitHub with the password in it. It is the step a late night will tempt you to cut, and it is the most useful one.
+- 💡 **A fifth line in the `.gitignore` can look like a broken promise,** because week 1 said the file is written once. The first four lines are about files the compiler and the editor write. A password file is a different reason to open it.
+- 🎯 **§3 is not spare time.** A push that never landed costs five minutes to fix tonight and a grade if it is found on grading night. Tell the room everybody is checking, so nobody feels picked out.
+- ⚠️ **Do not oversell the view.** It is the same commands with buttons. The commands are what the notes and the homework use.
+- ⚠️ **In §5, read the warnings from the terminal and not from the editor.** The editor often shows a squiggle too, and sometimes it does not. The terminal always prints the warning on a build.
+- 🎯 **In §5, the second warning names the line that crashes.** Point at the number in the warning, then at the same number in the crash.
+- 🎯 **In §6, give the question time.** *"Why did it not warn me about this?"* is the week. The answer is that nobody had typed it yet.
+- 🎯 **Take *"why not keep asking until they get it right?"* seriously.** It is a good question. The grader's input runs out, and a program that keeps asking never finishes. Asking again is week 13.
+- **Three pieces of text in the lab are checked exactly**, and the README says so. Point a student who is stuck on capitals at the Rules.
+- **No color and no tables tonight.** Week 3 brings in the library for that.
+- **No debugger tonight.** It gets its own segment in week 5.
 
 ## What could go wrong
 
 | If | Then |
 |---|---|
-| The demo repo isn't in its clean week-1 end state | §0's rebuild block, two minutes — it builds the state with the `.gitignore` in place, as week 1's demo now leaves it. |
-| A student announces their repo *does* have junk in it (skipped the gitignore, or committed before writing it) | A gift — that's a real slip, live. Offer the eviction drill on their machine during loose ends, out loud if they're game: §1 just taught exactly this repair. |
-| `git rm -r --cached .` output floods the terminal | Fine — say *"every line is a file leaving"* and scroll to the end. |
-| **Somebody asks: "couldn't you delete the repo on GitHub and push it again?"** *(Not a beat — don't raise it yourself. This is only here so the answer is ready.)* | **It doesn't fix it, for two reasons.** ① **As described it doesn't even remove the secret** — your *local* history still holds the `uplink config` commit, so pushing to a fresh remote uploads the password again. You'd have to rewrite local history too, which is a bigger tool than this course teaches. ② **Even done properly, you can't know who already has it** — anyone who cloned or forked, a CI run, a notification email carrying the diff. ⚠️ **Don't dismiss the instinct** — limiting exposure is reasonable; it just isn't a substitute for a new password, which is the only step that actually ends the problem. |
-| Someone's Source Control view is empty during §2 | They have a *week folder* open instead of the top. File → Open Folder → `dotnet-db-coursework`, the view comes alive. It's in the notes' appendix; fix one machine on screen and the room self-serves. |
-| The loose-ends slot finds nothing broken | Wonderful — release it into the lab (start the launch early) rather than filling it. Its job is insurance, not content. |
-| Someone asks why not commit `bin/` "so it always runs" | A real question — answer it straight: the clone can't run your build output anyway (different machine, different paths), but it can always rebuild from source. Repos ship recipes, not casseroles. |
-| The `-41.5 C` break doesn't crash because you typed `-41.5` | You dodged your own break — laugh, say *"that's the point, it works when you're careful,"* and type it again with the unit. |
-| Someone asks about `try`/`catch` | *"Exactly the right instinct, and it's week 13's whole subject. Tonight's tool is better here anyway: TryParse never throws, so there's nothing to catch."* |
-| The lab finishes early | The *Done early?* list is real work — the ⭐ item (resurrect the warning on the day shift's line) closes the night's loop and takes five minutes. |
-| A student's `IsWinner` loops asking for input | That's the loop-until-valid instinct landing in homework — point at the notes' *Ask once, answer gracefully* and say why the grader can't run it. |
+| §2's commit says *nothing to commit* | `secrets.txt` is still in your `.gitignore` from a rehearsal. Take the line out, save, and run the two commands again. |
+| A student finds a `bin/` or `obj/` in their own repository in §3 | They do what you did in §2: the `rm`, the `add`, a commit and a push. Offer to do it on the projector if they are happy to. |
+| `git rm -r --cached .` fills the screen | That is one line per file. Scroll to the end and carry on. |
+| *"Couldn't you delete the repository on GitHub and push it again?"* *(Don't raise it yourself.)* | It does not fix it. Their own copy still has the old commit, so pushing it uploads the password again. And anybody who already saw it still has it. Change the password. |
+| Someone's Source Control view is empty when it shouldn't be | They have a week folder open. *File → Open Folder →* `dotnet-db-coursework`. |
+| *Sync Changes* asks you to sign in, on the projector | §0's checks are there to prevent this. Sign in, and carry on. |
+| <kbd>Ctrl+D</kbd> does nothing in §5 | On Windows it is <kbd>Ctrl+Z</kbd> and then <kbd>Enter</kbd>. The line has to be empty when you press it. |
+| `41 F` doesn't crash | You typed `41`. Run it again with the `F`. |
+| Someone asks about `try` and `catch` | *"That's week 13. Tonight's tool is better here, because TryParse never crashes, so there is nothing to catch."* |
+| A student's copy command says it cannot find the files | Your push has not landed, or they have not pulled. They start the task; the copy can wait. |
+| The lab is finished early | The homework, or the first item under *Done early?*, which brings the null warning back on the day shift's line. |

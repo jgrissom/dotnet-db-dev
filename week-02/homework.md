@@ -5,15 +5,20 @@
 
 ## Part 1 — Finish the lab (nobody collects this)
 
-All five checks green, and the desk survives your worst typing:
+[The lab](lab/README.md) ends with all five checks green, and a desk you can't crash by typing:
 
 ```bash
 dotnet test week-02/Lab.Checks
-# Test Run Successful.   Total tests: 5   Passed: 5
+```
+
+```
+Test Run Successful.
+Total tests: 5
+     Passed: 5
 ```
 
 > [!IMPORTANT]
-> **You should have got all five in class.** If not, finish them first — the lab's Tasks 2–4 are the guided version of exactly what Part 2 asks you to do alone. Same tools, your station.
+> **Didn't get all five in class? Finish them first.** The lab's Tasks 2 to 5 are the guided version of what Part 2 asks you to do on your own station, with the same tools.
 
 ## Part 2 — Your station answers the phone (graded)
 
@@ -29,9 +34,9 @@ There's almost nothing to set up — the `week-02` folder you copied in for the 
 **1. Get back to your coursework window.** Still open on `dotnet-db-coursework` from the lab? You're there. Otherwise: **VS Code → File → Open Folder → `dotnet-db-coursework` → Open**, then the terminal with **`` Ctrl+` ``** — it opens standing at the top, where every command below runs.
 
 > [!NOTE]
-> **No `week-02` folder inside it?** The lab's setup didn't happen — [do that first](lab/README.md#setup). It's one copy out of `dotnet-db-starters` and it brings the whole week in, this homework's starting point included.
+> **No `week-02` folder inside it?** You haven't copied the week in yet — [do Task 1 of the lab first](lab/README.md#task-1-in-full). It's one copy out of `dotnet-db-starters` and it brings the whole week in, this homework's starting point included.
 
-**2. Carry your `Station` class forward** — [the same one-move copy from the demo](lecture-notes.md#carrying-a-class-forward), from the terminal:
+**2. Carry your `Station` class forward** — [one copy command](lecture-notes.md#carrying-a-class-forward), from the terminal:
 
 ```bash
 cp week-01/Homework/Station.cs week-02/Homework/
@@ -66,7 +71,7 @@ git commit -m "week 2: station carried forward"
 
 ### Write it
 
-**3. A `Switchboard` class in its own file** — `week-02/Homework/Switchboard.cs`, `public`, four methods. This is the whole file, shapes included — **and the blanks in it fail on purpose.** Pasting it as-is leaves two checks red; the blanks are where your station shows up, and each one says which check it fails:
+**3. Make a `Switchboard` class in its own file.** In the Explorer, right-click the `week-02/Homework` folder → *New File…* → name it `Switchboard.cs`. ⚠️ **Put every method inside the class, and none in `Program.cs`**, because the checks can't call a method written on its own there. This is the whole file. **The blanks in it fail on purpose:** paste it as it is and two checks stay red. The blanks are where your station shows up, and each one says which check it fails:
 
 ```csharp
 public static class Switchboard
@@ -105,7 +110,7 @@ public static class Switchboard
 }
 ```
 
-**Every command in this assignment runs from your terminal in `dotnet-db-coursework`, naming the week.** Each task below gives you both, in the same order every time: **run your program first, then run the checks.** A green check ends the step, and a step that's already over doesn't get run.
+**Every command in this assignment runs from your terminal in `dotnet-db-coursework`, naming the week.** **Tasks 1 to 4 only run the checks.** Nothing in `Program.cs` calls your methods yet, so running the program would only show the placeholder line it came with. After Task 4 you replace `Program.cs`, and then you run it.
 
 | # | Check | What to do |
 |---|---|---|
@@ -138,12 +143,6 @@ Paste the `Switchboard` shape above into `week-02/Homework/Switchboard.cs`. **`G
 - ⚠️ **That is the whole reason it still works.** You wrote the call sign once, last week, in another file — and this week's greeting picks it up without knowing what it says. Retype the letters here instead and you now have two places that claim to know your station's name.
 
 ```bash
-dotnet run --project week-02/Homework
-```
-
-Still the placeholder — `Program.cs` is replaced further down, once the class it calls exists.
-
-```bash
 dotnet test week-02/Homework.Checks
 ```
 
@@ -170,10 +169,6 @@ git commit -m "week 2: switchboard"
 - **The no-name default is a writing assignment as much as a code one.** *"a voice in the dark"*, *"the 2 AM mystery"*, *"caller unknown"* — it's your station's house style. It just can't be blank.
 
 ```bash
-dotnet run --project week-02/Homework
-```
-
-```bash
 dotnet test week-02/Homework.Checks
 ```
 
@@ -193,10 +188,6 @@ dotnet test week-02/Homework.Checks
 - ⚠️ **`IsWinner` works the winning number out from `LuckyCallerNumber()`.** Type the number in twice and the two can disagree — and the check says so by name. Same single-source-of-truth rule as last week's sign-off countdown.
 
 ```bash
-dotnet run --project week-02/Homework
-```
-
-```bash
 dotnet test week-02/Homework.Checks
 ```
 
@@ -214,7 +205,7 @@ git commit -m "week 2: the contest holds"
 
 ### Then make it answer
 
-**4. `week-02/Homework/Program.cs` opens the line.** The skeleton ships with a placeholder — replace the whole file with this. Small on purpose; every decision lives in `Switchboard.cs`:
+**`week-02/Homework/Program.cs` opens the line.** The starter ships it with a placeholder line — replace the whole file with this. Small on purpose; every decision lives in `Switchboard.cs`:
 
 ```csharp
 Console.WriteLine(Switchboard.Greeting());
@@ -287,7 +278,7 @@ git commit -m "week 2: the request line holds"
 > [!NOTE]
 > **Never connected this folder to GitHub at all?** Do [week 1's Part 2](../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) first — it makes the repo, connects it, and adds me as a collaborator. Then come back here.
 
-**1. Glance at your repo's hygiene** — thirty seconds, two questions.
+**1. Check your repo with two commands.** If you ran these in class, run them again now.
 
 What's changed but not saved:
 
@@ -301,7 +292,7 @@ And what's tracked that never should have been:
 git ls-files -i -c --exclude-standard
 ```
 
-`status` should be quiet (or list only tonight's real work), and the second command should print **nothing** — it asks git one question, *is anything committed that my `.gitignore` says to ignore?*, so a `bin/`, an `obj/` or a stray `.user` file would all turn up here. If something *did* slip in, [the eviction drill from the demo](lecture-notes.md#the-eviction-when-its-already-pushed) fixes it in three commands — that's exactly what it's for.
+`status` should be quiet (or list only tonight's real work), and the second command should print **nothing** — it asks git one question, *is anything committed that my `.gitignore` says to ignore?*, so a `bin/`, an `obj/` or a stray `.user` file would all turn up here. If something *did* slip in, [the eviction drill from the demo](lecture-notes.md#the-eviction-when-its-already-pushed) fixes it with three commands and a push.
 
 **2. A `README.md` at the repo root** — [who you are, what this is, a line per week](lecture-notes.md#a-readme-for-your-repo). In the Explorer, **click the empty space below the file list first** so it lands at the root, then New File → `README.md`. Then commit it — from the Source Control view if you like; the buttons are the verbs now:
 
@@ -309,7 +300,7 @@ git ls-files -i -c --exclude-standard
 week 2: readme
 ```
 
-**3. Three or more commits touching `week-02/Homework/`**, with messages that mean something. ⚠️ **Only commits that change your homework project count** — tonight's lab commits don't, so this measures the graded work. **If you followed the parts above you already have three** — station carried forward, switchboard, request line. *(The README commit is a good habit but it lives at the repo root, so it isn't one of the three.)* `week 2 lab`, `switchboard working`, `readme` tells a story; `a`, `b`, `asdf` doesn't. I read these. (A good rhythm, and the one the demo modeled: commit whenever you're somewhere solid — right after the setup compiles, again when the checks go green — so the risky stretches always have a save point behind them.)
+**3. Three or more commits touching `week-02/Homework/`**, with messages that mean something. ⚠️ **Only commits that change your homework project count** — tonight's lab commits don't, so this measures the graded work. **If you followed the parts above you already have four** — station carried forward, switchboard, the contest, the request line. *(The README commit is a good habit but it lives at the repo root, so it doesn't count toward the three.)* `week 2 lab`, `switchboard working`, `readme` tells a story; `a`, `b`, `asdf` doesn't. I read these. (A good habit: commit whenever something works — right after the setup, and again when a check goes green — so you always have a working version to go back to.)
 
 ```bash
 git push
@@ -340,7 +331,7 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 ## 🆘 Stuck?
 
 - **The checks can't find `Station`** — it didn't make the trip. `Station.cs` goes **inside** `Homework/`, next to `Program.cs`, and the class stays `public` and spelled `Station`.
-- **The checks can't find `Switchboard`** — same rules: `public`, exact spelling, its own file inside `Homework/`.
+- **The checks can't find `Switchboard`** — same rules: `public`, exact spelling, and the file inside `Homework/`.
 - **`NullReferenceException` in `CallerName`** — `.Trim()` before the nothing-test. [Test first.](lecture-notes.md#readline-and-null)
 - **`FormatException` in `IsWinner`** — that's `int.Parse` believing a caller. [`TryParse` asks.](lecture-notes.md#parse-believes-tryparse-asks)
 - **Check 3 says your defaults disagree** — `null`, `""` and `"   "` must all get the same answer; `IsNullOrWhiteSpace` makes that automatic.
@@ -363,7 +354,7 @@ Then look at your repo **on GitHub** the way I will: no `bin/` or `obj/` anywher
 | 3+ commits touching `week-02/Homework/` 👀 | 2 | your repo |
 | `README.md` at the repo root that says whose repo this is 👀 | 1 | your repo |
 
-*The explain-it standard applies — I ask a couple of people in person each week. This week's likely questions: "your `.gitignore` says `bin/` — so why did GitHub still show it until you ran the second command?", "what does `IsWinner` return for `null`, and where in your code does that get decided?", and "why can't your program loop until the caller types a real number?"*
+*The explain-it standard applies — I ask a couple of people in person each week. This week's likely questions: "you add a file's name to `.gitignore` after you committed the file — why is it still in your repository?", "what does `IsWinner` return for `null`, and where in your code does that get decided?", and "why can't your program loop until the caller types a real number?"*
 
 ## 📖 Reading for next week (~10 min)
 

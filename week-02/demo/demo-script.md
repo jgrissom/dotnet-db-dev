@@ -1,357 +1,685 @@
-# Week 2 Demo Script — The Mess and the Lies 🧊
+# Week 2 Demo — What People Type 📻
 
-Terminal + VS Code cue sheet, in lecture order, keyed to the slides. **Paste the code from here** — every block has a Copy button, and the room can't read code that appears character by character anyway. **Talk each block through once it's on screen** — that's the beat the typing used to provide. ⚠️ **Say what it *does*, never what it says:** `Console.WriteLine($"Station: {stationName}")` is *print the label, then drop the station's name in* — not *dollar sign, quote, curly brace.* **Name syntax only when the syntax is the lesson** (the `$`, the `.0`, the `out`).
+**KDXR 88.1 · the overnight desk · the same station they work on**
 
-**Type whatever you feel like typing** — this is a default, not a rule. **The one that would cost you if you didn't:** the **answers you give the running program** in §3–§4, especially `-41.5 C`. That isn't code; it's the room watching a human make a human's mistake, and pasting it throws the beat away. *(§1's `secrets.txt` is the opposite case — make the file in the Explorer where they can see it, then paste the contents, because that password gets read back off GitHub later and a typo makes the reveal fiddly.)*
+Tonight has two parts. First, git: what to do when a file you didn't want is already in your repository. Then the desk starts asking questions, and people type answers it did not expect. The compiler warns about one kind of bad answer and cannot know about the other. You fix both in a new class, `Weather.cs`, and the students fix the same two problems in `CallerLine.cs`. After each desk segment you push your files, and they copy them in to read and run while they work.
 
-> [!TIP]
-> **Clickable version:** [the hosted script](https://jgrissom.github.io/dotnet-db-dev/week-02/demo/script.html) — checkboxes survive refreshes; Reset button for next run.
+> **The shape of the night:** the slip, and how to undo it → everyone's own repository → the Source Control view → an answer that is nothing at all → an answer that is not a number → one method that uses the others. **Each part is followed by keyboard time that practices it.**
 
-> [!TIP]
-> **This sheet is the running order. The deck is a prop it tells you to pick up.**
->
-> **🎞️ means swipe to the slides.** Every 🎞️ line says the same thing: *put that slide up, talk to it.* There are no exceptions and no cue that means "not yet" — if a slide would give away a punchline, its cue is further down, at the moment it's due. Everything that isn't a 🎞️ line happens in VS Code or the terminal, so **you don't need a cue to come back**.
->
-> Lost your place? **The nearest 🎞️ above you is the slide that should be showing.**
+**Total: ~118 minutes at the front of the room, in eight segments, and four lab blocks between them.** The lesson plan's timing table has the minutes.
 
 > [!IMPORTANT]
-> **Tonight has two halves and they trade places at the first break.**
->
-> **The git half (§1–§2) collects last week's promise:** *what those four lines can't do.* The slip is manufactured on screen, the eviction drill teaches the one git skill everyone eventually needs, and the Source Control view gets its slot now that the verbs are known.
->
-> **The C# half (§3–§4) is the compiler's limit, part two.** Last week: a clean build, a wrong answer, and silence. This week: a clean build, a **warning nobody reads**, and then a crash the compiler could never have caught — because the input didn't exist until someone typed it. The break in §4 is unannounced, as always.
+> **The commit in §2, the answer `41 F` in §6 and the answer `400` in §6 are mistakes you make on purpose. Don't announce them.** Each one works because the room sees it go wrong before you say anything.
+
+---
 
 ## 0 · Before class
 
-**The set, at curtain — check this before anything else:**
+**The starting state, and check it before anything else:**
 
-```
-instructor/                    ← the container on your machine
-└─ dotnet-db-coursework/       ← OPEN IN VS CODE — week 1's end state, untouched:
-   ├─ .gitignore               ←   the four lines, written in week 1's §7
-   └─ week-01/
-      └─ Haldane/              ←   source + csproj committed; bin/ obj/ on disk, ignored
+```text
+dotnet-db-coursework/      ← open in VS Code. Where week 1 left it: week-01, and a .gitignore with four lines
+dotnet-db-starters/        ← a clone you can push to, next to it
 ```
 
-VS Code shows `dotnet-db-coursework`, Explorer shows `.gitignore` + `week-01`, Source Control is quiet. Tonight adds `week-02/Haldane` beside `week-01` — by command, nothing reopened — and §1 manufactures one slipped file on purpose, then evicts it.
+- [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-02/demo/script.html) and confirm the top line says *the same station they work on*. If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
+- [ ] ⚠️ **Your week 1 repository, clean, and on GitHub.** From the VS Code terminal of your `dotnet-db-coursework`:
 
-- [ ] ⚠️ **The instructor demo repo from week 1 is tonight's set — and it should be CLEAN.** Week 1 ended with the `.gitignore` written before the first commit, so verify: repo exists, four-line `.gitignore` at the root, and
-  ```bash
-  cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework && git ls-files | grep -cE '(^|/)(bin|obj)/'
-  ```
-  **`0` = ready.** §1 manufactures its own mess live — one file, on purpose, evicted the same segment.
-- [ ] ⚠️ **Rehearsed §1 already? Reset it, or the slip cannot happen.** The segment ends with `secrets.txt` **in** the `.gitignore` — so on a second run `git add .` skips it silently and there is nothing to commit. Put the repo back to week 1's end state:
-  ```bash
-  cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework && git reset --hard 2877f33 && git push -f && rm -f secrets.txt
-  ```
-  💡 **Check it took:** the `.gitignore` is back to **four** lines and `secrets.txt` is gone from disk. *(This is the one place `--hard` is wanted — it's the throwaway rehearsal repo, and §1 teaches students never to use it.)*
-- [ ] ⚠️ **If the demo repo is gone**, rebuild the week-1 end state (~2 min) — the force-push replaces the demo repo on GitHub, which is fine, it's the same teaching artifact:
-  ```bash
-  rm -rf ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework && mkdir -p ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework
-  cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework
-  printf 'bin/\nobj/\n*.user\n.DS_Store\n' > .gitignore
-  dotnet new console -o week-01/Haldane
-  cp ~/Repos/dotnet-db-dev-answer-keys/week-01/demo-starter/Haldane/*.cs week-01/Haldane/
-  dotnet build week-01/Haldane
-  git init && git add . && git commit -m "Week 1: Haldane duty console"
-  git remote add origin https://github.com/jgrissom/dotnet-db-coursework.git
-  git push -f -u origin main
-  ```
-- [ ] **Open the hosted cue sheet and check it matches the markdown.** The published page is a *build* — it lags a push by a couple of minutes and can fail outright, leaving the previous version up with no warning at all. **Stale or won't load? Read `demo-script.md` from the clone instead** — the markdown is always right, and all you lose is the checkboxes and the Copy buttons
-- [ ] **Rehearse the whole thing once (≈20 min).** The §4 `dotnet new` wants a warm NuGet cache, and the §2 cleanup is a beat you want in your hands, not your head
-- [ ] **Teaching profile in VS Code; close every other folder and tab.** Have VS Code open on **`~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework`** — the top, exactly where week 1's class left it, and the only folder that ever gets opened
-- [ ] **Put [`dutyconsole.com`](https://dutyconsole.com) on the projector as they arrive.** The board gained a generator panel this week — say nothing about it; it explains itself or it isn't working. **Close it before slide 1**
-  - ⚠️ **Wrong week showing?** The bare URL routes by date, so on class night it lands on week 2 by itself — but **when rehearsing ahead of the calendar it will show an earlier board, correctly.** Force it: **[`dutyconsole.com/?week=2`](https://dutyconsole.com/?week=2)** (works on any date), or go straight to [`dutyconsole.com/week-02.html`](https://dutyconsole.com/week-02.html). The `?week=` override is the supported way to look ahead — never edit `index.html`'s anchor to preview
-- [ ] **Say it before you start: *"lids down for the demo — you'll write all of this yourself in the lab, on a station of your own."***
-
-## 1 · The four lines, revisited *(slides 2–5)*
-
-### Four lines recapped
-
-- [ ] 🎞️ **GO TO SLIDE 2** — *Four lines, working since day one* · *"you wrote these four lines last week, before your first commit, and watched the wall of untracked machinery collapse. Because of them, no repo in this room has ever held a file its owner didn't write. Thirty seconds of why, and then the thing they **can't** do"*
-- [ ] The thirty seconds: *"`obj` is the compiler's scratch paper, `bin` is the built program — both regenerated from your source on every build. A repo holds what you wrote; the rest rebuilds. That's the whole argument"*
-- [ ] ⚠️ **The lab-PC drill, 60 seconds, promised in the setup guide.** Lead with the contrast — it is what makes the drill land as a *category* rather than a chore: *"say your machine wiped overnight. You clone your repo, and those four lines are right there — the `.gitignore` lives in the repo, so it travels. Your name doesn't. That one lives on the machine, and git has forgotten who you are"*
-- [ ] *"Two commands, from your notes, ten seconds"* —
-  ```bash
-  git config --global user.name "Ada Lovelace"
-  git config --global user.email "ada@example.com"
-  ```
-  *"That's the whole drill. Every per-machine thing this course adds gets one of these, always under a minute"* 💡 **That's a promise you're making** — week 10's user secrets are the next one to collect it
-
-### The slip
-
-- [ ] 🎞️ **GO TO SLIDE 3** — *The slip* · *"the four lines cover machinery, and they've never let you down. But they only cover what you told them to cover — and one day you'll commit something you very much wish you hadn't. I'm going to do it on purpose. Twice"*
-- [ ] Swipe to VS Code — the top, the only window. **New File at the root → `secrets.txt`** — making the file in the Explorer is what the room needs to see; the contents are just paste:
-  ```
-  # Haldane - mainland uplink
-  UPLINK_USER=haldane_duty
-  UPLINK_PASSWORD=southerly-1957
-  ```
-  *"Every real project has a file like this. Database password, API key, the thing that gets you in"*
-- [ ] Commit it the way you'd commit anything — **innocently, without looking:**
-  ```bash
-  git add .
-  ```
-  ```bash
-  git commit -m "Week 2: uplink config"
-  ```
-- [ ] 🎯 **Now the realization. Say it flatly, no theater:** *"…that file has the station's password in it. And I just put it in the repo"*
-- [ ] 💡 **Name the habit that would have stopped it — one sentence, no command:** *"`git status` before a commit would have shown me exactly what I was about to add. It's ten seconds and I didn't do it, and neither will you, which is why the rest of this matters"* ⚠️ **Don't run it here** — the commit is made, so the tree is clean and it proves nothing; and running it *before* the commit hands the room the answer and kills the beat
-
-#### Case 1 — it never left your machine
-
-- [ ] 🎯 **The question the whole segment turns on. Ask it, and let them answer:** *"before anything else — one question decides what happens next. **Have I pushed it**?"* — you haven't. *"Then this is the good case, and it's the one you'll usually be in, because you notice within about ten seconds"*
-- [ ] Undo the commit:
-  ```bash
-  git reset HEAD~1
-  ```
-- [ ] Show what that did — the commit is gone, the file is still on disk and simply unstaged again:
-  ```bash
-  git log --oneline
-  ```
-  *"The commit never happened. `secrets.txt` is still sitting there in my Explorer — `reset` moved the branch back a step, it didn't touch my files"*
-- [ ] ⚠️ **The one warning that has to be said out loud, because they will find it:** *"there is a `--hard` version of that command, and it **throws your work away**. You will not need it this semester. Plain `git reset HEAD~1` undoes the commit and keeps everything you wrote"*
-- [ ] 🎯 *"That's the best outcome in git: the mistake never left the building. Nobody else ever saw it, so it's genuinely as if it didn't happen"*
-
-#### Case 2 — this time you weren't that lucky
-
-- [ ] *"Same mistake. But tonight I'm tired, and I do the thing everybody does at the end of a session"* — commit **and push**:
-  ```bash
-  git add .
-  ```
-  ```bash
-  git commit -m "Week 2: uplink config"
-  ```
-  ```bash
-  git push
-  ```
-- [ ] **Refresh the repo on GitHub with the room watching.** There it is — `secrets.txt`, in the file list. Click it: the password, on a web page. *"That took four seconds and it is now somewhere I don't control"*
-
-### Ignored is not untracked
-
-- [ ] 🎯 **Ask for the fix before you give it** — this one is a real prediction, because it is what everybody tries first: *"what do I do?"* Somebody will say *add it to the `.gitignore`*. **Do exactly that, in front of them** — open the file and add a fifth line:
-  ```
-  secrets.txt
-  ```
-- [ ] ⚠️ **Name the exception as you type it, or you contradict week 1:** *"four lines, written once, never touched again — that was machinery, and that promise holds. A secret is a different category, and it's the one good reason to open this file again"*
-- [ ] Now show it didn't work:
-  ```bash
-  git ls-files | grep secrets
-  ```
-  **Still there.** *"I've told git to ignore it. Git does not care"*
-- [ ] 🎞️ **GO TO SLIDE 4** — *Ignored is not untracked* · 🎯 **this is the misconception half the internet has, so kill it precisely:** *"`.gitignore` is a bouncer. It stops new files at the door. The ones already inside? Already inside. Nothing about ignoring reaches back into the repo — which is why 'just add it to the gitignore' fixes nothing once the file is tracked"*
-
-### The eviction
-
-- [ ] 🎞️ **GO TO SLIDE 5** — *The eviction* · **talk it through as it goes up:** *"`rm` remove, `-r` and everything under it, `--cached` — **repo only, hands off my disk** — everything. Then re-add, and the bouncer filters what comes back. The ignore line had to exist first, which is why we wrote it"*
-  ```bash
-  git rm -r --cached .
-  ```
-  ```bash
-  git add .
-  ```
-  ```bash
-  git commit -m "Week 2: take out the trash"
-  ```
-- [ ] It's out of the repo, and still on your disk:
-  ```bash
-  git ls-files | grep secrets
-  ```
-  **Nothing.** And in the Explorer `secrets.txt` is still there, grayed out. *"`--cached` means the repo forgot it. My disk never will — and I still need that file to do my job"*
-- [ ] Push it:
-  ```bash
-  git push
-  ```
-- [ ] **In the browser, on the repo's front page — refresh.** `secrets.txt` is **gone from the file list.** *"Fixed, as far as anyone can see"* — leave that hanging, it is the wrong conclusion and they are about to watch it break
-- [ ] ⚠️ 🎯 **The beat this whole redesign exists for. Do not skip it, and do not soften it.** ⚠️ **Say which history, because there are two and only one of them proves anything:**
-  - **In the browser, not the terminal.** `git log` on your machine shows commit *messages*; this beat needs the commit *contents*, on GitHub, where other people are.
-  - **Not the file browser.** That is the view you just refreshed, and it only ever shows the **current** state — which is exactly why it looked fixed.
-  - **The link is `Commits`**, above the file list on the repo's front page (the clock-with-arrow icon, *"N Commits"*). Click it, then click the **`Week 2: uplink config`** commit.
-  - **The diff opens with `secrets.txt` in it and the password readable on screen.** Zoom in if the room is far back.
-- [ ] 🎯 *"The file is out of my repo. The password is still on GitHub, in a commit anybody with access can read, and it is not coming back out. `--cached` untracked it going forward; it cannot un-happen the past"*
-- [ ] 🎯 **So say the only real fix out loud:** *"once a secret is pushed, it is burned. You change the password. That is the entire remedy, and it's why the answer is never to let it happen — which is week 10's whole job, when your database password needs somewhere to live that isn't your repo"*
-- [ ] 💡 **Then hand back the good news, because the drill is still worth having:** *"the eviction works identically for one file or four hundred, and most of what slips in is junk, not secrets. Someday, on some repo, you'll need it. Now you have it"*
-- [ ] **✓ CHECKPOINT:** somebody can say what decides between the two fixes (*have you pushed?*), why the `.gitignore` alone couldn't fix case 2, and what `--cached` spared
-
-## 2 · The view, and a README *(slides 6–7)*
-
-### The view reads a clean tree
-
-- [ ] 🎞️ **GO TO SLIDE 6** — *The view reads the tree* · *"last week I made you type four commands and told you to leave this view alone. Here's why that order: every region of this thing is one of those commands, and now you can read it — starting with what it says right now, which is nothing"*
-- [ ] **Open the Source Control view — it's empty, and that's the first lesson, not a problem:** *"an empty Changes list is this thing telling you the working tree is clean. Before it's buttons, it's a status readout"*
-- [ ] 🎯 **Then prove it, with the view still on screen** — don't ask them to take it on faith:
   ```bash
   git status
   ```
-  *"Nothing to commit, working tree clean. Same answer, two places — the view isn't doing anything mysterious, it's running this"*
-- [ ] 💡 **Worth naming the callback out loud:** *"last week these two disagreed — the badge said dozens, `git status` said one line, and that's how we met `-u`. Tonight they agree, because there's nothing to argue about"*
-- [ ] Then name the regions in one pass: Changes = `status` · **+** = `add` · message box + **✓** = `commit` · **Sync** = `push` and pull. *"Easier to believe with something moving through it — so let's make a change worth committing"*
 
-### A README, committed with the buttons
+  You want `Your branch is up to date with 'origin/main'` and `nothing to commit, working tree clean`
+- [ ] ⚠️ **No week 1 repository on this machine?** Make one now, in about five minutes: do Lab A's copy and then §6 from [week 1's cue sheet](../../week-01/demo/demo-script.md#6--onto-github-slide-6), up to the push
+- [ ] ⚠️ **Rehearsed already? Put the repository back.** In the Explorer, delete `week-02`, `README.md` and `secrets.txt`, and take the `secrets.txt` line out of `.gitignore`, so it has four lines again. Then:
 
-- [ ] 🎞️ **GO TO SLIDE 7** — *A README* · *"one more piece of hygiene, and then we write code. A repo with no README is a box with no label — and I open fifteen of these boxes every week"*
-- [ ] New file at the root — `README.md` — and type it (yours will name you, theirs names them):
+  ```bash
+  git add . && git commit -m "back to the end of week 1" && git push
+  ```
+
+  ⚠️ **Leave that fifth line in and §2 cannot happen.** `git add .` would skip the file, and there would be nothing to commit
+- [ ] ⚠️ **Rehearsed already? Then `demo/week-02/` in the starters repo has your rehearsal files in it.** Clear it after your last rehearsal
+
+  ```bash
+  git -C ../dotnet-db-starters rm -r --quiet demo/week-02 && git -C ../dotnet-db-starters commit -m "demo: clear week 2" && git -C ../dotnet-db-starters push
+  ```
+
+  `did not match any files` means it is already empty
+- [ ] ⚠️ **Update the starters clone, and prove you can push from it.** Tonight you push to it three times
+
+  ```bash
+  git -C ../dotnet-db-starters pull
+  ```
+
+  ```bash
+  git -C ../dotnet-db-starters push
+  ```
+
+  `Everything up-to-date` is the answer you want. A sign-in prompt now is a sign-in prompt you won't get in front of the room
+- [ ] ⚠️ **Learn the key that ends the input, because §5 needs it.** Mac: <kbd>Ctrl+D</kbd>. Windows: <kbd>Ctrl+Z</kbd>, then <kbd>Enter</kbd>
+- [ ] **A browser tab on your repository on GitHub**, for §2 and §4
+- [ ] **A browser tab on the lab README** (`week-02/lab/README.md` on GitHub). It is the projector screen for every lab block tonight
+- [ ] **A browser tab on the homework** (`week-02/homework.md` on GitHub), at *Part 3*, for §3
+- [ ] Terminal and editor fonts sized for the back row
+- [ ] 💡 **What *Highlight* means in this sheet:** select the code you are talking about, so the back row can see which part you mean. A word: double-click it. A phrase: drag across it. A whole line: click its line number in the left margin
+
+---
+
+## 1 · Welcome *(slide 1)*
+
+- [ ] **Slide 1 is already up as the room settles.** It names tonight's theme. Read it to them in one go
+- [ ] 📖 **Read the slide:** *"Tonight is about what people type. A program asks a question, and a person can answer with anything, or with nothing. Before that, git. I commit a file I should not have, and we get it back out. Then we use the git buttons in VS Code. And in your lab, the desk starts answering the phone."*
+- [ ] 📖 **The deal for the night:** *"I work for a few minutes, then you work on your own copy. After each piece of the desk I send you my files, and the lab gives you the commands that copy them in. Lids down while I work, lids up for each lab block."*
+
+---
+
+## 2 · A file that should not be in there *(slides 2–3)*
+
+### A commit I did not want
+
+- [ ] **Lids down. Make a new file at the top of the folder.** In the Explorer, click the empty space below the file list, then *New File…* → name it `secrets.txt`. Paste this in and save
+
+  ```text
+  # KDXR - the login for the streaming server
+  STREAM_USER=kdxr_overnight
+  STREAM_PASSWORD=night-owl-1987
+  ```
+
+- [ ] 📖 **Say what it is, and move straight on:** *"KDXR also streams on the web. This file holds the login for the streaming server. Many real projects have a file like this somewhere."*
+- [ ] **Commit it the ordinary way, without a comment**
+
+  ```bash
+  git add .
+  ```
+
+  ```bash
+  git commit -m "Week 2: stream login"
+  ```
+
+- [ ] **Stop, and say what you did:** *"That file has the station's password in it. I just put it in my repository."*
+- [ ] 📖 **Name the habit that would have caught it:** *"git status, before the commit, would have listed secrets.txt. It takes two seconds, and I skipped it."*
+- [ ] 🎞️ **GO TO SLIDE 2** — *Have you pushed it?* · *"One question decides how I fix this. Have I pushed it? A commit that is only on my machine can be undone, and nobody else ever sees it. Once it is on GitHub, undoing it here does not take it back from there."*
+
+### Not pushed yet
+
+- [ ] 📖 *"I have not pushed. So I can undo the commit."*
+
+  ```bash
+  git reset HEAD~1
+  ```
+
+- [ ] **Look at the history.** Your older commits are there, and `Week 2: stream login` is not
+
+  ```bash
+  git log --oneline
+  ```
+
+- [ ] **Look at the folder**
+
+  ```bash
+  git status
+  ```
+
+  ```
+  Untracked files:
+    (use "git add <file>..." to include in what will be committed)
+  	secrets.txt
+  ```
+
+- [ ] 📖 **Point at the file in the Explorer:** *"The commit is gone. The file is still here. Reset took back the commit, and it left my files alone."*
+- [ ] ⚠️ **Say the warning out loud, because they will find it online:** *"There is a version of that command with dash dash hard on it. That one deletes your work. You do not need it in this course."*
+
+### This time I push it
+
+- [ ] 📖 *"Same mistake again. This time I am tired, and I push it before I notice."*
+
+  ```bash
+  git add .
+  ```
+
+  ```bash
+  git commit -m "Week 2: stream login"
+  ```
+
+  ```bash
+  git push
+  ```
+
+- [ ] **Reload your repository on GitHub, in front of the room.** `secrets.txt` is in the file list. Click it. 📖 *"That is the station's password, on a web page."*
+- [ ] ⚠️ **Ask, and wait:** *"What should I do?"* Somebody will say *add it to the `.gitignore`*. Do exactly that. Open `.gitignore`, add this as the last line, and save
+
+  ```text
+  secrets.txt
+  ```
+
+- [ ] **Ask git whether it still has the file**
+
+  ```bash
+  git ls-files secrets.txt
+  ```
+
+  ```
+  secrets.txt
+  ```
+
+- [ ] 📖 *"This command lists the files git is keeping track of. secrets.txt is still on the list. The .gitignore did not take it out."*
+- [ ] 🎞️ **GO TO SLIDE 3** — *Ignored is not untracked* · *"The .gitignore works on files git has not started keeping yet. A file that is already in the repository stays in, whatever the .gitignore says. To get it out, you tell git to stop keeping it."*
+
+### Take it out
+
+- [ ] 📖 **Before you run it:** *"This tells git to stop keeping every file in the folder. The word cached means it only changes the repository. Nothing is deleted from my disk. Then I add everything back, and this time the .gitignore leaves secrets.txt out."*
+
+  ```bash
+  git rm -r --cached .
+  ```
+
+- [ ] 📖 *"Each of those lines is a file git has stopped keeping. Now I add them back."*
+
+  ```bash
+  git add .
+  ```
+
+  ```bash
+  git commit -m "Week 2: take the login out"
+  ```
+
+- [ ] **Ask again.** It prints nothing
+
+  ```bash
+  git ls-files secrets.txt
+  ```
+
+- [ ] 📖 **Point at `secrets.txt` in the Explorer, which is gray now:** *"The command printed nothing, so git is not keeping secrets.txt any more. The file is still on my disk, and I still need it there."*
+
+  ```bash
+  git push
+  ```
+
+- [ ] **Reload GitHub, on the front page of the repository.** `secrets.txt` is gone from the file list. **Ask:** *"Is it fixed?"* Let them say yes
+- [ ] **Click *Commits*, above the file list.** Then click the commit called *Week 2: stream login*. ⚠️ **Not the file list:** that only shows how the repository looks now. The page that opens shows the password
+- [ ] 📖 **Wait until they have read it:** *"The file is gone from my repository today. The commit that added it is still in the history, and anybody who can open this repository can read it."*
+- [ ] 🎯 **Say the only real fix:** *"So the password has to be changed. Once a password has been pushed, you treat it as known, and you get a new one. No git command replaces that."*
+- [ ] 📖 **The forward line:** *"In week 10 you get a database with a password. The first thing we do is keep it somewhere that is not your repository."*
+- [ ] **✓ CHECKPOINT:** somebody can say what decides between the two fixes, and why the `.gitignore` could not do it alone
+
+---
+
+## 3 · Your own repository
+
+> **They work, you walk the room.** Every term, two or three students leave week 1 with a push that never landed. This is the cheapest time to find them.
+
+- [ ] **Lids up. Put the homework up in the browser, at *Part 3*.** 📖 *"Part 3 of the homework starts with two commands that check your repository. Run both of them now, on your own folder. Then open your repository on GitHub and check that your week 1 homework is there."*
+
+  ```bash
+  git status
+  ```
+
+  ```bash
+  git ls-files -i -c --exclude-standard
+  ```
+
+- [ ] 📖 **Say what the second one asks:** *"The second command lists files that are in your repository even though your .gitignore says to leave them out. You want it to print nothing."*
+- [ ] **Ask for hands:** *"Whose second command printed something?"* Those files are in the repository. They do what you just did: the `rm`, the `add`, the commit and the push
+- [ ] 🎯 **Go first to anyone whose GitHub page is empty, or who has not added you as a collaborator.** Then anyone whose install was not finished
+- [ ] ⚠️ **For anyone on a school computer, or any computer that gets wiped, show the whole room these two commands.** 📖 *"Your .gitignore is in the repository, so it comes back when you clone. Your name is not. Git keeps that on the machine. If git asks who you are, run these two with your own name and email."*
+
+  ```text
+  git config --global user.name "Ada Lovelace"
+  git config --global user.email "ada@example.com"
+  ```
+
+- [ ] 📖 *"Anything this course sets up on the machine itself gets a short fix like that one. It is always under a minute."*
+
+---
+
+## 4 · The Source Control view *(slide 4)*
+
+- [ ] **Lids down. Click the Source Control icon in the sidebar.** The list is empty. 📖 *"This is the Source Control view. The list is empty, because nothing has changed since my last commit."*
+- [ ] **Ask git the same thing, with the view still open**
+
+  ```bash
+  git status
+  ```
+
+  ```
+  nothing to commit, working tree clean
+  ```
+
+- [ ] 📖 *"Same answer in both places. The view shows me what git status says."*
+- [ ] 🎞️ **GO TO SLIDE 4** — *The buttons are the commands* · *"The Changes list is git status. The plus is git add. The message box and the check mark are git commit. Sync is git push, and it pulls first."*
+- [ ] **Back in VS Code. Give it something to show.** In the Explorer, click the empty space below the file list, then *New File…* → `README.md`. Paste this, put your own name in, and save
+
   ```markdown
   # dotnet-db-coursework
 
-  Jeff Grissom · .NET Database Development, one folder per week.
+  Ada Lovelace · .NET Database Development, one folder per week.
 
-  - week-01 — toolchain, first program, KDXR signs on
-  - week-02 — input that lies, .gitignore, the caller line
+  - week-01 — KDXR signs on, and a station of my own
+  - week-02 — input a program can't trust, and the request line
   ```
-- [ ] **Now the tour happens for real — watch the file move through the verbs, narrating each region as you click it:**
-  - It appears under *Changes* — *"`git status` just saw it"*
-  - **+** — *"that's `git add`"* — watch it jump to *Staged Changes*
-  - The message box — paste:
-    ```
-    Week 2: readme
-    ```
-  - **✓ Commit**, then **Sync** — *"that's `git push`"*
-- [ ] Reload GitHub — **the README renders on the repo's front page**
-- [ ] 🎯 *"Use whichever you like from here on. When the view confuses you — and some week it will — the terminal is how you find out what it actually did. `git status` never lies"*
-- [ ] 🔗 *"Your homework adds one of these to your own repo — a README — and from this week your repo hygiene is worth points every single week"*
 
-## 3 · The console takes a reading *(slides 8–11)*
+- [ ] 📖 *"GitHub shows this file on the front page of the repository. It says whose it is and what is in it. Yours is one point of the homework."*
+- [ ] **Open the Source Control view.** `README.md` is under *Changes*. 📖 *"The view has seen the new file. That is git status."*
+- [ ] **Hold the mouse over `README.md` and click the +.** It moves up to *Staged Changes*. 📖 *"That was git add."*
+- [ ] **Click in the message box and paste**
 
-### A new week, the same move
+  ```text
+  Week 2: readme
+  ```
 
-- [ ] *"Back to C# — and notice what we don't do: open anything. A new week isn't a new window; it's a new name in the command."* In the same terminal, same spot:
-  ```bash
-  dotnet new console -o week-02/Haldane
-  cp week-01/Haldane/Conditions.cs week-02/Haldane/
+- [ ] **Click ✓ Commit.** 📖 *"That was git commit."*
+- [ ] **Click *Sync Changes*.** If it asks whether to pull and push, say yes. 📖 *"That was git push."*
+- [ ] **Reload the front page on GitHub.** The README is under the file list
+- [ ] 📖 *"Use the buttons or the commands, whichever you like. When the view confuses you, run git status in the terminal. It tells you what git actually sees."*
+
+---
+
+## Lab A · Task 1, and your first commit — 18 minutes
+
+- [ ] **Put the lab README up in the browser, at *Task 1 in full*.** Do its steps on your own machine at the same time as the room, in the VS Code terminal. You need week 2 in your folder for §5
+- [ ] 📖 *"Task 1: copy week 2 in, and save it with the buttons. Then run the desk. It answers the phone now. Take a few calls, and then crash it. The lab tells you how. Stop at the stop note after Task 1."*
+- [ ] 🎯 **Circulating:** the crash is the point of the task. When a student's desk goes down, ask *"What does the message say you typed?"* The message quotes it
+- [ ] 🎯 **Check the commit.** `week 2: starter` should have gone in with the buttons, and the list should show no `bin` or `obj`
+- [ ] ⚠️ **Yours committed too?** Your own `week-02` has to be in and saved before §5
+
+---
+
+## ☕ Break — 10 minutes
+
+---
+
+## 5 · An answer that is nothing at all
+
+### The desk asks about the weather
+
+- [ ] **Lids down. Open `week-02/Lab/Program.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  int callsTaken = 0;
   ```
-  🎯 *"`-o` made the week folder and the project in one go — there's `week-02` in the Explorer, right under `week-01`"*
-  - ⚠️ **Don't extend that into a claim about them** — `dotnet new` is yours, not theirs: they have not typed it since week 1 and won't until week 4, because their week arrives as a **copy of a folder that already exists**. What you *can* say is the part that's true for everybody: **a new week is a new folder beside the last one, and nobody reopened a window**
-- [ ] 🎯 **The `cp` is a beat, not plumbing:** *"that's last week's logic — Fahrenheit, safe-to-go-out — carried forward in one move. I didn't rewrite it; it was already right. **Your homework asks you for exactly this move** with your own `Station.cs`"*
-- [ ] **Run it before touching it:**
-  ```bash
-  dotnet run --project week-02/Haldane
-  ```
-- [ ] 🎯 **It prints `Hello, World!` — and that is worth fifteen seconds, because the interesting question isn't why it said that.** Ask, then wait: *"I just copied a whole file of working code in here — Fahrenheit, safe-to-go-out, all of it. So why did none of it happen?"*
-  - **The answer, once somebody offers it:** nothing called it. `Program.cs` is still the template's one line, and `Conditions.cs` is sitting there compiled, reachable, and completely idle. 💡 **That's week 1's rule seen from the other side** — logic in `Program.cs` can't be called by anything; a class nobody calls doesn't run. They're the same lesson, and this is the cheapest place to say so
-  - *"What it does prove: the carry-forward is already legal C# in here, before I've typed a thing"*
-- [ ] **First commit of the new week — in the Source Control view:** stage, paste the message, **✓ Commit**, **Sync**:
-  ```
-  Week 2: new week, Conditions carried forward
-  ```
-- [ ] 🎯 *"a commit is a save point. Make one whenever you're somewhere solid, and the interesting work becomes safe to botch — which is exactly what we're about to do"*
-- [ ] In `week-02/Haldane/Program.cs`, **select the whole file (`⌘A` / `Ctrl+A`) and paste the banner and the prompt over it.** ⚠️ **The template is TWO lines** — the `aka.ms` comment as well as the `Hello, World!`. 📖 **Talk the `ReadLine` line through** — *"whatever they type, into a string"* — it's the one with the squiggle you're about to ignore on purpose:
+
+- [ ] 📖 **Before you paste:** *"The DJ reads the weather on the air. I want the desk to ask what the sky is doing at the start of the shift, and print the answer so the DJ can read it out."*
+- [ ] **Click at the very start of that line and paste.** The new lines go in above it
+
   ```csharp
-  Console.WriteLine("========================================");
-  Console.WriteLine("  HALDANE STATION - DUTY CONSOLE");
-  Console.WriteLine("  watch handover - readings typed by hand");
-  Console.WriteLine("========================================");
+  // The weather, for the DJ to read on the air.
+  Console.Write("What's the sky doing? ");
+  string sky = Console.ReadLine();
+  Console.WriteLine($"  Weather: {sky.Trim()}.");
   Console.WriteLine();
 
-  Console.Write("Outside temperature (C): ");
-  string raw = Console.ReadLine();
   ```
-- [ ] 🎞️ **GO TO SLIDE 8** — *Input arrives* · *"last week every value on the board was typed into the source. Tonight the duty officer types it into the running program — which is how the real board works; it says right on it that it's kept by hand. You've all called `ReadLine` before. What you probably haven't done is read what the editor says about it"*
 
-### The warning, read properly
+- [ ] 📖 **Highlight `ReadLine`, then `Trim`:** *"ReadLine waits for the person to type a line and hands back what they typed. Trim takes the spaces off both ends."*
+- [ ] **Run it.** DJ name, then type `clear and cold` with a few spaces in front of it, then `q`
 
-- [ ] **Swipe back to VS Code** — the deck is fullscreen, so the editor has been hidden behind it. **Run it, without fixing anything:**
   ```bash
-  dotnet run --project week-02/Haldane
+  dotnet run --project week-02/Lab
   ```
-- [ ] ⚠️ **This is the evidence, and it is the one that never fails.** **Scroll up to the build output above the banner and point at it:**
+
+  ```
+  Weather: clear and cold.
+  ```
+
+- [ ] 📖 *"It works, and the spaces are gone."*
+
+### What the compiler said on the way past
+
+- [ ] **Scroll up in the terminal, to just above the banner, and point.** The compiler printed two warnings
+
   ```
   warning CS8600: Converting null literal or possible null value to non-nullable type.
+  warning CS8602: Dereference of a possibly null reference.
   ```
-  *"The program ran. It printed the banner, it asked me for a reading. And on the way past, the compiler said that — every build, in writing"*
-- [ ] 🎞️ **GO TO SLIDE 9** — *The warning you'd have ignored* · 🎯 *"`CS8600`, and it's a **warning**, not an error — the build succeeded, the program ran. Hands up: who read the warnings in their build output last semester?"* — expect near-zero, and give it the beat it deserves
-- [ ] 🎯 **The sentence that reframes warnings for good:** *"an error is the compiler saying 'I can't build this.' A warning is the compiler saying **'I can build it, but this is the part I can't promise.'** Last week you learned the compiler's promise has an edge. A warning is the compiler drawing you a map of that edge — and everyone scrolls past it"*
-- [ ] 💡 **Bonus, only if it's there: the squiggle.** Back in `Program.cs`, `Console.ReadLine()` may be underlined — hover it and it says the same thing. *"And your editor has been telling you this the entire time"* ⚠️ **Do not build the beat on it and do not go hunting for it.** The language server is genuinely unreliable in the minutes after `dotnet new` — verified silent across three sessions on the author's own machine, with `dotnet build` reporting `CS8600` perfectly throughout, and **`.NET: Restart Language Server` does not fix it; only `Developer: Reload Window` does** (2026-08-06). **If the Problems view is empty, move on — the terminal already made the point**
 
-### What it was warning about
+- [ ] **Ask for hands:** *"Who read the warnings in their build output last semester?"*
+- [ ] 📖 *"An error means the compiler cannot build your program. A warning means it did build it, and it found a place where the program can go wrong when it runs."*
+- [ ] 📖 **Point at the word `null` in both lines:** *"Both warnings say null. null means there is no value at all. An empty line is still a line. null is what ReadLine hands back when the input has ended and there is no line to give you."*
+- [ ] 📖 **Point at the line number in the second warning:** *"The second one is about line 24. That is the line that calls Trim. Let me show you what it is warning me about."*
+- [ ] **Run it again.** DJ name, then at the sky question **end the input**: <kbd>Ctrl+D</kbd> on a Mac, <kbd>Ctrl+Z</kbd> then <kbd>Enter</kbd> on Windows
 
-- [ ] 🎞️ **GO TO SLIDE 10** — *?? — or use this instead* · *"what it's warning about: `ReadLine` can hand back **nothing at all** — not an empty string, genuinely nothing. `null`. It happens when the input runs out, and 'the input runs out' is not hypothetical: my grader runs your homework and answers every question by pressing Enter"*
-- [ ] Fix the line — one edit, squiggle gone:
-  ```csharp
-  string raw = Console.ReadLine() ?? "";
-  ```
-- [ ] ⚠️ **Bound it, because the room met `??` last week:** *"`??` means 'or use this instead' — same as the lab's `?? "somebody"`. That's the whole spelling for now. **Why C# is this careful about null is a week-5 conversation**, and it's a good one"*
-
-### Text becomes a number
-
-- [ ] Paste the rest — the parse and the board. 📖 **Talk the `Parse` line through** — *"turn that text into a number"* — it's the one that breaks in a minute:
-  ```csharp
-  double reading = double.Parse(raw);
-
-  Console.Write("Blizzard warning (y/n): ");
-  bool blizzard = (Console.ReadLine() ?? "") == "y";
-
-  Console.WriteLine();
-  Console.WriteLine($"Outside:         {reading} C  ({Conditions.Fahrenheit(reading)} F)");
-  Console.WriteLine($"Blizzard:        {blizzard}");
-  Console.WriteLine($"Safe to go out:  {Conditions.IsSafeToGoOut(reading, blizzard)}");
-  ```
-- [ ] 🎞️ **GO TO SLIDE 11** — *Text becomes a number* · *"everything `ReadLine` gives you is **text**. `\"-41.5\"` with quotes on it. The board does arithmetic, so it needs the number, and `double.Parse` is the converter — note the verb: it takes the string's word for it"*
-- [ ] 💡 **The `bool` line is worth ten seconds, not more:** *"why `== \"y\"` instead of parsing a bool? Because `bool.Parse` wants the literal word `True`, and no human on a radio at 3 AM says `True`. Ask a y/n question, compare the answer. Parsing is for numbers"*
-- [ ] Run it and type carefully:
   ```bash
-  dotnet run --project week-02/Haldane
+  dotnet run --project week-02/Lab
   ```
-- [ ] Answer **`-41.5`** and **`y`**. The board fills in: `-42.7 F`, `Safe to go out: False`. *"Works. Last week's methods, this week's input"*
-- [ ] **✓ CHECKPOINT:** the room can say what `??` did and what `Parse` did, and that both happened to *text*
 
-## 4 · Input that lies *(slides 12–14)*
-
-### The break
-
-- [ ] ⚠️ **Unannounced, as always.** Run it again, and this time answer the way a watch officer writes a log entry — say it as you type: *"minus forty-one point five, **degrees C**"*:
   ```
-  -41.5 C
+  Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
   ```
-- [ ] 💥 **`Unhandled exception. System.FormatException: The input string '-41.5 C' was not in a correct format.`** — let it sit. Then, deliberately: *"the build was clean. No error, no warning — the `??` fix took care of the only thing it was worried about. It ran perfectly every time I rehearsed. And it just went down, at 3 AM, over a **unit of measurement**"*
-- [ ] **Read the crash like week 1 read the build error:** the exception **type** (`FormatException` — searchable, like an error code) · the message (*was not in a correct format* — it names the input) · the line number. *"A runtime crash has an anatomy too, and it tells you where it died"*
-- [ ] 🎯 **Ask before explaining:** *"the compiler warned me about null. Why didn't it warn me about this?"* — someone will get there: *because the input didn't exist yet.* *"Right. Compiling happened this afternoon. `-41.5 C` happened just now. **No compiler, in any language, can check a value that arrives after compiling is over.** Last week's gap was arithmetic it considered fine; this week's gap is everything your users will ever type"*
-- [ ] 🎞️ **GO TO SLIDE 12** — *Input that lies* · *"and input lies constantly. A unit. A comma. The word 'about'. `Parse` takes the string's word for it, and the string was wrong"*
 
-### The tool that asks first
+- [ ] 📖 **Point at the end of the line under it:** *"Line 24. The compiler warned me about line 24, and line 24 is where the desk stopped. I asked for the text to be trimmed, and there was no text."*
+- [ ] 🎯 **Say why it is not a rare case for them:** *"When I grade your homework, a program runs yours and nobody is typing. It presses Enter a few times, and then the input ends. When it ends, ReadLine hands your program null."*
 
-- [ ] **Fix it live.** In `week-02/Haldane/Program.cs`, **select from `double reading = double.Parse(raw);` down to the last line of the file** — that's everything below `string raw = ...`, the parse and the whole board — and paste this over the top of it. 📖 **Say the `if` line as a question** — *"did that text turn into a number? then use it"* — the board has moved inside the answer:
+### One method that always has an answer
+
+- [ ] 📖 **Before you change anything:** *"The desk needs a rule for a missing answer. If nobody says what the sky is doing, the DJ still has to have something to read. I am putting that rule in a class, so a test could call it."*
+- [ ] **Make a new file beside `Program.cs`.** Right-click the `Lab` folder in the Explorer → *New File…* → name it `Weather.cs`. Paste this into it
+
   ```csharp
-  if (double.TryParse(raw, out double reading))
+  public static class Weather
   {
-      Console.Write("Blizzard warning (y/n): ");
-      bool blizzard = (Console.ReadLine() ?? "") == "y";
-
-      Console.WriteLine();
-      Console.WriteLine($"Outside:         {reading} C  ({Conditions.Fahrenheit(reading)} F)");
-      Console.WriteLine($"Blizzard:        {blizzard}");
-      Console.WriteLine($"Safe to go out:  {Conditions.IsSafeToGoOut(reading, blizzard)}");
-  }
-  else
-  {
-      Console.WriteLine();
-      Console.WriteLine($"'{raw}' is not a reading. Digits and a minus sign - the log doesn't take units.");
-      Console.WriteLine("Console stays up. Take it again, or log it by hand this watch.");
+      public static string Sky(string? typed)
+      {
+          if (string.IsNullOrWhiteSpace(typed))
+          {
+              return "nobody looked outside";
+          }
+          return typed.Trim();
+      }
   }
   ```
-- [ ] 🎞️ **GO TO SLIDE 13** — *TryParse asks first* · *"`TryParse` returns a `bool` — did that work? — and when it's `true`, the parsed number is sitting in `reading`, declared right there in the brackets. For words, for blanks, even for `null`: **`false`, never a crash.** The program decides what happens next, and what happens next is the console **stays up**"*
-- [ ] Run both paths on screen: `-41.5` + `y` → the board · then again with `-41.5 C` → the civil answer, and the program **exits cleanly**. 🎯 *"same lie, no body. At a station where this console is the only interface for five hundred kilometres, those two runs are different worlds"*
-- [ ] 💡 **Someone will ask why not loop until they type it right. Take it seriously — it's a good instinct with a bad failure mode:** *"because sometimes nobody's typing. My grader feeds your program blank lines — a loop that won't take no for an answer spins forever and gets killed at the timeout. **Ask once, answer gracefully.** The re-ask loop has its week, and it's week 13"*
-- [ ] 🎞️ **GO TO SLIDE 14** — *What no compiler can check* · 🎯 **the week's sentence, said slow:** *"the compiler checks your program. **It cannot check your users.** So your program has to — and now you've seen what that checking looks like: it's an `if`, on a question, instead of faith"*
-- [ ] **Close the watch: commit tonight's code, with the view** — Source Control shows the `week-02/Haldane` sources. ⚠️ **Point at what it does NOT show first: no `bin/`, no `obj/`.** 🎯 *"the four lines we wrote an hour ago are already covering a folder that didn't exist yet. That's why the gitignore file lives at the top of the repo"* — then stage, paste the message, **✓ Commit**, **Sync**:
+
+- [ ] 📖 **Highlight `string? typed`:** *"The question mark says this text is allowed to be null. The method is telling everyone who calls it: give me whatever you have."*
+- [ ] 📖 **Highlight `IsNullOrWhiteSpace`:** *"This asks one question that covers three cases. Is it null? Is it empty? Is it only spaces? All three get the same answer here, nobody looked outside."*
+- [ ] 📖 **Highlight `typed.Trim()`:** *"Trim comes second. By the time we reach this line, there is definitely some text to trim."*
+- [ ] **Back in `Program.cs`. Search for this — one hit:**
+
+  ```text
+  string sky = Console.ReadLine();
   ```
-  Week 2: the console takes readings without believing them
+
+- [ ] **Select that line and the line under it, and paste over both**
+
+  ```csharp
+  string? sky = Console.ReadLine();
+  Console.WriteLine($"  Weather: {Weather.Sky(sky)}.");
   ```
-- [ ] 🔗 *"Commit as you go — it's graded from this week: three or more touching your week-02. Mine says what happened. Yours should too"*
-- [ ] **✓ CHECKPOINT:** somebody can say why the warning and the crash were different failures — one flagged at compile time, one impossible to flag — **and** what `TryParse` returns for `null`
 
-## 5 · Hand off to the lab *(slide 15)*
+- [ ] 📖 *"The variable has a question mark now, because ReadLine can hand back null. And Program.cs does not trim anything. It gives the answer to Weather and prints what comes back."*
+- [ ] **Run it.** DJ name, then <kbd>Enter</kbd> with nothing typed, then `q`
 
-- [ ] 🎞️ **GO TO SLIDE 15** — *Lab: the caller line*. Leave it up for the whole lab
-- [ ] 🎯 **The frame:** *"the desk you finished last week is in the starter, done — you're not behind if you missed it. Tonight the desk answers the phone, and the phone is where programs die. One of tonight's methods ships **already written and already wrong** — the day shift wrote it, it works every time Ray answers with a number, and Task 1 is crashing it with your own typing. The crash is on purpose. Cause it"*
-- [ ] Setup on screen, said once: **pull `dotnet-db-starters` → copy the one `week-02` folder into your repo → `dotnet test week-02/Lab.Checks`** → **1 / 5**. *"Nothing to open — your window is already the right window. One folder in, one command, and the week is live"*
-- [ ] ⚠️ **The one error worth pre-empting, every week until it sticks:** the week goes *in front* — `dotnet test week-02/Lab.Checks`. Forget it and `MSB1003` says so
-- [ ] 🎯 **Say the target, and put "done" on their machines, not yours:** *"all five green is not the finish line — it's the checkpoint before it. **When check 4 goes green, run your program again and answer Ray with the exact sentence that crashed it in Task 1.** A desk you can't crash — that's what done looks like tonight, and every one of you gets to watch your own program do it"*
-- [ ] *"Read the failure messages — check 3's and 4's tell you the tool, and check 4's names the crash you just watched me cause"*
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
 
-## 6 · Wrap-up, after the lab *(slide 16)*
+  ```
+  Weather: nobody looked outside.
+  ```
 
-- [ ] 🎞️ **GO TO SLIDE 16** — *Tonight, in one picture*. Three beats: **your repo holds what you wrote** · **a warning marks the edge of the compiler's promise** · **Parse believes, TryParse asks**
-- [ ] Homework, in two sentences: *"your own station grows a request line — greeting, a name for callers who won't give one, and a caller-number contest that survives any answer a human gives. And your repo gets tonight's cleanup: gitignore, untrack the old mess, README — all three are points now, and they stay points all semester"*
-- [ ] ⚠️ Repeat the two that cost points silently: **a README at the top of your repo**, and **your program has to survive being run with nobody typing**
-- [ ] 🔗 **Week 3:** *"next week the station starts keeping a list — callers, requests, all of it. You'll type three records in, quit, run it again, and they'll be gone. I want you to be annoyed by that. Being annoyed by it is the point"*
+- [ ] 📖 **Point above the banner:** *"No warnings this time. The compiler can see that null never reaches Trim."*
+- [ ] **Run it once more, and end the input at the sky question, as you did before.** The desk prints the same line and stays up. On a Mac it goes on to the first call, so press `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+- [ ] 📖 *"That is the same key that stopped the desk a few minutes ago. Now it gets an answer."*
+- [ ] **Commit it. Silent**
+
+  ```bash
+  git add . && git commit -m "Week 2: the desk asks about the sky"
+  ```
+
+- [ ] **Push it to the starters repo — one block copies the files there, commits there, and pushes.** `main -> main` at the end means it reached GitHub
+
+  ```bash
+  mkdir -p ../dotnet-db-starters/demo/week-02 && cp week-02/Lab/Program.cs week-02/Lab/Weather.cs ../dotnet-db-starters/demo/week-02/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 2 demo: an answer that is nothing at all" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+- [ ] ⚠️ **An error stops the block where it happened.** If the commit went through and only the push failed, don't run the block again: it stops at *nothing to commit*. Run only the last part, from `git -C ../dotnet-db-starters pull --rebase` on
+
+---
+
+## Lab B · Task 2 — 17 minutes
+
+- [ ] **Lids up. The lab README, at *Task 2 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 2: first copy my two files in. Then write CallerName. It gives every caller a name, including the ones who won't say. It is the same shape as my Sky method. Stop at the stop note after Task 2."*
+- [ ] 🎯 **Over a shoulder:** a student who writes `typed.Trim()` first gets the crash you just showed, from check 2. Ask *"What does Trim do when there is no text?"*
+- [ ] ⚠️ **If your push is still going when the block starts,** they start `CallerName` without your files. Their task doesn't need them
+
+---
+
+## 6 · An answer that is not a number *(slide 5)*
+
+### The temperature
+
+- [ ] **Lids down. In `Program.cs`, search for this — one hit:**
+
+  ```text
+  Weather.Sky(sky)
+  ```
+
+- [ ] 📖 **Before you paste:** *"The DJ reads the temperature too. I want the desk to ask for it and print it in degrees. ReadLine only ever gives me text, so I have to turn the text into a number."*
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+  Console.Write("Temperature outside: ");
+  string? temperature = Console.ReadLine();
+  int degrees = int.Parse(temperature ?? "");
+  Console.WriteLine($"  Right now: {degrees} degrees.");
+  ```
+
+- [ ] 📖 **Highlight `int.Parse`:** *"Parse takes text and hands back the number it spells."*
+- [ ] 📖 **Highlight `?? ""`:** *"The two question marks mean: if this is null, use the empty text instead. That takes care of the null warning. Why C# is this careful about null is week 5."*
+- [ ] **Run it.** DJ name, `clear and cold`, `41`, then `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Right now: 41 degrees.
+  ```
+
+- [ ] 📖 *"No warnings, and the right answer. It looks finished."*
+- [ ] ⚠️ **Do not announce this. Run it again.** DJ name, `clear and cold`, and this time type `41 F`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Unhandled exception. System.FormatException: The input string '41 F' was not in a correct format.
+  ```
+
+- [ ] ⚠️ **Wait.** Let them read it. Then read it with them, pointing at each piece: 📖 *"FormatException is the kind of crash, and you can search for it. Then it quotes what I typed. Then the line in Program.cs where it stopped."*
+- [ ] **Ask before you explain:** *"The compiler warned me about null. Why did it not warn me about this?"* Give them time. Somebody gets there: nobody had typed it yet
+- [ ] 🎞️ **GO TO SLIDE 5** — *An error, a warning, a crash* · *"The compiler reads your program before it runs. It can stop you with an error, or tell you about a risk with a warning. It cannot see what a person is going to type tonight. That answer does not exist yet. So the program has to check it."*
+
+### Ask before you believe it
+
+- [ ] 📖 **Before you change anything:** *"The desk should print the temperature when the answer is a number. When it is anything else, it should say there is no reading, and keep going."*
+- [ ] **Open `Weather.cs`. Select the very last line of the file, the final `}`, and paste over it**
+
+  ```csharp
+
+      public static string Temperature(string? typed)
+      {
+          if (int.TryParse(typed, out int degrees))
+          {
+              return $"{degrees} degrees";
+          }
+          return "no reading";
+      }
+  }
+  ```
+
+- [ ] 📖 **Highlight `int.TryParse`:** *"TryParse asks a yes or no question. Is this text a whole number? It hands back true or false, and it never crashes. It accepts null too, and answers false."*
+- [ ] 📖 **Highlight `out int degrees`:** *"If the answer is yes, the number itself is put in here. So inside the if, degrees is ready to use."*
+- [ ] **Back in `Program.cs`. Search for this — one hit:**
+
+  ```text
+  int degrees = int.Parse(
+  ```
+
+- [ ] **Select that line and the line under it, and paste over both**
+
+  ```csharp
+  Console.WriteLine($"  Right now: {Weather.Temperature(temperature)}.");
+  ```
+
+- [ ] **Run it, and give it the same answer that crashed it:** DJ name, `clear and cold`, `41 F`, then `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Right now: no reading.
+  ```
+
+- [ ] 📖 *"I typed 41 F again, and the desk did not crash. It says no reading, and it goes on to the first call."*
+
+### A number that cannot be right
+
+- [ ] ⚠️ **Do not announce this one either. Run it again.** DJ name, `clear and cold`, type `400`, then `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Right now: 400 degrees.
+  ```
+
+- [ ] **Ask:** *"What went wrong?"* 📖 **Then say it:** *"400 is a whole number, so TryParse said yes. It is not a temperature. Being a number and being a sensible number are two different questions, and I only asked the first one."*
+- [ ] **In `Weather.cs`, search for this — one hit:**
+
+  ```text
+  if (int.TryParse(typed, out int degrees))
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+          if (int.TryParse(typed, out int degrees) && degrees >= -60 && degrees <= 130)
+  ```
+
+- [ ] 📖 **Highlight from `&&` to the end:** *"Is it a number, and is it at least minus 60, and is it at most 130? If the first answer is no, C# does not look at the rest. So degrees is only checked when there is one."*
+- [ ] **Run it with `400` again, then `q`**
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Right now: no reading.
+  ```
+
+- [ ] **And once more with `41`, then `q`, to be sure the good answer still works**
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Right now: 41 degrees.
+  ```
+
+- [ ] 💡 **If somebody asks why you don't keep asking until they type a number:** *"Because sometimes nobody is typing. When I grade your homework, the input runs out, and a program that keeps asking never finishes. Ask once, and have an answer ready. Asking again is week 13."*
+- [ ] **Commit it. Silent**
+
+  ```bash
+  git add . && git commit -m "Week 2: a temperature nobody can crash"
+  ```
+
+- [ ] **Push it to the starters repo — one block, as in §5.** Silent. `main -> main` at the end means it reached GitHub
+
+  ```bash
+  cp week-02/Lab/Program.cs week-02/Lab/Weather.cs ../dotnet-db-starters/demo/week-02/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 2 demo: an answer that is not a number" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+---
+
+## Lab C · Tasks 3 and 4 — 25 minutes
+
+- [ ] **Lids up. The lab README, at *Task 3 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 3: write a method that says whether what Ray told us is a real mile marker. It has to be a number, and it has to be on his stretch of road. Task 4: fix the method that crashed your desk in Task 1. Stop at the stop note after Task 4."*
+- [ ] 🎯 **Circulating:** after Task 3 the desk looks exactly the same, and the README says so. Nothing calls the new method yet
+- [ ] 🎯 **At Task 4, ask each student to type the answer that crashed their desk in Task 1.** That is the moment this lab is for
+- [ ] 💡 **A student who calls `IsOnTheStretch` and then `int.Parse` is also right.** The method has already said it is a number
+
+---
+
+## ☕ Break — 10 minutes
+
+---
+
+## 7 · One method that uses the others
+
+- [ ] **Lids down. `Weather.cs` is open.** 📖 **Before you paste:** *"The desk prints two lines about the weather. The DJ wants one sentence to read. I am going to write a method that builds that sentence from the sky and the temperature."*
+- [ ] **Select the very last line of the file, the final `}`, and paste over it**
+
+  ```csharp
+
+      public static string Report(string? sky, string? temperature)
+      {
+          return $"{Sky(sky)}, {Temperature(temperature)}";
+      }
+  }
+  ```
+
+- [ ] 📖 **Highlight `Sky(sky)`, then `Temperature(temperature)`:** *"Report calls the two methods above it. It does not trim anything, and it does not check for null. Sky and Temperature already do that."*
+- [ ] **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  What's the sky doing?
+  ```
+
+- [ ] **Select from that line down to and including the line that prints `Right now:`, and paste over them**
+
+  ```csharp
+  Console.Write("What's the sky doing? ");
+  string? sky = Console.ReadLine();
+  Console.Write("Temperature outside: ");
+  string? temperature = Console.ReadLine();
+  Console.WriteLine($"  Weather: {Weather.Report(sky, temperature)}.");
+  ```
+
+- [ ] 📖 *"Two questions first, and then one line that prints the report."*
+- [ ] **Run it.** DJ name, `clear and cold`, `41`, then `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Weather: clear and cold, 41 degrees.
+  ```
+
+- [ ] **Ask the room to predict:** *"I am going to press Enter at both questions. What does it print?"* Then run it, do that, and press `q`
+
+  ```bash
+  dotnet run --project week-02/Lab
+  ```
+
+  ```
+  Weather: nobody looked outside, no reading.
+  ```
+
+- [ ] 📖 *"I never wrote a rule about empty answers in Report. It got both rules by calling the methods that have them. If the station changes the wording, I change it in one place."*
+- [ ] **Commit it. Silent**
+
+  ```bash
+  git add . && git commit -m "Week 2: one weather report"
+  ```
+
+- [ ] **Push it to the starters repo — one block, as in §5.** Silent. `main -> main` at the end means it reached GitHub
+
+  ```bash
+  cp week-02/Lab/Program.cs week-02/Lab/Weather.cs ../dotnet-db-starters/demo/week-02/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 2 demo: one weather report" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+- [ ] **Send your own repository to GitHub too. Silent**
+
+  ```bash
+  git push
+  ```
+
+---
+
+## Lab D · Task 5, then try to break it — 27 minutes
+
+- [ ] **Lids up. The lab README, at *Task 5 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 5: build the line the DJ reads when a caller wants a song. The name goes through your CallerName, the same way my Report uses Sky. Then try to break your own desk. Leave answers blank, type nonsense, let Ray say anything. It should answer every time."*
+- [ ] 🎯 **Over a shoulder:** *"Where does the spare space get trimmed?"* The answer you want is *in `CallerName`*, and not in `TakeRequest`
+- [ ] 📖 **For anyone who's finished:** *"Five out of five, and you can't crash it? Start the homework. Part 2 is these same tools on your own station."*
+
+---
+
+## 8 · Wrap *(slide 6)*
+
+- [ ] 🎞️ **GO TO SLIDE 6** — *Tonight, three things* · *"Three things. The .gitignore keeps new files out, and it does not take old ones out. A warning is worth reading. And nobody can check what a person types except your program, while it is running."*
+- [ ] 📖 **Say what the homework is:** *"Your own station gets a request line. A greeting, a name for callers who won't give one, and a contest that no answer can crash. Then a README and your commits."*
+- [ ] ⚠️ **Repeat the two the checks can't tell them about:** *"Run your program and press Enter at every question. That is how I run it. And commit at least three times in your homework folder."*
+- [ ] **Homework: the same coursework repo URL in Canvas**
+- [ ] 🎯 **The forward line, and make it specific:** *"Next week the station starts keeping a list. You will type records in, quit, start it again, and they will be gone. I want that to annoy you."*
