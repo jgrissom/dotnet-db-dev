@@ -153,7 +153,26 @@ Then rebuild, so the desk picks the new code up:
 dotnet build week-01/Lab --no-incremental
 ```
 
-Run the desk and you'll see your instructor's lines about tonight's music under your own. **Those lines are your instructor's, not a task.** Open `week-01/Lab/Program.cs` and scroll to the bottom to read the code behind them.
+Now run the desk:
+
+```bash
+dotnet run --project week-01/Lab
+```
+
+These four lines are new. They print just above `Keep it quiet out there.`:
+
+```
+Show:          The Owl
+Frequency:     88.1 FM
+Songs queued:  8
+Request line:  True
+```
+
+**Your instructor wrote those lines in the demo, and they came in with the file you copied.** You don't write them or change them. (Working at home, you'll see two more lines under them, starting with `That's 5.375 minutes a song.`)
+
+To see the code that prints them, open `week-01/Lab/Program.cs` and find the comment `// Tonight's music.` near the bottom. Read it, then close the file.
+
+The greeting is still blank, and the three wrong lines are still wrong. Those are yours to fix, starting now.
 
 > [!CAUTION]
 > **The copy replaces `Program.cs`.** That's fine tonight, because you haven't changed it. If you ever do, a later copy takes your changes away without asking.
