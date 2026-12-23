@@ -37,7 +37,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] ⚠️ **Rehearsed already? Then `demo/week-01/` has your rehearsal files in it.** The two commands above clear it. Run them again after your last rehearsal
 - [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-01/demo/script.html) and confirm the top line says *the same station they work on*. If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
 - [ ] ⚠️ **An empty `dotnet-db-coursework` folder, open in VS Code.** Empty means no `week-01`, no `.gitignore` and no hidden `.git` folder. If you rehearsed in it, delete everything inside it, hidden files included. Tonight you copy week 1 in along with the room, and §6 runs `git init` in it for the first time
-- [ ] ⚠️ **No `dotnet-db-coursework` repository on your GitHub account yet.** §6 makes it in front of the room. If one is there from rehearsing, delete it on GitHub (the repository's *Settings*, at the bottom)
+- [ ] ⚠️ **No `dotnet-db-coursework` repository on your GitHub account yet.** §6 makes it in front of the room, and GitHub refuses a name you already use. **One from an earlier term? Rename it, don't delete it:** the repository's *Settings* → *Repository name* → add the term to the end, like `dotnet-db-coursework-last-term` → *Rename*. **One from rehearsing?** Delete it: *Settings*, at the bottom
 - [ ] ⚠️ **A starters clone you can PUSH to, next to that folder.** Tonight you push to it three times. From the VS Code terminal, once per machine:
 
   ```bash
