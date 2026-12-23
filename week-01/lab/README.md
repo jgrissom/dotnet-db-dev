@@ -477,7 +477,7 @@ dotnet test week-01/Lab.Checks
 **5 / 5.**
 
 > [!NOTE]
-> **In class, stop here.** If there's time left in the block, do the first item under [🚀 Done early?](#-done-early). **Your work is only on this machine so far.** The last part of tonight puts it on GitHub.
+> **In class, stop here.** If there's time left in the block, do the first item under [🚀 Done early?](#-done-early). **Your work is only on this machine so far.** The last part of tonight puts it on GitHub. Those steps are in the homework, not on this page: [Part 2 of the homework](../homework.md#part-2--put-it-under-git-before-you-write-anything-graded).
 
 ## Rules
 

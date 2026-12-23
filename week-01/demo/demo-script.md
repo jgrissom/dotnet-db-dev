@@ -546,8 +546,8 @@ Anyone still installing keeps going, and you help them.
 
 ## Lab E · Your own repository — 24 minutes
 
-- [ ] **Lids up. Put the homework up in the browser, at *Part 2*.** It is the same steps you just did, on their own folder
-- [ ] 📖 *"Open the homework and do Part 2 now, while I am here. init, the four lines, your first commit, and your first push. It is graded, and it is the part most likely to ask you for a sign-in. Find that out now, with me in the room."*
+- [ ] **Lids up. Put the homework up in the browser, at *Part 2*.** It is the same steps you just did, on their own folder. ⚠️ **These steps are not on the lab page.** The lab ends at Task 5, and its last note links here
+- [ ] 📖 *"This part is in the homework, not in the lab. The link is in the last note under Task 5. Open the homework and do Part 2 now, while I am here. init, the four lines, your first commit, and your first push. It is graded, and it is the part most likely to ask you for a sign-in. Find that out now, with me in the room."*
 - [ ] 📖 *"Your first commit holds tonight's lab, however far you got. That is fine. Finishing the lab is Part 1 of the homework."*
 - [ ] 🎯 **Circulating:** go first to anyone whose `git push` asks for a password. GitHub does not accept passwords on the command line. The homework's 🆘 section has the fix
 - [ ] 🎯 **Check each screen for the number on the Source Control icon after the four lines are typed.** If it is still over a hundred, the `.gitignore` isn't saved, has the wrong name, or is inside `Lab`. If the number looks right, check where the file is anyway. A `.gitignore` inside `week-01` works tonight and does nothing for week 2
