@@ -1,6 +1,8 @@
 # Week 1 Lab — KDXR Signs On 📻
 
-It's 11:58 PM and you're the overnight desk at **KDXR 88.1, "The Owl."** The sign-on sequence runs off this terminal, the way it has since 1987, and four of its five pieces are missing.
+It's 11:58 PM and you're the overnight DJ at **KDXR 88.1, "The Owl."** The sign-on sequence runs off this terminal, the way it has since 1987, and four of its five pieces are missing.
+
+**"The desk" is the program you work on in these labs.** It's what the DJ runs in the terminal during a shift. When a step says *run the desk*, it means run that program.
 
 **In class this lab comes in five blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five green.** Working at home? Ignore the stop notes and carry straight on.
 
@@ -13,7 +15,7 @@ It's 11:58 PM and you're the overnight desk at **KDXR 88.1, "The Owl."** The sig
 
 | # | Check | What to do |
 |---|-------|------------|
-| 1 | `TheStationHasALegalCallSign` | Copy the week in, run the station, and read what you were handed. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 1 | `TheStationHasALegalCallSign` | Copy the week in, run the desk, and read what you were handed. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
 | 2 | `TheSignOnGreetsTheDj` | Return the line the DJ sees at the top of their shift, using [a `$"..."` string](../lecture-notes.md#putting-values-into-text). **[Task 2 in full ↓](#task-2-in-full)** |
 | 3 | `TheClockCountsDownToSunrise` | Minutes until 6:00 AM, from an hour and a minute. **[Task 3 in full ↓](#task-3-in-full)** |
 | 4 | `TheHoursIncludeThePartHours` | Minutes into hours — ⚠️ [and this one has a trap in it](../lecture-notes.md#whole-numbers-and-real-numbers). **[Task 4 in full ↓](#task-4-in-full)** |
@@ -21,7 +23,7 @@ It's 11:58 PM and you're the overnight desk at **KDXR 88.1, "The Owl."** The sig
 
 ### Task 1 in full
 
-Nothing to write in this one. You copy the station in, run it, and read it.
+Nothing to write in this one. You copy the desk in, run it, and read its code.
 
 **1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Both come from the setup guide. Missing one? [Make the coursework folder](../setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../setup-guide.md#then-clone-the-starters), then come back.
 
@@ -54,7 +56,7 @@ It appears in your VS Code Explorer immediately. That one folder is the whole we
 ```
 dotnet-db-coursework/      ← your VS Code window, all semester
 └─ week-01/                ← the folder you just copied in
-   ├─ Lab/                 ← the station — tonight's work happens in here
+   ├─ Lab/                 ← the desk — tonight's work happens in here
    ├─ Lab.Checks/          ← the lab's checks — read-only, never edit
    ├─ Homework/            ← your own station — the homework builds this
    └─ Homework.Checks/     ← the homework's checks — read-only, never edit
@@ -62,7 +64,7 @@ dotnet-db-coursework/      ← your VS Code window, all semester
 
 You're copying *out* of the clone and working on the copy — never inside the clone itself, or next week's `git pull` fights your edits. Your lab work isn't graded, but it's the worked example your homework is built on, so it lives in your repo where you can find it.
 
-**3. Run the station.** Type any DJ name when it asks who's on duty:
+**3. Run the desk.** Type any DJ name when it asks who's on duty:
 
 ```bash
 dotnet run --project week-01/Lab
@@ -88,7 +90,7 @@ The time is right: it's 2:15 in the morning. The other three lines are wrong. It
 dotnet test week-01/Lab.Checks
 ```
 
-**1 / 5.** Check 1 is green because the station you just copied in has its call sign. The other four are tonight.
+**1 / 5.** Check 1 is green because the desk you just copied in already has its call sign. The other four are tonight.
 
 > [!IMPORTANT]
 > **That's a lot of output, and most of it isn't for you.** Every failing check prints its message and then a **stack trace** — the `at Lab.Checks…` lines. Ignore the trace. **The part written for you is the sentence right after the check's name**, and it tells you what's wrong and what to write instead.

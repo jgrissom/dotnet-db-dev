@@ -82,7 +82,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 ### How tonight works
 
-- [ ] 📖 **The deal for the night:** *"Tonight comes in pieces. I work on a radio station's desk for a few minutes. Then you work on your own copy of the same station. After each piece I send you my files, and the lab gives you the commands that copy them in."*
+- [ ] 📖 **The deal for the night:** *"Tonight comes in pieces. All of it is one program. It belongs to a radio station called KDXR, and the overnight DJ runs it in the terminal during a shift. We call that program the desk. I work on the desk for a few minutes. Then you work on your own copy of it. After each piece I send you my files, and the lab gives you the commands that copy them in."*
 - [ ] 📖 *"Lids down while I work, lids up for each lab block."*
 
 ---
@@ -104,6 +104,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 - [ ] **Put the lab README up in the browser, at *Task 1 in full*.** Do its steps on your own machine at the same time as the room, in the VS Code terminal of your empty `dotnet-db-coursework`. You copy week 1 in exactly as they do
 - [ ] 📖 **When the folder appears in the Explorer:** *"This is the only folder any of us opens, all semester. At the end of the course it is this same window, with one folder for each week's lab."*
+- [ ] 📖 *"Now we run the desk. That is the program the DJ uses."*
 - [ ] **Run the desk with them.** Type a DJ name when it asks
 
   ```bash
