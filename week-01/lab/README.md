@@ -5,28 +5,31 @@ It's 11:58 PM and you're the overnight desk at **KDXR 88.1, "The Owl."** The sig
 **In class this lab comes in five blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five green.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
-> **The C# here is not the hard part, and you'll know that within five minutes.** What's new is the loop: run the checks, read what they say, change one thing, run them again. That loop is how every week of this course works, and it's what you're actually practising tonight.
+> **The C# here is not the hard part, and you'll know that within five minutes.** What's new is the loop: run the checks, read what they say, change one thing, run them again. That loop is how every week of this course works, and it's what you're actually practicing tonight.
 
-## Setup
+## The tasks
 
-Three steps, all from the **one VS Code window you'll keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
+**Run the checks after every task, before you start the next one.** Each task turns exactly one more check green, so the number tells you where you are — and if it *doesn't* go up by one, the thing you just changed is the thing to look at, not the task you were about to start. Each task below ends with the number you should see.
 
-**1. Open your coursework window.** VS Code → **File → Open Folder → `dotnet-db-coursework` → Open** — the empty folder you made during [setup](../setup-guide.md#then-make-the-folder-that-repo-will-hold). If it's already open, you're done with this step. **This is the only folder you will ever open, all sixteen weeks.**
+| # | Check | What to do |
+|---|-------|------------|
+| 1 | `TheStationHasALegalCallSign` | Copy the week in, run the station, and read what you were handed. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 2 | `TheSignOnGreetsTheDj` | Return the line the DJ sees at the top of their shift, using [a `$"..."` string](../lecture-notes.md#putting-values-into-text). **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `TheClockCountsDownToSunrise` | Minutes until 6:00 AM, from an hour and a minute. **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `TheHoursIncludeThePartHours` | Minutes into hours — ⚠️ [and this one has a trap in it](../lecture-notes.md#whole-numbers-and-real-numbers). **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `TheOwlKnowsWhenItsLate` | Is a given hour inside the overnight block? **[Task 5 in full ↓](#task-5-in-full)** |
 
-> [!NOTE]
-> **No `dotnet-db-coursework` folder?** Make it now: File → Open Folder → *New Folder* → name it `dotnet-db-coursework` → Open. It starts empty; the next two steps fill it.
+### Task 1 in full
 
-**2. Make sure you have the starters clone** — the clone from [setup](../setup-guide.md#then-clone-the-starters), sitting **next to** your coursework folder. If setup went to plan, nothing to do here. If you never cloned it, the terminal (`` Ctrl+` ``) fixes it in one hop:
+Nothing to write in this one. You copy the station in, run it, and read it.
 
-```bash
-cd ..
-git clone https://github.com/jgrissom/dotnet-db-starters.git
-cd dotnet-db-coursework
-```
+**1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Both come from the setup guide. Missing one? [Make the coursework folder](../setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../setup-guide.md#then-clone-the-starters), then come back.
 
-**3. Copy this week in — one command, from the terminal.**
+**`dotnet-db-coursework` is the only folder you will ever open, all sixteen weeks.**
 
-`` Ctrl+` `` opens the terminal standing at the top of your repo, which is exactly where this runs.
+**2. Copy this week in.** One command, from the terminal.
+
+`` Ctrl+` `` opens the terminal standing at the top of your repo, which is where every command in this course runs.
 
 ```bash
 cp -r ../dotnet-db-starters/week-01 .
@@ -59,13 +62,33 @@ dotnet-db-coursework/      ← your VS Code window, all semester
 
 You're copying *out* of the clone and working on the copy — never inside the clone itself, or next week's `git pull` fights your edits. Your lab work isn't graded, but it's the worked example your homework is built on, so it lives in your repo where you can find it.
 
-**Then run the checks** — from the terminal (`` Ctrl+` ``), naming the week:
+**3. Run the station.** Type any DJ name when it asks who's on duty:
+
+```bash
+dotnet run --project week-01/Lab
+```
+
+There's a blank space where the greeting should be, and then it prints:
+
+```
+Local time is 2:15 AM.
+Overnight block: False
+0 minutes until sunrise.
+0 hours on air so far tonight.
+```
+
+The time is right: it's 2:15 in the morning. The other three lines are wrong. It is the overnight block, sunrise is hours away, and the station has been on air for a while. And nobody greeted you. **That's four things to fix, and each of the next four tasks fixes one.**
+
+> [!CAUTION]
+> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-01/Lab.Checks` and `dotnet run --project week-01/Lab`, week first. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
+
+**4. Run the checks:**
 
 ```bash
 dotnet test week-01/Lab.Checks
 ```
 
-**1 / 5 passing.** Check 1 is the station you were handed, already on the air. The other four are tonight.
+**1 / 5.** Check 1 is green because the station you just copied in has its call sign. The other four are tonight.
 
 > [!IMPORTANT]
 > **That's a lot of output, and most of it isn't for you.** Every failing check prints its message and then a **stack trace** — the `at Lab.Checks…` lines. Ignore the trace. **The part written for you is the sentence right after the check's name**, and it tells you what's wrong and what to write instead.
@@ -74,10 +97,17 @@ dotnet test week-01/Lab.Checks
 >
 > ⚠️ **Read the count at the bottom, not the words above it.** The last lines say `Test Run Failed.`, then `Passed: 1` and `Failed: 4`. **Nothing is broken and your code built fine** — `Test Run Failed` only means checks are still red, which is exactly where you're supposed to be right now. **`Passed:` is the number to watch**, and it goes up by one every time you finish a task.
 
-> [!CAUTION]
-> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-01/Lab.Checks` and `dotnet run --project week-01/Lab`, week first. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
+**5. Open `week-01/Lab/Broadcast.cs` and read it.** Nothing in the signatures will surprise you — [they're the same words you've been writing](../lecture-notes.md#methods-and-what-the-words-in-front-of-them-mean):
 
-## Where tonight's work happens
+```csharp
+public static string SignOn(string djName)
+```
+
+`CallSign()` is done for you. It's the one to copy the shape from.
+
+⚠️ **What's worth noticing before you start:** all of tonight's work happens in `Broadcast.cs` and none of it in `Program.cs`. That isn't a filing preference — it's the only reason the checks can see your work at all.
+
+**Here is every file in the folder, and what you do to it:**
 
 | File | What you do to it |
 |---|---|
@@ -89,48 +119,6 @@ dotnet test week-01/Lab.Checks
 
 > [!NOTE]
 > **Notice what the checks never look at: your output.** They call your methods and inspect what comes back. That's why `Broadcast.cs` exists separately from `Program.cs` — and it's the shape [every homework this term asks for](../lecture-notes.md#where-your-code-has-to-live). Put a method in `Program.cs` instead and nothing can reach it, `public` or not.
-
-## The tasks
-
-**Run the checks after every task, before you start the next one.** Each task turns exactly one more check green, so the number tells you where you are — and if it *doesn't* go up by one, the thing you just changed is the thing to look at, not the task you were about to start. Each task below ends with the number you should see.
-
-| # | Check | What to do |
-|---|-------|------------|
-| 1 | *(check 1 is already green)* | Get the project running and read what you were handed. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `TheSignOnGreetsTheDj` | Return the line the DJ sees at the top of their shift, using [a `$"..."` string](../lecture-notes.md#putting-values-into-text). **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheClockCountsDownToSunrise` | Minutes until 6:00 AM, from an hour and a minute. **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `TheHoursIncludeThePartHours` | Minutes into hours — ⚠️ [and this one has a trap in it](../lecture-notes.md#whole-numbers-and-real-numbers). **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `TheOwlKnowsWhenItsLate` | Is a given hour inside the overnight block? **[Task 5 in full ↓](#task-5-in-full)** |
-
-### Task 1 in full
-
-**Check 1 is already green** — this task is about looking before you type.
-
-**Run the station:**
-
-```bash
-dotnet run --project week-01/Lab
-```
-
-It asks who's on duty, then prints a sign-on that's blank, a countdown that says 0, and a number of hours that's also 0. Read it knowing the station clock says 2:15 AM — it claims nobody's on air, it isn't the overnight block, and there are 0 minutes until sunrise. **Every one of those is a lie, and each task you finish turns one of them true**, and every one of them is one of tonight's four methods.
-
-**Then open `week-01/Lab/Broadcast.cs` and read it.** Nothing in the signatures will surprise you — [they're the same words you've been writing](../lecture-notes.md#methods-and-what-the-words-in-front-of-them-mean):
-
-```csharp
-public static string SignOn(string djName)
-```
-
-`CallSign()` is done for you. It's the one to copy the shape from.
-
-⚠️ **What's worth noticing before you start:** all of tonight's work happens in `Broadcast.cs` and none of it in `Program.cs`. That isn't a filing preference — it's the only reason the checks can see your work at all.
-
-And the checks say the same thing, in numbers:
-
-```bash
-dotnet test week-01/Lab.Checks
-```
-
-**1 / 5.**
 
 > [!NOTE]
 > **In class, stop here.** Task 2 comes after the next part of the demo. Working at home? Carry straight on.

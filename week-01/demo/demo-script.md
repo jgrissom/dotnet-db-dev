@@ -100,18 +100,11 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 ---
 
-## Lab A · Setup and Task 1, together — 10 minutes
+## Lab A · Task 1, together — 10 minutes
 
-- [ ] **Put the lab README up in the browser, at *Setup*.** Do steps 1 to 3 on your own machine at the same time as the room, in the VS Code terminal of your empty `dotnet-db-coursework`. You copy week 1 in exactly as they do
+- [ ] **Put the lab README up in the browser, at *Task 1 in full*.** Do its steps on your own machine at the same time as the room, in the VS Code terminal of your empty `dotnet-db-coursework`. You copy week 1 in exactly as they do
 - [ ] 📖 **When the folder appears in the Explorer:** *"This is the only folder any of us opens, all semester. At the end of the course it is this same window, with one folder for each week's lab."*
-- [ ] **Run the checks, and say the number:** *"One out of five. Check 1 is the station you were handed. The other four are tonight."*
-
-  ```bash
-  dotnet test week-01/Lab.Checks
-  ```
-
-- [ ] 📖 **Point at the command:** *"Look at the path in that command. Week first, then the project. I never leave this folder, and every command says which week it means."*
-- [ ] **Then Task 1 with them: run the desk.** Type a DJ name when it asks
+- [ ] **Run the desk with them.** Type a DJ name when it asks
 
   ```bash
   dotnet run --project week-01/Lab
@@ -124,7 +117,14 @@ dotnet-db-starters/        ← a clone you can push to, next to it
   0 hours on air so far tonight.
   ```
 
-- [ ] 📖 **Point at those four lines:** *"It is 2:15 in the morning. The desk says this is not the overnight block, sunrise is zero minutes away, and the station has been on air for zero hours. All of that is wrong. Each task you finish tonight makes one of those lines true."*
+- [ ] 📖 **Point at the blank space, then at each line:** *"I typed my name and the desk did not greet me. There is a blank space where the greeting goes. The time is right. It is 2:15 in the morning. The next three lines are wrong. It is the overnight block, sunrise is hours away, and the station has been on air for a while. That is four things to fix. Each task from Task 2 on fixes one of them."*
+- [ ] 📖 **Point at the command:** *"Look at the path in that command. Week first, then the project. I never leave this folder, and every command says which week it means."*
+- [ ] **Run the checks, and say the number:** *"One out of five. Check 1 is the station you were handed. The other four are tonight."*
+
+  ```bash
+  dotnet test week-01/Lab.Checks
+  ```
+
 - [ ] ⚠️ **While they read `Broadcast.cs`, check your editor is reporting problems. Silent.** Open `week-01/Lab/Program.cs` and paste this on a new line at the very top:
 
   ```text

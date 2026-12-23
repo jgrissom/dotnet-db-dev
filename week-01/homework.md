@@ -27,7 +27,7 @@ dotnet test week-01/Lab.Checks
 Then the terminal: **`` Ctrl+` ``**. It opens standing at the top of your repo, [which is where git lives — one repo for the whole semester](lecture-notes.md#getting-your-work-onto-github). Everything below runs from there, and you never move.
 
 > [!NOTE]
-> **No `week-01` folder inside it?** Then the lab's setup didn't happen — [do that first](lab/README.md#setup); it's one copy out of `dotnet-db-starters` and it brings the whole week in. The homework builds on what it puts there.
+> **No `week-01` folder inside it?** Then the lab's Task 1 didn't happen — [do that first](lab/README.md#task-1-in-full); it's one copy out of `dotnet-db-starters` and it brings the whole week in. The homework builds on what it puts there.
 
 ⚠️ **The repo has to already exist on GitHub, and `git push` will not create it for you.** If you skipped it during setup: [`setup-guide.md` §5](setup-guide.md#5-github-an-account-your-coursework-repo-and-the-course-repo) — `dotnet-db-coursework`, **Private**, **no** README, then add `jgrissom` as a collaborator. That last part is 3 of tonight's points.
 

@@ -68,7 +68,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 | 0:00 | 10 min | **Welcome** *(slides 1–2, demo §1)*. The theme slide, read aloud. Memory → file → database, and the week 3 promise. Who the course is for. |
 | 0:10 | 15 min | **The paperwork** *(demo §1)*. Syllabus at pace, the Canvas tour, how grading works. Then how tonight works: pieces of demo, pieces of lab. |
 | 0:25 | 20 min | **Toolchain check** *(slide 3, demo §2)*. Students work through the setup guide; you walk the room. ⚠️ The part that gets skipped is the guide's last section: the coursework folder, the starters clone, and the GitHub repository. |
-| 0:45 | 10 min | **Lab A: setup and Task 1, together** *(the lab README in the browser)*. You copy week 1 in alongside the room. **1 / 5.** Run the desk and read the four wrong lines. Stop there. |
+| 0:45 | 10 min | **Lab A: Task 1, together** *(the lab README in the browser)*. You copy week 1 in alongside the room, run the desk and read the blank greeting and the three wrong lines, then run the checks. **1 / 5.** Stop there. |
 | 0:55 | 10 min | **☕ Break** *(anyone still installing keeps going)* |
 | 1:05 | 18 min | **The project, and four types** *(demo §3)*. The `.csproj`, `bin` and `obj`, `Program.cs` as the whole program. Four facts about tonight's music, four types, and `$"..."`. **Push #1.** |
 | 1:23 | 18 min | **Lab B: Tasks 2 and 3** — copy your file in, then `SignOn` and `MinutesUntilSunrise`. |
