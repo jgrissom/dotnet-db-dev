@@ -205,6 +205,19 @@ Two steps: turn the time you were given into **minutes past midnight**, then sub
 > [!TIP]
 > If your answer is off by a multiple of 59, that's the order of operations — the hour has to be multiplied by 60 *before* the minutes are added. Brackets make it obvious: `(hour * 60) + minute`.
 
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public static int MinutesUntilSunrise(int hour, int minute)
+{
+    int nowInMinutes = (hour * 60) + minute;
+    return 360 - nowInMinutes;
+}
+```
+
+</details>
+
 Now run the desk and read that line:
 
 ```bash
@@ -220,19 +233,6 @@ dotnet test week-01/Lab.Checks
 ```
 
 **3 / 5.**
-
-<details>
-<summary><b>Stuck? Show me the shape</b></summary>
-
-```csharp
-public static int MinutesUntilSunrise(int hour, int minute)
-{
-    int nowInMinutes = (hour * 60) + minute;
-    return 360 - nowInMinutes;
-}
-```
-
-</details>
 
 > [!NOTE]
 > **In class, stop here.** Task 4 comes after the next part of the demo. Finished early? Try the sunrise item under [🚀 Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
@@ -291,7 +291,7 @@ Run the desk:
 dotnet run --project week-01/Lab
 ```
 
-**`5.5 hours on air so far tonight`** — a minute ago that line said `5`, and nothing warned you it was wrong.
+**`5.5 hours on air so far tonight`** — with `minutes / 60` it would say `5`, and nothing would warn you it was wrong.
 
 The checks are what notice:
 
