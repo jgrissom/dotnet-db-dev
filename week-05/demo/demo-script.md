@@ -321,6 +321,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] **Press <kbd>F5</kbd>.** If it asks which debugger, choose **`.NET 5+ and .NET Core`**
 - [ ] **A project list appears. Type `week-05` to filter it.** Every entry is a project name followed by its full path, and the path runs off the end of the box
 - [ ] ⚠️ **Two entries are left. Choose `Lab`, not `Lab.Checks`.** `Lab` is the desk. `Lab.Checks` is the tests
+- [ ] ⚠️ **Nothing starts after you choose? Press <kbd>F5</kbd> again.** The first press can stop after you pick the project
 - [ ] 📖 **Say why the list was so long:** *"That list has every project in this folder, and this folder holds the whole semester. Your own project repo has two projects in it. You'll get the same list there, with two lines in it."*
 - [ ] ⚠️ **If `week-05` is not in the list at all,** the window reload in Lab A didn't happen. Command Palette → `Developer: Reload Window`, then <kbd>F5</kbd> again
 - [ ] ⚠️ **If the desk stops and waits at `DJ on duty:` instead of reaching the breakpoint,** type a name where the prompt is and press <kbd>Enter</kbd>. It then runs to the red dot

@@ -288,7 +288,7 @@ There's no check for this one, and nothing to write. You watch your Task 2 code 
 
 **2. Press <kbd>F5</kbd>.** If it asks which debugger, choose **`.NET 5+ and .NET Core`**.
 
-**3. A list of projects appears. Type `week-05`, then choose `Lab`.** Every line in that list ends in a long path that runs off the box, so they look alike until you type. *(No `week-05` in the list? Do Task 1's step 5, the reload, and press <kbd>F5</kbd> again.)*
+**3. A list of projects appears. Type `week-05`, then choose `Lab`.** Every line in that list ends in a long path that runs off the box, so they look alike until you type. *(No `week-05` in the list? Do Task 1's step 5, the reload, and press <kbd>F5</kbd> again.)* **If nothing starts after you choose `Lab`, press <kbd>F5</kbd> again.**
 
 **4. The program stops on the red dot, before that line runs.** *(If the desk waits at `DJ on duty:` instead, type a name there and press <kbd>Enter</kbd>.)* In the **Run and Debug** view, find the **Variables** pane and open `this`:
 
