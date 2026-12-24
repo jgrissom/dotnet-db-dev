@@ -281,7 +281,8 @@ dotnet-db-starters/        ← a clone you can push to, next to it
       }
   ```
 
-- [ ] 📖 *"Kind is the word CALL. Line hands back who called. That's everything it promised."*
+- [ ] 📖 **Highlight `=> "CALL"`:** *"The arrow means: hand back what's on the right. It's a short way to write a get with a return in it. So when anybody asks a phone call for its Kind, they get the word CALL."*
+- [ ] 📖 **Highlight the `Line` method:** *"Line hands back who called. That's everything PhoneCall promised."*
 
 - [ ] **Now the meter reading. Open `week-06/Lab/MeterReading.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
 

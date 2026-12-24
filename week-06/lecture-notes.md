@@ -119,6 +119,19 @@ public string Line()
 }
 ```
 
+**The arrow, `=>`, means *hand back what's on the right*.** It's a short way to write a property that only has a `get`. These two do the same thing:
+
+```csharp
+// the short way
+public string Kind => "CALL";
+
+// the long way
+public string Kind
+{
+    get { return "CALL"; }
+}
+```
+
 Nothing else in `PhoneCall` changes. You only add to it.
 
 ### A promise you already keep
