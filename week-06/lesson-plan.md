@@ -1,27 +1,27 @@
 # Week 6 — Lesson Plan
 
-**Topic:** Interfaces and polymorphism — one list holding four kinds of things, one loop asking all of them the same questions, and the honest limit of that idea.
+**Topic:** Interfaces and polymorphism — one list that holds several kinds of things, one loop that asks all of them the same questions, and what to do when one kind is different.
 **Session length:** 3h 45m
 
-> Students have written a list of one type every week since week 3, and it has never cost them anything. Tonight it does, twice: a duty log that cannot be read down because it is really two lists, and then a single list that holds everything and can tell them nothing. The answer is a kind of type they have never written — one with no bodies in it and nothing to make.
+> Every list students have written since week 3 has held one type. Tonight the desk needs a list that holds several. The two obvious ways both fail on screen: two lists can't be read in order, and a list of `object` can't say anything. The answer is a kind of type students have never written, one with no code in it.
 
 ## 🎯 The payoff moment — the demo's
 
-**A whole new kind of thing arrives on the watch log, and the code that prints it does not change.** In §4 a `FuelCheck` class is written from scratch, one line puts an instance on the log, and it prints:
+**A new kind of thing goes in the log, and the loop that prints the log does not change.** In §4 the instructor highlights the loop, asks what has to change in it, writes a `TowerCheck` class, adds one to the list, and runs it:
 
 ```
-07:40  FUEL      day tank 4300 L
-09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-12:00  MET       -39.8 C, taken by Moretti
+  00:05  TOWER  tower lights are on
+  00:40  CALL   Dorothy called the desk
+  01:00  METER  transmitter at 4950 watts
 ```
 
-Then the `foreach` loop in `DrawLog` is highlighted, and stays highlighted: *"nothing. I wrote a new class, I put one on the list, and this loop printed it. I have not touched this loop since the promise landed, and it has never heard of a fuel check."*
+Then the loop is highlighted again. Nothing in it changed.
 
-⚠️ **The set-up is what makes it land, so protect §3.** Twenty minutes earlier the same loop printed `SignOut / Reading / SignOut` — five class names, zero errors, zero warnings. The room has to have seen `object` fail before the promise means anything.
+⚠️ **§2 is what makes it land.** The room has to have watched the same loop print `PhoneCall`, `MeterReading`, `PhoneCall`, with no errors and no warnings, before an interface looks like an answer to anything.
 
 ## 🎯 The payoff moment — the lab's
 
-**One `foreach`, and six things go out over the air.** Task 5's `Run()` is five lines, and pressing `a` at the desk produces this:
+**One loop, and six things go on the air.** The lab starts with a desk where typing `a` puts nothing on the air. At the end of Task 5:
 
 ```
   ON AIR  IDENT - KDXR 88.1, The Owl
@@ -32,86 +32,97 @@ Then the `foreach` loop in `DrawLog` is highlighted, and stays highlighted: *"no
   ON AIR  SONG - Long Way Round - The Ferrymen
 ```
 
-**Four classes they wrote or read tonight, four different `Play()` bodies** — one counts up, one counts down and stops at zero, one sets a flag, one is week 4's song — **and the loop that ran them all cannot name a single one.**
+Four classes, and the loop names none of them.
 
-⚠️ **The ad is the row to point at while circulating.** It went in saying `3 left` and it comes out saying `2 left`, in the same line the loop printed, because `Run()` plays the item before it reads the cue. Nothing else on screen makes *"the same method, four different jobs"* visible.
+⚠️ **Circulate at Task 1, Part 2 and make sure they type `a` and see nothing happen.** A student who skips it has nothing to compare Task 5 with.
 
 ## Learning objectives
 
 By the end of this session, students can:
 
-1. Say why a `List<SignOut>` and a `List<Reading>` cannot be read as one log, and why sorting is not the fix.
-2. Say what `List<object>` buys and what it costs.
-3. Declare an interface, and say what each part of the declaration means — `interface`, no bodies, nothing to `new`.
-4. Make an existing class keep an interface, and read `CS0535` as a to-do list.
-5. Recognize a promise a class already keeps, and satisfy it by pointing at a fact it already has.
-6. Write one loop over `List<IThing>` that calls the same member on several different classes.
-7. Say why `SignOut : ILogEntry` is not the same claim as *is a kind of*, and why a class gets one parent and any number of promises.
-8. Use `is` to get back to one specific type, and say when that is the right thing and when it is a smell.
+1. Say why a `List<T>` holds one type, and why two lists can't be put in one order.
+2. Say what a `List<object>` can and can't do, and why it prints class names.
+3. Write an interface, and say what each part of it means.
+4. Make an existing class keep an interface by adding to it, and use `CS0535` as a to-do list.
+5. Write one loop over a list of an interface, and add a new class to it without changing the loop.
+6. Say why `PhoneCall : ILogEntry` doesn't mean a phone call *is a kind of* log entry, and why a class has one parent and any number of interfaces.
+7. Use `is` to reach the one kind that's different, and say when too many of them is a warning sign.
 
 > [!NOTE]
-> **Objectives 3, 6 and 7 are the week.** 7 is the depth one — it is the difference between a room that can type `: IThing` and a room that knows what it just said. If the night runs short, protect §3's `object` break and §5, and let §6 lose the `LatestCelsius` beat.
+> **Objectives 4 and 5 are the week.** Objective 6 is the one that gets tested later: in the homework, the student's `Registry` and their record keep the same interface.
 
 ## Materials
 
-- `slides.md` / `slides.html` — the deck
-- `lecture-notes.md` on your second screen
+- `slides.md` / `slides.html` — the deck, six slides
 - **Demo cue sheet:** [`demo/demo-script.md`](demo/demo-script.md) ([clickable version](https://jgrissom.github.io/dotnet-db-dev/week-06/demo/script.html))
-- **The instructor demo repo**, where week 5 left it — `week-01/` … `week-05/` in it, clean, and `main` up to date after last week's merge
-- ⚠️ **Week 5's project has to RUN**, not just exist — §1 opens by running it. One `dotnet run --project week-05/Haldane` before class warms the restore
-- ⚠️ **Delete `week-06/` from the demo repo if you've rehearsed** — `dotnet new` refuses to overwrite
+- ⚠️ **Your `dotnet-db-coursework` where week 5 left it** — `week-01` to `week-05`, everything pushed. §0 checks it, and says how to put it back after a rehearsal
+- ⚠️ **A starters clone you can push to, next to it**, with nothing in `demo/week-06/`. §0 tests a push
+- **A browser tab on the lab README** (`week-06/lab/README.md` on GitHub) — it is the projector screen for Lab A–E
+
+## The chunked night, on one station
+
+Each demo segment is followed by the lab task that practices it. **The demo works on the desk's log while the lab works on the hour** — the same idea, on two different lists.
+
+- **After §3, §4 and §6 you push your finished files to `demo/week-06/` in the starters repo.** Part 1 of Tasks 2, 3 and 5 is the student pulling and copying them in. Students never write in those files, so a copy can never overwrite their work.
+- ⚠️ **Nothing in the lab waits on a push.** Their tasks are in `Song.cs`, `StationId.cs`, `Ad.cs` and `Hour.cs`. If a push stalls, they start the task and copy your files when they land. With every push copied in, their check count does not move.
+- **Push only what you just ran.** Each push comes right after the segment's last run, so nothing broken reaches the room.
+- **Your own table shows a question mark for every song all night.** The starter ships it that way, and fixing it is the students' work. Say so once, in Lab A.
+- **`IScheduleItem` and `WeatherBed` come finished in the starter.** Students read a working interface in Lab B, before they see one written in §3.
+- **Every lab block ends at an "In class, stop here" note** in the README. Lab E has no stop; it absorbs what is left, and anyone finished starts the homework. *Now try to break it* and *⭐ Done early?* stay optional.
 
 ## Timed agenda
 
 | Time | Duration | Segment |
 |------|----------|---------|
-| 0:00 | 13 min | **Where we finished last week** *(demo §1)*. Run week 5, press `b` / `Reyes`, forty seconds of refresher. 🎯 **Then the question the night runs on:** *what does this console actually know?* Branch, `week-06/Haldane`, all four files carried forward, one edit — the date. |
-| 0:13 | 30 min | 💥 **The log that isn't a log** *(slides 2–3, demo §2)*. A `Reading` class, a second list, a second loop. It builds clean and the log reads 14:20, 14:20, 09:05, 12:00. Then sign somebody out live and watch it land **in the middle**. 🎯 **The line that matters:** *you cannot sort your way out — there is nothing to sort.* |
-| 0:43 | 10 min | **☕ Break** |
-| 0:53 | 30 min | 💥 **One list, and it can tell you nothing** *(slides 4–6, demo §3)*. `List<object>` — one list, in order, zero warnings, and the log prints `SignOut / Reading / SignOut`. Then `ILogEntry`, `: ILogEntry`, and 🎯 **the build before a single member is written**: two `CS0535`s, and `Time` is not one of them. One word changes `object` to the promise. |
-| 1:23 | 20 min | 🎯 **The third kind** *(slide 7, demo §4)*. `FuelCheck`, one seed line, run — **and `DrawLog` is untouched.** Ask *"what do I have to change to make this print?"* before running it. Then `[m]et`, and a reading typed in live. |
-| 1:43 | 10 min | **☕ Break** |
-| 1:53 | 20 min | **A promise is not a parent** *(slides 8–10, demo §5)*. **No code.** Two files already on screen. One parent, as many promises as you like — and the test to leave them with: *don't ask what they are, ask what somebody needs them to do.* Then **the four words**, as a retrospective: they have built encapsulation, abstraction and polymorphism already, and **inheritance is the one they have not used in six weeks** — which is a choice, not a gap. 🎯 **Ask for hands** on inheritance first. |
-| 2:13 | 27 min | 💥 **The board is a question you ask the log** *(slides 11–12, demo §6)*. Sign somebody out: the board says four, the log has never heard of her. 🎯 **Ask the room to count the log's sign-outs before you say anything.** Then `is`, one Replace All, the board list deleted, and the headline temperature starts coming off the log — `-52.4` flips `Safe to go out` to `False`. |
-| 2:40 | 5 min | **Lab launch** *(slide 13, demo §7)*. Done is defined on their machine: press `a` and six things go out in a row. |
-| 2:45 | 50 min | **Lab: the hour** *(slide 13 stays up)*. **In-class target: 5 green.** Circulate hard at Task 2 and Task 5. |
-| 3:35 | 10 min | **Wrap-up** *(slide 14, demo §8)*. Class · interface · one list · `is`. Project repo URL in Canvas, and **say the checks-copy line out loud**. Week 8 tease: the log stops being gone. |
+| 0:00 | 5 min | **One list, several kinds of things** *(slide 1, demo §1)*. The theme slide, read aloud. You work on the log; they work on the hour. |
+| 0:05 | 10 min | **Lab A: Task 1, Part 1**, together. Copy week 6 in, commit it, reload the window, run the checks. **1 / 5.** |
+| 0:15 | 20 min | 💥 **A log that is really two lists** *(demo §2)*. The times go from 3:30 back to 1:00. One `List<object>` fixes the order, and prints the name of each class. **Leave it broken.** |
+| 0:35 | 8 min | **Lab B: Task 1, Part 2.** Run the desk: three rows say `?`, and one doesn't. Read the interface, and the class that keeps it. No code. |
+| 0:43 | 22 min | 🎯 **An interface** *(slide 2, demo §3)*. `ILogEntry`, the promise, two `CS0535` errors for three members, two classes that keep it, and one loop that prints both. **Push #1.** |
+| 1:05 | 17 min | **Lab C: Task 2** — copy your files in, then a song says what it is. |
+| 1:22 | 10 min | **☕ Break** |
+| 1:32 | 13 min | 🎯 **A new kind of entry** *(demo §4)*. *"What do I have to change in this loop?"* One new class, and the loop is untouched. **Push #2.** |
+| 1:45 | 33 min | 🎯 **Lab D: Tasks 3 and 4** — copy your files in, then the station ident and the ad. **Circulate hard at Task 3's first build.** |
+| 2:18 | 10 min | **☕ Break** |
+| 2:28 | 8 min | **What an interface is not** *(slides 3–4, demo §5)*. A promise is not a parent. Four words people use. No code. |
+| 2:36 | 14 min | 💥 **When one kind is different** *(slide 5, demo §6)*. `entry.Watts` doesn't build, `is` does, and the desk shows the last reading. **Push #3.** Done, defined. |
+| 2:50 | 45 min | 🎯 **Lab E: Task 5, then try to break it.** The hour adds itself up and goes on the air. Finished students start the homework's Part 1. |
+| 3:35 | 10 min | **Wrap-up** *(slide 6, demo §7)*. Four lines in one picture. Project repo URL, the branch line, the checks-copy line. |
 
 > [!NOTE]
-> **The table sums to exactly 225 minutes.** If the night runs long, **§5's four-word map is shortened, not dropped** — skip the hands question and the abstraction aside and read the four lines straight off slide 10 — then §5 loses its `abstract class` aside and §6 loses the `LatestCelsius` beat. **Do not take it from the lab**, and do not take it from §3 — the `object` break is what makes the rest of the night mean anything.
+> **The table sums to exactly 225 minutes: 92 of demo in seven segments, 113 of lab in five blocks, and two breaks.** If the night runs long, take it from Lab E's last ten minutes. **Do not take it from §2** (the break) **or Lab D**. If the demo runs fast, the time goes to Lab E.
 
 ## Instructor notes
 
-- 🎯 **§2's break is quiet and §3's is loud, and they are answering different questions.** §2 says *you need one list*. §3 says *one list is not enough — it has to be a list of something that promises*. A room that has only seen one of those will think an interface is about tidiness.
-- ⚠️ **Do not fix §2's ordering before the coffee.** The jumbled log wants to sit there, and the sentence to leave hanging is the one about the third kind of thing: *another list, another loop, another place to forget.*
-- 🎯 **§3's `List<object>` is not a straw man and it should not be introduced as one.** It is the thing a student genuinely reaches for, it compiles, and it runs. Say *"this is the obvious move and I want you to watch it fail"* rather than *"here's a wrong way".*
-- 🎯 **The best twenty seconds of the night is the build in §3 with no members written.** Two `CS0535`s, and `Time` is missing from the list because `SignOut` has had one since week 3. **Point at what is not there** — that is the whole concept in one build.
-- ⚠️ **`Reading.cs` in §2 is written WITHOUT the interface, deliberately.** It is a plain class for a whole segment, and it joins the promise in §3 along with `SignOut`. Adding `: ILogEntry` to it in §2 would spend the break before it happens.
-- ⚠️ **Between §3 and §6 there is a live bug in the program, and it is deliberate.** `SignSomebodyOut` writes to `outside` and not to `log`, so a sign-out typed at the desk does not reach the log. **§6 opens by finding it.** If you press `o` during §4 or §5 you will meet it early — the beat still works, it just arrives without the set-up.
-- 🎯 **In §6, make them count.** *"The board says four people are outside. How many sign-outs are on the log?"* and then wait. A room that finds the discrepancy itself takes the fix seriously; a room that is shown it takes notes.
-- ⚠️ **Rule out the cheap fix out loud in §6**, because somebody will offer it: adding the missing `log.Add` works, and next week there is a third place and a fourth. The point is that two lists holding the same things is the bug, not the symptom.
-- **§6's Replace All is one action and the editor says how many.** Five. Don't count them out loud from the sheet — read the number off the screen.
-- 🎯 **§6's last beat is a week-1 callback and it is worth slowing down for.** `IsSafeToGoOut` was the first thing this console ever computed, and it has been fed a number typed into the program for five weeks. Type `-52.4` at the `m` prompt and it says `False` — off a measurement, for the first time.
-- **§5 has no code and should not acquire any.** It is a re-reading of two files already open. If somebody asks about `abstract class`, thirty seconds and no editor: *a bigger promise, and you only get one.*
-- ⚠️ **Do not let §5 turn into an inheritance lesson.** This room has not written a base class and does not need one. The claim is about what `: ILogEntry` **does not** say, and it is made by pointing at `SignOut.cs` — everything above the two new members is untouched.
-- **The demo commits four times, silently**, and the first is immediately after the branch, before a line of the week is changed — the same thing the lab's Setup asks of them. Then the log keeping a promise (§3), the third kind (§4), and the board becoming a question (§6). **One push, at the end of §6.**
-- **The branch is spoken, briefly.** Five seconds — *nothing goes straight to `main`, and that goes for your project too*. ⚠️ **Shorter than week 5's**, deliberately: week 5 carried a genuinely new fact *(the commits counted are the ones on the branch)* and this week carries none, so narrating it further would be re-teaching a habit they already have.
-- ⚠️ **Say the checks-copy line at the wrap and mean it.** Week 5 shipped without a checks-copy step and a student doing the whole homework against last week's checks sees **5 / 5 at every checkpoint**. Week 6's Part 1 fixes it, and the line to say is *"skip that step and last week's checks will happily tell you you're done."*
-- **The lab's Task 2 is where the demo's idea happens to them** — a class they finished two weeks ago keeping a promise it had never heard of. Circulate then, and again at Task 5, which is the only task with two loops in it.
+- 🎯 **In §2, ask *"what's wrong with this log?"* and wait.** The answer is in the TIME column, and somebody will find it. Then the `Ray` call shows it again with a line they just watched get added.
+- ⚠️ **Do not fix §2's second break before Lab B.** The log prints class names, and you leave it that way. In Lab B, students read an interface that already works. §3 then writes one.
+- 🎯 **§3's build is the beat to protect.** Add `: ILogEntry`, and build before writing anything else. The interface asks for three things and the compiler lists two. Ask which one isn't on the list, and why. Students do the same thing twice in Lab D.
+- ⚠️ **If you paste the finished members before you build, the to-do list never appears.** The sheet's order is the point.
+- 🎯 **In §4, ask the question before you write the class.** *"What do I have to change in this loop?"* Leave the loop highlighted while they think.
+- **§5 has no code, and it should take eight minutes.** It covers objective 6, and the homework depends on it: a `Registry` is not a kind of record, and both go in one list.
+- ⚠️ **Inheritance gets one sentence and no editor.** This course doesn't use it. If somebody wants more, the notes have the comparison.
+- **§6's error comes first on purpose.** `entry.Watts` is what most people write, and the compiler's message says what's missing. `is` then answers a question the room already has.
+- ⚠️ **`LastWatts` keeps the last reading in list order.** The list is in time order because entries are added as they happen, so the last one is the newest.
+- **You commit four times, silently:** the starter in Lab A, then once before each push. Each push is one block with one Copy button.
+- **The log, the meter and the tower check are for this week only.** Next week's starter doesn't have them. If somebody asks, say so.
+- **Lab D is the block to circulate in.** Two new classes, and both start with a build that fails on purpose. A student who sees four red errors may think they broke something. Say it out loud once: four errors is what you should see.
+- ⚠️ **Say the checks-copy line at the wrap.** A student who skips it runs last week's checks and sees 5 of 5 before writing anything.
 
 ## What could go wrong
 
 | If | Then |
 |---|---|
-| `dotnet new console -o week-06/Haldane` refuses | You rehearsed and left `week-06/` behind. Delete it; §0 says so. |
-| ⚠️ **This week's project is not in <kbd>F5</kbd>'s list** | Not a fault, and not needed tonight — there is no debugger segment this week. **§1 still reloads the window**, because students hit it in the lab the moment they copy their week in. |
-| The `CS0535` build in §3 shows more than two errors | You added `: ILogEntry` to `Reading` as well. Take it off — §3 does `SignOut` first on purpose, so the room sees the checklist for one class. |
-| §6's Replace All says something other than 5 | An earlier edit didn't take. `in outside)` should appear in `EndOfWatch`, `AmendABackBy`, `MarkSomebodyBack`, and twice in `DrawBoard`. |
-| Somebody asks "why not just sort the log?" | **The best question in §2**, and the answer is the segment: there is nothing to sort, because they are not in one place. Take it. |
-| Somebody asks "why not just add the missing line?" in §6 | Also a good question, also answered out loud in the sheet. The rule: two lists holding the same objects is a bug you have to keep remembering not to make. |
-| Somebody asks about abstract classes | Thirty seconds, no editor, and move. It is a real tool, it is a bigger promise, and you get one. |
-| Somebody asks whether `is` is "cheating" | No — it is the honest limit. A long chain of them is the smell; one is a design decision. Notes cover it. |
-| A student's `Run()` prints the ad's count before it aired | The commonest bug in Task 5, and it looks right. `Play()` then read `Cue`. It's in the lab's 🆘 table. |
-| A student's `Ad` goes to `-1 left` | `Play()` is spending a run it doesn't have. Ask before you spend — check 4 catches it. |
-| A student can't get past Task 2 | They are rewriting `Song` rather than adding to it. Two members at the bottom; everything above is week 4's and stays. |
-| The lab finishes early | The *Done early?* list is real, and item 1 (a `Jingle`) takes about two minutes and proves the week's whole claim. |
+| A push is rejected or asks you to sign in | §0's push test was skipped. Sign in, push, and tell the room to start the task; their work does not need your files. |
+| `cp: … demo/week-06/ILogEntry.cs: No such file` on a student's machine | Their pull ran before your push landed. They run the pull line again. |
+| `CS0246: … 'ILogEntry' could not be found` on a student's machine | They copied some of the four files in Task 2 and missed one. They run all four `cp` lines again. |
+| ⚠️ **`CS0246: … 'TowerCheck' could not be found`** on a student's machine | They ran Task 2's copy after your second push, so they have the newer `DeskLog.cs` without the class it uses. Task 3's step 2 copies `TowerCheck.cs`. The *Working at home?* note in Task 2 says the same thing. |
+| A student's log still prints the old way after copying your files in | The copy kept an old file time and nothing rebuilt. The README's `dotnet build week-06/Lab --no-incremental` line fixes it; they skipped it. |
+| Your build in §3 has no errors | You pasted the members before you built, or `PhoneCall.cs` isn't saved. |
+| §6's build says something other than `CS1061` | The `foreach` was pasted under `return 0;` instead of over it. Delete the `return 0;`. |
+| `CS1503` in the lab | They turned on a line in `Program.cs` before the class made the promise. Put `: IScheduleItem` after the class name. |
+| A student's ad says `3 left` after it aired | `Run()` reads `Cue` before it calls `Play()`. Swap the two lines. It's in the lab's 🆘 table. |
+| A student's ad goes to `-1 left` | `Play()` has no `if (Remaining > 0)`. Check 4 catches it. |
+| Somebody asks why the interface isn't a parent class | A parent gives you code, and you can only have one. Nothing here shares any code. §5 has the slide. |
+| Somebody asks why not one class with a `Type` property | Then one class needs `Watts`, `Who` and `LightsOn`, and two of the three are empty on every entry. |
+| Somebody writes `is` for every kind in `Run()` | It works and it's the long way. Ask what happens when a fifth kind arrives: they have to come back and change the loop. |
+| The lab finishes early | *⭐ Done early?* is real. Item 1 (a `Jingle`) is the week's idea done alone. Item 5 (`LongestItem`) is the loop that becomes one line in week 9. |

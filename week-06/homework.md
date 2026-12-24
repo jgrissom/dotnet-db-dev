@@ -2,90 +2,100 @@
 
 **20 points · due before next class**
 
-Your project prints a list, and every row on it is one of your records. That has been fine, because there has only ever been one kind of thing to print.
+Your project prints a list, and every row on it is one of your records. This week the list gets a **heading**. The heading comes from `Registry`, and a registry isn't one of your records. So one list has to hold two different classes, and one loop has to print them both.
 
-This week the listing gets a **heading** — and a heading is a row too. Two completely different classes, one list, one loop, and [neither of them is a kind of the other](lecture-notes.md#one-parent-as-many-promises-as-you-like).
+It's the same work as [the lab](lab/README.md), on your own topic.
 
 > [!TIP]
-> **Keep [`lecture-notes.md`](lecture-notes.md) open in a second tab.** Every requirement below links to the section that shows it done, and the [troubleshooting section](lecture-notes.md#-troubleshooting) names this week's actual errors.
+> **Keep [`lecture-notes.md`](lecture-notes.md) open in a second tab.** Every task links to the section that shows it done, and the [troubleshooting section](lecture-notes.md#-troubleshooting) names this week's errors.
 
 > [!NOTE]
-> **Nothing you wrote in weeks 4 or 5 changes.** `Registry` gains three members and your record gains two. The eight names you already have are spelled exactly as they were and always will be.
+> **Nothing you wrote in weeks 4 and 5 gets renamed.** `Registry` gains three members and your record gains two. Everything they had before stays exactly as it is.
 
 ---
 
-## Part 1 — Catch up, branch, and bring in this week's checks
+## Part 1 — Catch up, then branch
 
-Your project repo, in **its own VS Code window** — not the coursework one.
+Work in your **project** repo's window, not the coursework one. Every command runs in that window's terminal.
 
 > [!NOTE]
-> **No project repo yet?** Then week 4 is the missing piece rather than this one — [week 4's homework Part 2](../week-04/homework.md#part-2--the-repo-before-any-code) makes it from scratch, in about ten minutes, and [week 5's](../week-05/homework.md) gives you the `Find` and `Remove` that check 5 looks for. Do those first; nothing here is lost.
+> **No project repo yet?** Do [week 4's homework](../week-04/homework.md#part-2--the-repo-before-any-code) first, and then [week 5's](../week-05/homework.md). They make the repo and the `Registry` that everything below adds to.
+
+**1. Go back to `main`:**
 
 ```bash
 git checkout main
 ```
 
+**2. Get last week's merge:**
+
 ```bash
 git pull
 ```
 
-That `pull` is the step everybody forgets: you merged last week's pull request on GitHub, and your laptop only found out if you asked.
+You merged last week's pull request on GitHub. Your computer doesn't have the merge until you pull.
 
-Now the branch this week's work happens on:
+**3. Make this week's branch:**
 
 ```bash
 git checkout -b the-promise
 ```
 
-**Then bring in this week's checks.** They ship in the starters clone and **they are different every week** — last week's cannot see a single thing you write tonight. Pull the clone first:
+**4. Get this week's checks from the starters repo:**
 
 ```bash
 git -C ../dotnet-db-starters pull
 ```
 
-Then copy this week's over the top:
+**5. Take last week's checks out and copy this week's in.** Two commands, in this order:
+
+```bash
+rm -r Project.Checks
+```
 
 ```bash
 cp -r ../dotnet-db-starters/project/week-06/Project.Checks .
 ```
 
-> [!NOTE]
-> **This one replaces my code and never yours.** `Project.Checks` is the checks project — you never edit it, so there is nothing of yours in there to lose. Your `Project/` folder isn't touched. *(It assumes `dotnet-db-starters` is a sibling of this repo, the same clone the lab pulls from.)*
+This replaces the checks and nothing else. Your `Project` folder isn't touched.
 
-> [!WARNING]
-> **Skip this and every number below is wrong.** Last week's checks report **5 / 5** before you have written a line tonight — because they are testing last week's work, and passing. If `dotnet test` says 5 / 5 at the end of Tasks 1 and 2 instead of 3 / 5, you are running the wrong checks: come back and run the two commands above.
-
-**Prove it landed:**
+**6. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
 ```
 
-**1 / 5.** The one that's green is check 1 — weeks 4 and 5, still holding, and it stays green every week from here.
+**1 of 5.** Check 1 is your work from weeks 4 and 5, and it's still right. The other four are this week.
+
+> [!WARNING]
+> **5 of 5 already?** You're running last week's checks. Run both commands in step 5 again, the `rm` and then the `cp`. This week's check 2 is called `Check2_YourRecordKeepsThePromise`.
 
 ---
 
 ## Part 2 — The code
 
-**Run both after every task, in this order** — the program tells you whether it's *alive*, the checks tell you whether it's *right*, and **the checks never look at `Program.cs`**, which is exactly where the "builds and runs" points live.
+**After every task, run the program first, then the checks.** The program shows you what your code does. The checks tell you whether it's right. The checks never look at `Program.cs`.
 
 | # | Check | What to do |
 |---|---|---|
-| 1 | `WeeksFourAndFiveStillHold` | **Nothing to write.** It re-checks weeks 4 and 5 and is green before you start — every week from here. |
-| 2 | `YourRecordKeepsThePromise` | Your record declares `IListed` and keeps it. **[Tasks 2 and 3 in full ↓](#tasks-2-and-3-in-full)** |
-| 3 | `EachRecordWritesItsOwnLine` | …and two records write two different lines — **same task.** **[Tasks 2 and 3 in full ↓](#tasks-2-and-3-in-full)** |
-| 4 | `TheRegistryKeepsItToo` | A registry is not a kind of record, and goes on the list anyway. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `OneListHoldsThemBoth` | `Everything()` hands back one list holding both. **[Task 5 in full ↓](#task-5-in-full)** |
+| 1 | `WeeksFourAndFiveStillHold` | **Nothing to write.** It checks that weeks 4 and 5 are still right. |
+| 2 | `YourRecordKeepsThePromise` | Write the interface, and your record keeps it. **[Tasks 2 and 3 in full ↓](#tasks-2-and-3-in-full)** |
+| 3 | `EachRecordWritesItsOwnLine` | Two records write two different lines. **[Tasks 2 and 3 in full ↓](#tasks-2-and-3-in-full)** |
+| 4 | `TheRegistryKeepsItToo` | Your registry keeps the same promise. **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `OneListHoldsThemBoth` | `Everything` hands back one list with both in it. **[Task 5 in full ↓](#task-5-in-full)** |
 
-⚠️ **The task numbers are check numbers**, so the number you finish is the number you see. **Check 1 is green before you start** — it re-checks weeks 4 and 5 — and Tasks 2 and 3 are one piece of work, because declaring the promise and keeping it go together. Your count runs **1 → 3 → 4 → 5**.
+**The task numbers are the check numbers.** Tasks 2 and 3 are one piece of work, so you do them together, and your count goes **1 → 3 → 4 → 5**.
+
+> [!IMPORTANT]
+> **The code on this page says `Thing`, `Name` and `Visits`.** `Thing` is your record's name. `Name` is the property that `NewItem` fills in, and `Visits` is the number your record counts. Change them to yours every time you paste something. It won't build until you do.
 
 ### Tasks 2 and 3 in full
 
-**The promise, and your record keeps it.**
-
 **Checks:** `Check2_YourRecordKeepsThePromise` and `Check3_EachRecordWritesItsOwnLine`
 
-**The interface, and its shape is dictated** — the checks read it, so it is not up to you:
+You write an interface called `IListed`. It says what a thing has to be able to answer before it can go on your list. Then your record makes the promise and keeps it. It's the same work as in [the lab's Task 3](lab/README.md#task-3-in-full).
+
+**1. Make a new file, `Project/IListed.cs`, and paste this in:**
 
 ```csharp
 public interface IListed
@@ -95,189 +105,284 @@ public interface IListed
 }
 ```
 
-Put it in **`Project/IListed.cs`**. ⚠️ **Three parts of that matter:**
+⚠️ **Don't change anything in it.** The checks look for these exact names. [An interface has no code in it](lecture-notes.md#an-interface-is-a-promise), so the two semicolons are right.
 
-- **`IListed`**, spelled exactly that way, capital `I`.
-- **`interface`, not `class`.** [There is nothing in there to make](lecture-notes.md#an-interface-is-a-promise) — no bodies, and a `;` where a method's body would go.
-- **`public`**, or nothing outside your program can see it, including the checks.
+**2. Open your record's file and make the promise.** Put `: IListed` after the class name:
 
-**Then your record keeps it.** One phrase after the class name — `public class Lighthouse : IListed`, with your record's name — and then the two members:
+```csharp
+public class Thing : IListed
+```
 
-- **`Kind`** — one word for the left-hand column. What one of your records *is*, in a word: `LIGHTHOUSE`, `PAYPHONE`, `TRAIN`.
-- **`Line()`** — the rest of the row, and [`object` would not have given you one](lecture-notes.md#object-holds-anything-and-promises-nothing). The facts this record is the authority on, in whatever words and whatever order you like. ⚠️ **It has to name the record it is about** — read the property `NewItem` put the name into, [the same one `Find` compares against](../week-05/lecture-notes.md#finding-one-or-not-finding-one). A line on a listing that doesn't say which thing it's about is a line nobody can use.
+**3. Build it now, before you write anything else:**
 
-> [!IMPORTANT]
-> **Nothing else in your record changes.** Not the private fields, not the validating setters from week 4, not the `private set` and the verb from week 5. [Keeping a promise is additive](lecture-notes.md#keeping-a-promise) — you are adding two members to the bottom of a class that already worked.
+```bash
+dotnet build Project
+```
 
-#### Write it in two goes, so you can watch it fail
+```
+error CS0535: 'Thing' does not implement interface member 'IListed.Kind'
+error CS0535: 'Thing' does not implement interface member 'IListed.Line()'
+```
 
-**1. Make the promise, and answer it badly.** This compiles, and it is wrong on purpose:
+**Those two errors are [your to-do list](lecture-notes.md#keeping-a-promise).** Yours have your record's name in them.
+
+**4. Add both members inside your record's class.** These build, and their answers are wrong on purpose:
 
 ```csharp
 public string Kind => "?";
 
-public string Line() => "";
+public string Line()
+{
+    return "";
+}
 ```
 
-> [!TIP]
-> **Type `: IListed` and build before you write either of them.** [The compiler answers with one `CS0535` per member you still owe](lecture-notes.md#keeping-a-promise), which is a to-do list rather than a telling-off. Get used to that — it is the fastest way to keep any promise in C#.
-
-**2. Give `Program.cs` something to print.** Paste this on the end of the file — **swap `Thing` for your record's type**:
+**5. Paste this at the very end of `Program.cs`**, and change `Thing` to yours:
 
 ```csharp
 Console.WriteLine();
 
-foreach (Thing item in registry.All())
+foreach (Thing row in registry.All())
 {
-    Console.WriteLine($"{item.Kind,-12}{item.Line()}");
+    Console.WriteLine($"{row.Kind,-14}{row.Line()}");
 }
 ```
 
-**3. Run it:**
+**6. Run it.** Your program still asks last week's question. Press <kbd>Enter</kbd> to skip it.
+
+```bash
+dotnet run --project Project
+```
+
+The last lines are:
+
+```
+?
+?
+?
+```
+
+There's one row for each record, and none of them says anything. The compiler only checks that the members are there. It can't tell that the answers are no use.
+
+**7. Go back to your record and write the real answers:**
+
+- **`Kind`** is one word for what your record is, like `LIGHTHOUSE` or `PAYPHONE`. It's the same word for every record.
+- **`Line()`** is the rest of the row. Use a `$"..."` string with this record's own facts in it. ⚠️ **It has to include the name**, or nobody can tell which record the row is about.
+
+**Nothing else in your record changes.** You only add these two.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with the property that holds this record's name. It won't build until you do.
+
+```csharp
+public string Kind => "THING";
+
+public string Line()
+{
+    return $"{FILL_THIS_IN} - {Visits} visits";
+}
+```
+
+</details>
+
+**8. Run it again:**
 
 ```bash
 dotnet run --project Project
 ```
 
 ```
-?
-?
-?
+CLAW MACHINE  Bowling alley - 0 visits
+CLAW MACHINE  Rest stop - 1 visits
+CLAW MACHINE  Pizza place - 0 visits
 ```
 
-**One row per record and not a word between them.** The promise is kept — the compiler is satisfied, the program runs — and the answers are worthless. That is worth ten seconds: **a promise is about the shape, and the shape being right is not the same as the answer being right.**
+**Each record writes its own line.** *(This one is about claw machines. Yours shows your records and your facts.)*
 
-**4. Now write the real ones**, and run the *same* lines again:
-
-```bash
-dotnet run --project Project
-```
-
-```
-LIGHTHOUSE  Bodie Island - 156ft - visited 0x
-LIGHTHOUSE  Cape Hatteras - 210ft - visited 0x
-LIGHTHOUSE  Currituck Beach - 162ft - visited 0x
-```
-
-**5. Then the checks:**
+**9. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
 ```
 
-**3 / 5 — checks 1, 2 and 3.** Checks 4 and 5 are still ahead of you.
+**3 of 5.** Checks 1, 2 and 3 are green.
+
+**10. Commit it:**
 
 ```bash
 git add .
+```
+
+```bash
 git commit -m "The records know how to be listed"
 ```
 
----
-
 ### Task 4 in full
-
-**And so does the registry.**
 
 **Check:** `Check4_TheRegistryKeepsItToo`
 
-Here is the part that is worth the week.
+Now `Registry` makes the same promise. A registry isn't one of your records. It **holds** them. [It can go on the same list anyway](lecture-notes.md#a-promise-is-not-a-parent), because it can answer the same two questions. [A class can keep as many interfaces as you like](lecture-notes.md#one-parent-as-many-promises-as-you-like).
 
-**`Registry` keeps the same promise.** Not your record — the registry itself:
+**1. Open `Registry.cs` and put `: IListed` after the class name:**
 
 ```csharp
 public class Registry : IListed
 ```
 
-⚠️ **Be clear about what that is not saying.** A registry is **not** a kind of record. It is not a lighthouse, a payphone or a claw machine, and it never will be — one of them holds the things, the other one *is* one of the things. [It goes on the same listing anyway](lecture-notes.md#a-promise-is-not-a-parent), because the listing only ever asks two questions and both classes can answer them.
+**2. Add its two answers inside the class:**
 
-**That is the whole idea of an interface**, and it is the thing a base class could never do for you.
+- **`Kind`** is a different word from your record's. `REGISTRY` works.
+- **`Line()`** is the heading for your list. It says what your project is about, and how many are on file. `Topic` and `Count` have both answers.
 
-Two members, at the bottom of `Registry`:
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
-- **`Kind`** — a different word from your record's. `REGISTRY`, `THE LIST`, `LOGBOOK` — yours, but not the same one.
-- **`Line()`** — the heading. The registry is the one object in your program that knows what to put there: what the project is about, and how many are on file. [`Topic` and `Count` have both been sitting there since week 4](../week-04/lecture-notes.md#the-one-class-whose-shape-isnt-up-to-you).
-
-**Run it.** Add this one line to the end of `Program.cs` for now:
-
-```csharp
-Console.WriteLine($"{registry.Kind,-12}{registry.Line()}");
-```
-
-```bash
-dotnet run --project Project
-```
-
-```
-REGISTRY    Lighthouses of the Outer Banks - 3 on file
-```
-
-**Then the checks:**
-
-```bash
-dotnet test Project.Checks
-```
-
-**4 / 5 — checks 1, 2, 3 and 4.** Only check 5 left.
-
-```bash
-git add .
-git commit -m "The registry writes its own heading"
-```
-
----
-
-### Task 5 in full
-
-**One list, both kinds.**
-
-**Check:** `Check5_OneListHoldsThemBoth`
-
-**The dictated member, and it is the last one this week:**
+Replace `FILL_THIS_IN` with the property that says what your project is about. It won't build until you do.
 
 ```csharp
-public List<IListed> Everything()
-```
+public string Kind => "REGISTRY";
 
-- **`List<IListed>`, not a list of your records.** That type in the angle brackets is the point of the whole exercise: it will hold your records *and* your registry, because the only thing it asks of anything is whether the promise is kept.
-- It hands back **the registry's own line, and every record the registry is actually holding** — the records themselves, not copies of them.
-- **`this` is the registry the method is running on.** You have seen the word before: [it was at the top of the Variables pane last week](../week-05/lecture-notes.md#the-debugger-and-what-it-is-actually-for) when the debugger stopped inside a constructor.
-
-[**The worked version is in the notes**](lecture-notes.md#everything-the-registry-has-to-show) — six lines, and mine is lighthouses.
-
-**Then one loop prints the lot.** Replace the two scratch blocks you pasted in Parts 2 and 3 with this — **the only thing to change is nothing at all**, because it never names one of your types:
-
-```csharp
-Console.WriteLine();
-
-foreach (IListed thing in registry.Everything())
+public string Line()
 {
-    Console.WriteLine($"{thing.Kind,-12}{thing.Line()}");
+    return $"{FILL_THIS_IN} - {Count} on file";
 }
 ```
 
+</details>
+
+**3. Paste this at the very end of `Program.cs`:**
+
+```csharp
+Console.WriteLine();
+Console.WriteLine($"{registry.Kind,-14}{registry.Line()}");
+```
+
+**4. Run it.** The last line is your heading:
+
 ```bash
 dotnet run --project Project
 ```
 
 ```
-REGISTRY    Lighthouses of the Outer Banks - 3 on file
-LIGHTHOUSE  Bodie Island - 156ft - visited 0x
-LIGHTHOUSE  Cape Hatteras - 210ft - visited 0x
-LIGHTHOUSE  Currituck Beach - 162ft - visited 0x
+REGISTRY      Every claw machine I have lost money to - 3 on file
 ```
 
-**Two classes went through that loop and it cannot name either of them.** [That is polymorphism](lecture-notes.md#one-list-one-loop), and it is not a big word for a big idea — it is that `foreach`.
-
-**Then the checks:**
+**5. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
 ```
 
-**5 / 5.**
+**4 of 5.** Only check 5 is left.
+
+**6. Commit it:**
 
 ```bash
 git add .
+```
+
+```bash
+git commit -m "The registry writes its own heading"
+```
+
+### Task 5 in full
+
+**Check:** `Check5_OneListHoldsThemBoth`
+
+`Everything` hands back one list with the heading in it, and then every record.
+
+**1. In `Registry.cs`, add this method inside the class.** It isn't finished. The list it hands back is empty:
+
+```csharp
+public List<IListed> Everything()
+{
+    List<IListed> listing = new List<IListed>();
+
+    return listing;
+}
+```
+
+**It's a `List<IListed>`, not a list of your records.** [That type is what lets it hold both classes](lecture-notes.md#one-list-one-loop).
+
+**2. Paste this at the very end of `Program.cs`.** There's nothing in it to change:
+
+```csharp
+Console.WriteLine();
+Console.WriteLine("Everything:");
+
+foreach (IListed row in registry.Everything())
+{
+    Console.WriteLine($"{row.Kind,-14}{row.Line()}");
+}
+```
+
+**3. Run it.** The last line is `Everything:`, with nothing under it:
+
+```bash
+dotnet run --project Project
+```
+
+**4. Go back to `Everything` and write these two steps**, between the line that makes the list and `return listing;`:
+
+- **Add the registry itself.** Inside a class, the word `this` means [the object the method is running on](lecture-notes.md#everything-the-registry-has-to-show). Here that's your registry.
+- **Go through every record in `_items`**, and add each one to `listing`.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with the word for the registry itself. It won't build until you do.
+
+```csharp
+public List<IListed> Everything()
+{
+    List<IListed> listing = new List<IListed>();
+
+    listing.Add(FILL_THIS_IN);
+
+    foreach (Thing item in _items)
+    {
+        listing.Add(item);
+    }
+
+    return listing;
+}
+```
+
+</details>
+
+**5. Run it again:**
+
+```bash
+dotnet run --project Project
+```
+
+```
+Everything:
+REGISTRY      Every claw machine I have lost money to - 3 on file
+CLAW MACHINE  Bowling alley - 0 visits
+CLAW MACHINE  Rest stop - 1 visits
+CLAW MACHINE  Pizza place - 0 visits
+```
+
+**One loop printed two different classes.** The loop never names your record or your registry. It asks each row for its `Kind` and its `Line()`.
+
+**6. Run the checks:**
+
+```bash
+dotnet test Project.Checks
+```
+
+**5 of 5.** 🎉
+
+**7. Commit it:**
+
+```bash
+git add .
+```
+
+```bash
 git commit -m "One list holds them both"
 ```
 
@@ -285,27 +390,27 @@ git commit -m "One list holds them both"
 
 ## Part 3 — A `Program.cs` that shows it
 
-You have been bolting scratch lines onto the end of `Program.cs` for three parts now, and they have done their job. **This replaces all of them with the tidy version.**
+You've added test lines to the end of `Program.cs` three times. In this part you replace the whole file with a tidy version.
 
-Select the whole of `Project/Program.cs` (`⌘A` / `Ctrl+A`), paste this over, then make it yours: your record's name, your own facts, your own wording.
+**1. Write down your three names**, and any facts you gave them. You put them back in step 3.
+
+**2. Open `Project/Program.cs`.** Select everything in it with `⌘A` / `Ctrl+A`, and paste this over it:
 
 ```csharp
-// Project/Program.cs — swap Thing for your record's name, and Visit for your verb
 var registry = new Registry();
 
 registry.Add(registry.NewItem("the first one"));
 registry.Add(registry.NewItem("the second one"));
 registry.Add(registry.NewItem("the third one"));
 
-// One I know something about. Find hands back the record the registry is
-// holding, so the change lands on the real one.
+// Find one, and use it.
 Thing? known = registry.Find("the second one");
 if (known != null)
 {
     known.Visit();
 }
 
-Console.Write("Take one off the books (Enter to skip): ");
+Console.Write("Take one off (Enter to skip): ");
 string? name = Console.ReadLine();
 if (!string.IsNullOrWhiteSpace(name))
 {
@@ -314,50 +419,68 @@ if (!string.IsNullOrWhiteSpace(name))
 
 Console.WriteLine();
 
-// One loop. It knows about exactly one thing, and that thing is not a class.
-foreach (IListed thing in registry.Everything())
+// The heading and every record, from one loop.
+foreach (IListed row in registry.Everything())
 {
-    Console.WriteLine($"{thing.Kind,-12}{thing.Line()}");
+    Console.WriteLine($"{row.Kind,-14}{row.Line()}");
 }
 ```
 
-> [!CAUTION]
-> **Ask at most once, and never loop on input.** The grader runs your program with nothing but Enter on the keyboard. A `while` loop waiting for a menu choice hangs it, and a hung program scores zero for running.
+**3. Make it yours.** Change `Thing`, change `Visit` to your own method, and put your real names and facts in. ⚠️ **`Find("the second one")` has to use a name you added**, spelled the same way.
 
-**Run it once more, and read what it prints** — this is the part the checks can't see, and it's where the two points for *builds and runs* live:
+> [!CAUTION]
+> **Ask for input once at most, and never in a loop.** Your program gets graded by running it with nothing typed except Enter. A `while` loop that waits for a menu choice never ends, and a program that never ends gets no points for running.
+
+**4. Run it.** When it asks, type one of your names. That record is gone from the list, and the number in the heading is one lower:
 
 ```bash
 dotnet run --project Project
 ```
 
+**5. Run it again, and only press <kbd>Enter</kbd> when it asks.** Nothing comes off, and it doesn't crash. This is how it gets graded.
+
+**6. Run the checks:**
+
 ```bash
 dotnet test Project.Checks
 ```
 
-**Save it before you push.** This is a whole file's worth of change and `git push` only sends what has been committed:
+**Still 5 of 5.**
+
+**7. Commit it:**
 
 ```bash
 git add .
+```
+
+```bash
 git commit -m "A program that shows all of it"
 ```
 
-> [!CAUTION]
-> **Skip this one and Part 4 pushes the file you had before.** Everything you just pasted is still sitting on your laptop, uncommitted — the branch on GitHub would stop at Part 4, and it is your own work that goes missing, not mine.
+⚠️ **Don't skip this one.** `git push` only sends what you've committed.
 
 ---
 
 ## Part 4 — The pull request
 
+**1. Push your branch:**
+
 ```bash
 git push -u origin the-promise
 ```
 
-GitHub answers that push with a URL. Open it (or use the **Compare & pull request** banner), title it something that says what changed, and **read your own diff before you merge it** — scroll down to the changed files.
+**2. Open your repo on GitHub**, and click the **Compare & pull request** button near the top.
 
-Then merge it with the plain **"Merge pull request"** button.
+**3. Give it a title that says what changed.** Then scroll down and read the changed files.
+
+**4. Click `Create pull request`.**
+
+**5. Click `Merge pull request`, then `Confirm merge`.**
 
 > [!CAUTION]
-> **Not "Squash and merge", not "Rebase and merge".** Only the plain merge leaves a **merge commit**, and that's what I read out of your repo to see you did the round trip. It costs 2 points for work you actually did.
+> **Not "Squash and merge", and not "Rebase and merge".** Neither one leaves a **merge commit**, and the merge commit is how your grade knows you did this. Using one of them costs 2 points for work you did.
+
+**6. Back in VS Code, go back to `main` and get the merge:**
 
 ```bash
 git checkout main
@@ -371,13 +494,15 @@ git pull
 
 ## Commit as you go
 
-Four moments worth saving, and each one changes a file in `Project/` — they're written into Parts 2, 3, 4 and 5 above, at the point where each thing starts working. **The last one matters most**: `git push` sends commits, so anything you haven't committed simply doesn't travel. **The commits I count are the ones on this week's branch**, so committing straight to `main` costs you twice.
+**Every task ends with a commit, and so does Part 3.** That's four, and three is the minimum for the points.
+
+⚠️ **Only the commits on this week's branch count.** Committing straight to `main` loses the points for the commits and the points for the pull request.
 
 ---
 
 ## Submitting
 
-**One URL in Canvas: your project repo.**
+**One URL in Canvas: your project repo.** It's the same one as last week.
 
 ---
 
@@ -397,10 +522,10 @@ Four moments worth saving, and each one changes a file in `Project/` — they're
 | 2 | A merge commit on `main` — this week's branch → pull request → merge |
 
 > [!NOTE]
-> **Your count should climb 1 → 3 → 4 → 5**, one task at a time. Two checks land together in Tasks 2 and 3, because writing `Line()` properly answers both of them at once.
+> **Not on 3 after Tasks 2 and 3?** Still on **1**: your `Line()` probably hands back fixed text, so every record says the same thing. On **2**: your `Kind` probably still says `"?"`. Read what the red check says.
 
 > [!WARNING]
-> **A build failure zeroes all five checks at once.** One missing semicolon reads as "did nothing." Run `dotnet test Project.Checks` before you push, every time.
+> **A build failure zeroes all five checks at once.** One missing semicolon and none of them can run. Run `dotnet test Project.Checks` before you push, every time.
 
 ---
 
@@ -408,25 +533,29 @@ Four moments worth saving, and each one changes a file in `Project/` — they're
 
 | What you see | What it means |
 |---|---|
-| **5 / 5 before you've written anything**, or check names you don't recognize | You're running **last week's** checks. [Part 1](#part-1--catch-up-branch-and-bring-in-this-weeks-checks) copies this week's in — `Check2_YourRecordKeepsThePromise` is the first of tonight's; `Check2_YourRecordDoesSomething` is last week's. |
-| `CS0535: '...' does not implement interface member '...'` | **The good one.** You wrote `: IListed` and haven't written that member yet — one line per thing you still owe. [It's a to-do list.](lecture-notes.md#keeping-a-promise) |
-| `CS0246: The type or namespace name 'IListed' could not be found` | The file isn't there, the interface isn't `public`, or the name is spelled differently from the one you're using. Capital `I`, capital `L`. [The whole declaration is four lines.](lecture-notes.md#an-interface-is-a-promise) |
-| `CS0525: Interfaces cannot contain instance fields` | You wrote `string Kind;` inside the interface instead of `string Kind { get; }`. [An interface holds no data](lecture-notes.md#an-interface-is-a-promise) — only the shape of what you can ask. |
-| `CS0501: '...' must declare a body because it is not marked abstract` | You put a `;` after a method **in your class** instead of in the interface. Bodies belong in the class. |
-| `CS0144: Cannot create an instance of the abstract type or interface` | You wrote `new IListed(...)`. [There is nothing there to make.](lecture-notes.md#an-interface-is-a-promise) |
-| `CS0029: cannot implicitly convert type 'Thing' to 'IListed'` | Your record doesn't keep the promise yet. `: IListed` after the class name, then [build and read the list](lecture-notes.md#keeping-a-promise). |
-| `CS0161: not all code paths return a value` | `Everything()` or `Line()` has a road through it that returns nothing — usually a `return` inside a loop and none after it. |
-| `Registry.Everything() hands back a List<Thing>` | The type in the angle brackets is the point. It's `List<IListed>` — [that is what lets it hold two different classes](lecture-notes.md#one-list-one-loop). |
-| `Everything() handed back the records and nothing else` | `listing.Add(this);` is missing. [The heading is a row too.](lecture-notes.md#everything-the-registry-has-to-show) |
-| Every row on the listing says the same thing | `Line()` is built out of something fixed rather than out of the object it's running on. Read the properties of [the thing you're inside](lecture-notes.md#everything-the-registry-has-to-show). |
-| `Registry` and your record report the same `Kind` | Two sorts of things, two words — and [they are not two kinds of the same thing](lecture-notes.md#a-promise-is-not-a-parent). That column is how somebody reading the listing tells one row from another. |
-| `Line()` doesn't name the record | It has to include the name `NewItem` was handed — whatever property you put it in. |
-| The listing is missing your records | `Everything()` is adding `this` and forgetting the `foreach` over the private list. |
-| Checks 1 and 2 both red | Fix `Line()` first — check 2 is built on the same method, so one bug reads as two. |
-| A value isn't what you think it is | **Set a breakpoint and look.** [Two minutes with the debugger](../week-05/lecture-notes.md#the-debugger-and-what-it-is-actually-for) beats twenty with `Console.WriteLine`. |
-| <kbd>F5</kbd>'s project list is unreadable | In your project repo it's two lines — your program and my checks — and you want **`Project`**. In the coursework repo, type the week and pick `Lab`. |
-| `Assembly.Load("Project")` failed / no tests ran | The console project isn't called `Project`, or it isn't beside `Project.Checks` at the top of your repo. |
-| No **Compare & pull request** banner on GitHub | You pushed to `main` instead of a branch. `git checkout -b the-promise`, push that. |
-| `MSB1003: Specify which project` | You're in the wrong window. This homework runs from your **project** repo's window; the lab runs from the coursework one. |
+| `CS0103: The name 'FILL_THIS_IN' does not exist in the current context` | You pasted a hint and the blank is still in it. Read the line above the hint, and put your own code there. |
+| `CS0246: The type or namespace name 'Thing' could not be found` | You pasted a block and didn't change `Thing` to your record's name. |
+| `CS0535: '...' does not implement interface member '...'` | You wrote `: IListed`, and that member isn't written yet. There's one error for each one. [Use it as a to-do list.](lecture-notes.md#keeping-a-promise) |
+| `CS0246: The type or namespace name 'IListed' could not be found` | `Project/IListed.cs` isn't there, or the name is spelled differently. Capital `I`, capital `L`. |
+| `CS0102: The type '...' already contains a definition for 'Kind'` | You pasted the real answers and left the first ones there. Delete the ones that say `"?"` and `""`. |
+| `CS0111: Type '...' already defines a member called '...'` | You pasted the finished method and left the unfinished one there. Delete the unfinished one. |
+| `CS0525: Interfaces cannot contain instance fields` | You wrote `string Kind;` in the interface. [It's `string Kind { get; }`.](lecture-notes.md#an-interface-is-a-promise) |
+| `CS0501: '...' must declare a body` | A method in your **class** ends in a semicolon. In the class it needs braces and code. |
+| `CS0144: Cannot create an instance of the abstract type or interface` | You wrote `new IListed()`. [Nobody makes an interface.](lecture-notes.md#an-interface-is-a-promise) Make one of your records instead. |
+| `CS1503: ... cannot convert from 'Thing' to 'IListed'` | Your record doesn't make the promise. Put `: IListed` after its name. |
+| `CS0161: ... not all code paths return a value` | A `return` is inside the loop, and it goes after it. |
+| Every row says the same thing | `Line()` hands back fixed text. Use the record's own properties. |
+| The check says my `Line()` doesn't name the record | `Line()` has to include the property that `NewItem` fills in. |
+| My record and my registry have the same `Kind` | They need two different words. |
+| The heading isn't on the list | `Everything` doesn't add `this`. |
+| The records aren't on the list | `Everything` has no loop over `_items`. |
+| The check says `Everything` hands back a list of my records | The type is `List<IListed>`, in the method's first line and where you make the list. |
+| A value isn't what you think it is | Set a breakpoint and look. [Week 5's notes have the steps.](../week-05/lecture-notes.md#the-debugger-and-what-it-is-actually-for) |
+| **5 of 5 before you've written anything** | You're running last week's checks. Do [Part 1](#part-1--catch-up-then-branch)'s step 5 again, both commands. |
+| The checks can't find your program, or no checks run | The program isn't called `Project`, or it isn't next to `Project.Checks` at the top of your repo. |
+| There's no **Compare & pull request** button | Click *Pull requests*, then *New pull request*, and choose `the-promise`. If it isn't in the list, the branch hasn't been pushed. |
+| `git push` says `src refspec the-promise does not match any` | You never made the branch. Run `git checkout -b the-promise`, and push again. |
+| `MSB1003: Specify which project` | The command is missing its last part. It's `dotnet run --project Project` and `dotnet test Project.Checks`. |
+| It can't find `Project` at all | You're in your coursework window. This homework runs in your project's window. |
 
 **Prev:** [Week 6 Lab — The Hour](lab/) · **Next:** [Week 7 — Unit Testing, and the Checks Stop Being Magic](../week-07/)

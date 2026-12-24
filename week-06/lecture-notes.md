@@ -1,74 +1,75 @@
 # Week 6 — Lecture Notes
 
+These notes explain the *why* behind the lab and the homework. The examples come from three places: the desk's **log** (your instructor's demo), the **hour** (your lab), and a **claw machine registry** (a project like yours).
+
 ## One list holds one type, and that is the problem
 
-Every list you have written since week 3 has held exactly one kind of thing. `List<Song>`. `List<Caller>`. `List<SignOut>`. That has been fine, because everything you wanted on those lists was the same sort of thing.
+A list has one type in its angle brackets, and that's the only type it holds. A `List<Song>` holds songs.
 
-Tonight it stops being fine, and it stops in the same way in all three worlds:
+This week you need a list that holds several kinds of things:
 
-- Haldane's duty console keeps a **watch log** — and a watch is not only people going outside. Somebody dips the fuel tank. Somebody reads the masts. Those are not sign-outs and a `List<SignOut>` will not hold them.
-- KDXR's overnight desk has to fill **an hour**. An hour of radio is a song, then the station ID you are legally required to run, then an ad somebody paid for, then the forecast. A `List<Song>` holds one of those four.
-- Your own project prints **a listing**. Right now every row on it is one of your records. Nothing else can ever go on it.
+- **The desk's log.** People call, and the DJ reads the power meter. Those are two classes, `PhoneCall` and `MeterReading`.
+- **An hour of radio.** It has songs in it, and also a station ident, an ad and a weather report.
+- **Your project's listing.** Every line on it is one of your records. A heading isn't a record, so there's no way to put one on the list.
 
-The obvious fix is a second list, and a second loop to print it. It compiles, it runs, and it is wrong for a reason that only shows up on screen:
+The first idea most people have is a second list, with a second loop to print it. It builds and it runs. Here is the log printed that way:
 
 ```
-14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-12:00  MET       -39.8 C, taken by Moretti
-14:35  MET       -41.5 C, taken by Bhatt
+  00:40  CALL   Dorothy called the desk
+  01:25  CALL   Teodoro called the desk
+  02:05  CALL   Dorothy called the desk
+  02:50  CALL   Bex called the desk
+  03:30  CALL   Dorothy called the desk
+  01:00  METER  transmitter at 4950 watts
+  03:00  METER  transmitter at 4900 watts
 ```
 
-Every line on there is true. It is still not a log, because a log is a thing you read down, and these are in two lists — the second one cannot start until the first has finished. You cannot sort your way out of it either: **there is nothing to sort.** They are not in one place.
+The times go from 3:30 back to 1:00. The second loop can't start until the first one has finished. **Sorting doesn't fix it**, because the calls are in one list and the readings are in another.
 
-And the cost grows. A third kind of thing is a third list, a third loop, and a third place to forget.
+It also gets worse as the program grows. A third kind of thing would need a third list and a third loop.
 
 ---
 
 ## `object` holds anything and promises nothing
 
-There is a way to get them onto one list with what you already know. Every type in C# is an `object` — that is the top of the whole type system, and it is where `ToString()`, `Equals()` and `GetType()` come from.
+Every type in C# is an `object`. So a `List<object>` holds everything:
 
 ```csharp
-// Haldane/Program.cs
-List<object> log = new List<object>();
-
-log.Add(new SignOut("09:05", lindqvist, "FUEL", "10:30"));
-log.Add(new Reading("12:00", -39.8, moretti));
+// inside the DeskLog class
+private readonly List<object> _log = new List<object>();
 ```
 
-It compiles. Everything goes in, in the order it happened. And then you try to print it:
+You can add a `PhoneCall` and then a `MeterReading`, and they stay in the order you added them. Then you try to print them:
 
 ```csharp
-// still Haldane/Program.cs, inside the method that draws the log
-foreach (object entry in log)
+// inside DeskLog's Lines() method
+foreach (object entry in _log)
 {
-    Console.WriteLine(entry);
+    lines.Add($"{entry}");
 }
 ```
 
 ```
-SignOut
-Reading
-SignOut
+  PhoneCall
+  MeterReading
+  PhoneCall
 ```
 
-Zero errors, zero warnings, and that is the duty log.
+There are no errors and no warnings. The order is right, and nothing else is.
 
-The list is not hiding anything. **You told it that the only thing those entries have in common is that they are objects, so an object is all it will ever hand you back.** There is nothing to ask a sign-out about, because as far as that loop is concerned there are no sign-outs in there.
+You told the list that these things are objects, so being an object is all the loop knows about them. It can't ask for `entry.Time`, because not every object has a `Time`. The call is still a call, with a time and a name in it. The loop has no way to ask.
 
 > [!NOTE]
-> **`Console.WriteLine(entry)` printing the class name is `ToString()`.** Every object has one, and unless a class says otherwise it returns the type's name. That is the most any object can promise — and it is exactly as useful as it looks.
+> **Why does it print the class name?** When you print an object, C# calls its `ToString()` method. Every object has one. Unless the class writes its own, it hands back the name of the class.
 
 ---
 
 ## An interface is a promise
 
-What the list actually needs is a type that is *not* a class: something that says what a thing must be able to **answer**, and nothing at all about what that thing **is**.
+The list needs a type that says **what a thing has to be able to answer**. That's an interface:
 
 ```csharp
-// Haldane/ILogEntry.cs
+// ILogEntry.cs — the whole file
 public interface ILogEntry
 {
     string Time { get; }
@@ -77,123 +78,112 @@ public interface ILogEntry
 }
 ```
 
-Read it out loud: *anything that can tell me when it happened, what kind of thing it is, and how it reads on one line, can go on the watch log.*
+Read it like this: *anything that can tell me its time, its kind and its line can go in the log.*
 
-Four things to notice, and they are all of the syntax:
+Four things about how it's written:
 
-- **`interface`, not `class`.** That word is the whole declaration.
-- **There are no bodies.** `string Line();` ends in a semicolon — it is the shape of a method, not a method.
-- **There is nothing to make.** You will never write `new ILogEntry(...)`. It is not a thing; it is a list of questions.
-- **The `I` on the front is a convention**, not a rule. C# programmers put it there so you can tell at a glance. The compiler does not care.
-
-A property in an interface is written the way you would write an auto-property, minus the value: `string Time { get; }` means *readable*. It says nothing about whether the class stores it in a field, computes it, or has had it since week 3.
+- **The word is `interface`, not `class`.**
+- **There's no code in it.** `string Line();` ends in a semicolon where a class would have braces. `string Time { get; }` means the class needs a `Time` that can be read.
+- **You never make one.** `new ILogEntry()` doesn't build. You make a `PhoneCall`, and a `PhoneCall` can go anywhere an `ILogEntry` is wanted.
+- **The `I` at the front is a habit C# programmers have.** The compiler doesn't need it. It tells you what the thing is from its name.
 
 ---
 
 ## Keeping a promise
 
-One phrase, after the class name:
+A class makes the promise with a colon after its name:
 
 ```csharp
-// Haldane/SignOut.cs — the first line of the class, and the only one that moves
-public class SignOut : ILogEntry
+// PhoneCall.cs — the first line of the class
+public class PhoneCall : ILogEntry
 ```
 
-**Build it before you write anything else.** This is the most useful thing the compiler does all week:
+**Build it now, before you write anything else:**
 
 ```
-error CS0535: 'SignOut' does not implement interface member 'ILogEntry.Kind'
-error CS0535: 'SignOut' does not implement interface member 'ILogEntry.Line()'
+error CS0535: 'PhoneCall' does not implement interface member 'ILogEntry.Kind'
+error CS0535: 'PhoneCall' does not implement interface member 'ILogEntry.Line()'
 ```
 
-Three things were promised and it is asking for two. **`Time` is not on the list** — `SignOut` has had a `Time` property since week 3, the promise looked, found one, and moved on.
+The interface asks for three things, and the compiler lists two. **`Time` isn't there because `PhoneCall` already had one.** The errors are a to-do list of what's left.
 
-That is the idea in one build. A promise is about what you can answer; a class that could already answer one of the questions owes you nothing for it.
-
-Pay the other two, at the bottom of the class:
+Then write what's missing, inside the class:
 
 ```csharp
-// inside SignOut, below Back()
-public string Kind => "SIGN OUT";
+// inside the PhoneCall class
+public string Kind => "CALL";
 
 public string Line()
 {
-    string state = IsBack ? "back" : $"due {Expected}";
-    return $"{Who.Name} - {Reason}, {state}";
+    return $"{Who} called the desk";
 }
 ```
 
-**Nothing above those two lines changed.** The private field, the validating `Expected` setter, `IsBack`'s private setter, the constructor that calls `Who.GoesOut()` — all of it is exactly what it was before, and it will still be exactly that after. Keeping a promise is additive.
-
-`Line()` is the interesting half: a sign-out knows something no other entry knows, which is whether the person came back, and its line reads differently because of it. **Nothing outside the class has to know that**, which is the point of letting each kind write its own.
+Nothing else in `PhoneCall` changes. You only add to it.
 
 ### A promise you already keep
 
-Some of what an interface asks for is already sitting in the class. When it is, say so and move on:
+Sometimes the class already has the answer under a different name. Then the new member points at it:
 
 ```csharp
-// Lab/StationId.cs
+// inside the StationId class
 public string Cue => Words;
 ```
 
-`Words` is what the ident says. `Cue` is what the DJ reads off the screen. They are the same fact under two names, and the property is one line pointing at the other.
+`Words` is what the station ident says. `Cue` is what the DJ reads off the screen. It's the same text, so one line is enough.
 
-The same thing happens with `Song`. `IScheduleItem` asks for four members and `Song` has had two of them since week 4 — `Seconds`, and a `Play()` that takes nothing and returns nothing. **It keeps half the promise without a single line being written.** That is not luck; it is what happens when an interface is written for the job rather than for one class.
+And sometimes the class has the answer under the right name already. `IScheduleItem` in the lab asks for four things. `Song` has had two of them for weeks: `Seconds`, and a `Play()` that takes nothing and returns nothing. You only write the other two.
 
 ---
 
 ## One list, one loop
 
-Now the list can be `List<ILogEntry>`, and the loop can ask:
+Put the interface in the angle brackets, and one loop prints everything:
 
 ```csharp
-// Haldane/Program.cs, inside the method that draws the log
-foreach (ILogEntry entry in log)
+// inside the DeskLog class
+private readonly List<ILogEntry> _log = new List<ILogEntry>();
+```
+
+```csharp
+// inside DeskLog's Lines() method
+foreach (ILogEntry entry in _log)
 {
-    Console.WriteLine($"{entry.Time}  {entry.Kind,-8}  {entry.Line()}");
+    lines.Add($"{entry.Time}  {entry.Kind,-5}  {entry.Line()}");
 }
 ```
 
 ```
-07:40  FUEL      day tank 4300 L
-09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-12:00  MET       -39.8 C, taken by Moretti
-14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
+  00:40  CALL   Dorothy called the desk
+  01:00  METER  transmitter at 4950 watts
+  01:25  CALL   Teodoro called the desk
 ```
 
-**Three different classes went past that loop and it cannot name one of them.** It asks all of them the same three questions, and each one answers in its own way. That is polymorphism, and it is not a big word for a big idea — it is this loop.
+The loop never says `PhoneCall` or `MeterReading`. It asks every entry for the same three things, and each class gives its own answer. The word for that is **polymorphism**: one line of code, `entry.Line()`, does the right thing for several classes.
+
+*(`{entry.Kind,-5}` pads the word to five characters, so the next column lines up.)*
 
 ### A class that holds a list of a promise
 
-The collection classes you have written since week 4 barely change. `Hour` in tonight's lab is `Rotation` and `Switchboard` again, with one difference:
+`Hour` in the lab is the same shape as your `Registry`: a private list, `Add`, `Count`, and an `All()` that hands back a copy. The type in the angle brackets is an interface:
 
 ```csharp
-// Lab/Hour.cs
-public class Hour
+// inside the Hour class
+private readonly List<IScheduleItem> _items = new List<IScheduleItem>();
+
+public void Add(IScheduleItem item)
 {
-    private readonly List<IScheduleItem> _items = new List<IScheduleItem>();
-
-    public void Add(IScheduleItem item)
-    {
-        _items.Add(item);
-    }
-
-    public int Count => _items.Count;
-
-    public List<IScheduleItem> All()
-    {
-        return new List<IScheduleItem>(_items);
-    }
+    _items.Add(item);
 }
 ```
 
-Every rule from week 4 still holds — the list is private, `Count` asks the list, `All()` hands back a copy. **The only thing that changed is the type in the angle brackets, and it is not a class.**
+`Add` takes a song, an ident, an ad or a weather report, because each of those classes made the promise.
 
-Loops over it read exactly the way you would expect:
+**Adding something up works the way it always has.** Here is a loop that counts how many letters the DJ has to read, across everything in the hour:
 
 ```csharp
-// inside Hour
-public int TotalSeconds
+// inside the Hour class
+public int LettersToRead
 {
     get
     {
@@ -201,7 +191,7 @@ public int TotalSeconds
 
         foreach (IScheduleItem item in _items)
         {
-            total += item.Seconds;
+            total += item.Cue.Length;
         }
 
         return total;
@@ -209,15 +199,14 @@ public int TotalSeconds
 }
 ```
 
-Nothing in there knows what a song is.
+`=> 0` has room for one answer and no room for a loop. When a property needs a loop, it's written with `get { ... }`, like this one.
 
 ### Making a list to hand back
 
-A loop that builds something to hand back reads the same way, with one extra
-move at the front: **make the list before you walk, not in the `return`.**
+When a loop builds a list, make the list **before** the loop:
 
 ```csharp
-// inside Hour
+// inside the Hour class
 public List<string> Cues()
 {
     List<string> cues = new List<string>();
@@ -231,125 +220,130 @@ public List<string> Cues()
 }
 ```
 
-Three steps, and they are always in this order: make the list, fill it in the
-loop, hand it back. A method that ends `return new List<string>();` has skipped
-the first one — there is nowhere to put anything.
+There are three steps, always in this order. Make the list, fill it in the loop, and hand it back after the loop.
 
 ---
 
 ## A promise is not a parent
 
-`SignOut : ILogEntry` looks like it says *a sign-out is a kind of log entry*. It does not, and the difference is worth a minute.
+`PhoneCall : ILogEntry` doesn't say *a phone call is a kind of log entry*. It says *a phone call can tell you its time, its kind and its line*. That's all it says.
 
-A sign-out is a record of a person walking out of a door at forty below. It was that in week 3, before any of this existed, and it still is. What changed is that it can now answer three questions.
-
-Compare it with the registry in your own project, which this week keeps a promise too:
+Your project shows why the difference matters. This week your `Registry` and your record both make the same promise:
 
 ```csharp
-// Project/Registry.cs — the first line of the class you already have
+// Registry.cs — the first line of the class
 public class Registry : IListed
 ```
 
-A registry is **not** a kind of record. It is not a lighthouse, a payphone or a claw machine, and it never will be — one of them holds the things and the other one *is* one of the things. They go on the same listing anyway, because the listing only ever asks two questions and both classes can answer them.
+A registry is not a kind of claw machine. The registry **holds** the machines. They go on the same listing anyway, because the listing only asks two questions, and both classes can answer them.
 
 > [!IMPORTANT]
-> When you are looking at two classes wondering whether they belong together, **do not ask what they are. Ask what somebody needs them to do** — and if the answer is the same sentence for both, that sentence is your interface.
+> **When you wonder whether two classes belong in the same list, don't ask what they are. Ask what the program needs them to do.** If the answer is the same for both, that's your interface.
 
 ### One parent, as many promises as you like
 
-C# lets a class have exactly one base class, and any number of interfaces. That limit is the language saying something: **what a thing *is* is one answer, and what it can *do* is a list.**
+There is a way to say *is a kind of* in C#. You put the name of a **class** after the colon, and that class becomes the parent. Your class gets all of the parent's code. That's called **inheritance**.
 
-There is a way to say *is a kind of* in C# — `abstract class` and inheritance — and it is a real tool with real uses. It is also a much bigger promise: you take on somebody else's fields and behavior along with the shape, and you only get one. Interfaces are the small promise. Most of the time the small promise is the one you want, and it is the only one this course needs.
+- A class can have **one** parent at most.
+- A class can make **as many promises** as you like. Put a comma between them.
+
+This course doesn't use inheritance, because interfaces have been enough. Start with an interface. Use a parent when several classes really do share the same code.
+
+**Four words people use about code like this**, and you've done three of them:
+
+| Word | What it means | Where you've done it |
+|---|---|---|
+| **Encapsulation** | A class protects its own data | `private set` on a caller's count |
+| **Abstraction** | Code knows only what it needs to know | The log's loop knows three things about an entry |
+| **Polymorphism** | One line of code does the right thing for several classes | `entry.Line()` |
+| **Inheritance** | A class has a parent, and gets its code | Nowhere in this course |
 
 ---
 
 ## A new kind costs one class
 
-Once the loop asks questions instead of naming types, a whole new kind of thing costs one file:
+The station's tower has lights on it, and somebody checks them once a night. To put that in the log, you write one class:
 
 ```csharp
-// Haldane/FuelCheck.cs
-public class FuelCheck : ILogEntry
+// TowerCheck.cs — the whole file
+public class TowerCheck : ILogEntry
 {
     public string Time { get; }
-    public int Liters { get; }
+    public bool LightsOn { get; }
 
-    public string Kind => "FUEL";
+    public string Kind => "TOWER";
 
-    public FuelCheck(string time, int liters)
+    public TowerCheck(string time, bool lightsOn)
     {
         Time = time;
-        Liters = liters;
+        LightsOn = lightsOn;
     }
 
     public string Line()
     {
-        return $"day tank {Liters} L";
+        return LightsOn ? "tower lights are on" : "TOWER LIGHTS ARE OUT";
     }
 }
 ```
 
-Write it, put one on the log, run it. **The printing loop is not touched.** It has never heard of a fuel check and it never needs to.
-
-That is the only reason any of this is worth doing. The first kind is not cheaper this way. The third one is, and the tenth one is free.
+Add one to the list, and the log prints it. **The loop doesn't change.** With two lists, a third kind of thing meant a third list and a third loop. With an interface, it means one new class.
 
 ### The same method, four different jobs
 
-`Play()` on tonight's lab is the sharpest version of this. Four classes, one method name, four completely different things:
+Four classes in the lab have a method called `Play()`. Each one does something different:
 
-| | what `Play()` does |
+| Class | What its `Play()` does |
 |---|---|
-| `Song` | `PlaysTonight++` — counts **up** |
-| `StationId` | counts up too, its own number |
-| `Ad` | `Remaining--` — counts **down**, and stops at zero |
-| `WeatherBed` | sets a flag. There is nothing to count |
+| `Song` | adds one to `PlaysTonight` |
+| `StationId` | adds one to a count of its own |
+| `Ad` | takes one **off** `Remaining`, and stops at zero |
+| `WeatherBed` | sets `Aired` to `true` |
 
-The loop that calls it does not know which is which, and does not need to. **An interface never asks how you keep the promise.**
-
-> [!NOTE]
-> **`WeatherBed.Play()` doing almost nothing is a legitimate answer.** The promise says the method has to exist and be callable. It does not say it has to be interesting.
+The loop calls `item.Play()` and doesn't know which of the four it's calling. The interface says the method has to be there. It doesn't say what the method has to do.
 
 ---
 
 ## When one kind is different
 
-One loop treating everything the same is the whole trick — right up to the moment you need the one kind that *is* different.
+Sometimes you need something that only one kind has. The desk shows the transmitter's last reading, and only a `MeterReading` has `Watts`. Asking every entry for it doesn't build:
 
-Haldane's board only shows sign-outs. The log holds three kinds. So:
+```
+error CS1061: 'ILogEntry' does not contain a definition for 'Watts'
+```
+
+So ask first, with the word `is`:
 
 ```csharp
-// Haldane/Program.cs, at the bottom, beside the other little helpers
-List<SignOut> SignOuts()
+// inside the DeskLog class
+public int LastWatts()
 {
-    List<SignOut> found = new List<SignOut>();
+    int watts = 0;
 
-    foreach (ILogEntry entry in log)
+    foreach (ILogEntry entry in _log)
     {
-        if (entry is SignOut s)
+        if (entry is MeterReading reading)
         {
-            found.Add(s);
+            watts = reading.Watts;
         }
     }
 
-    return found;
+    return watts;
 }
 ```
 
-`entry is SignOut s` asks the entry what it actually turned out to be. If the answer is yes, it hands it over under a name you can use — **`s` is a `SignOut` from that point on**, so you can ask it about `IsBack`, which the promise never mentioned.
+`entry is MeterReading reading` does two things. It asks whether this entry is a meter reading. If it is, you get the same object under a new name, `reading`, and C# knows that `reading` is a `MeterReading`. If it isn't, the `if` is false and the loop goes on.
 
-Two things worth being clear about:
-
-- **This is the honest limit of the idea, not a workaround.** Sometimes one kind really is different and there is nothing dishonest about asking.
-- **If you find yourself writing a long chain of them** — `is this`, else `is that`, else `is the other` — that is usually a sign that the thing you are checking for should have been a question on the interface instead.
+> [!TIP]
+> **One `is` is fine. If you write one for every class you have, stop.** It means the interface is missing something. Add it to the interface, and let each class give its own answer.
 
 ---
 
 ## Everything the registry has to show
 
-Your own project's listing has two kinds of rows on it: the records, and the heading. The registry is the one object in the program that knows what to put in the heading, so it writes its own line:
+Your project's listing gets a heading this week. The registry knows what goes in it, so the registry writes it:
 
 ```csharp
-// Project/Registry.cs — the two members that keep the promise
+// inside the Registry class
 public string Kind => "REGISTRY";
 
 public string Line()
@@ -358,17 +352,17 @@ public string Line()
 }
 ```
 
-And one method hands back the lot:
+And one method hands back everything on the listing:
 
 ```csharp
-// inside the same Registry class
+// inside the Registry class
 public List<IListed> Everything()
 {
     List<IListed> listing = new List<IListed>();
 
     listing.Add(this);
 
-    foreach (Lighthouse item in _items)
+    foreach (ClawMachine item in _items)
     {
         listing.Add(item);
     }
@@ -377,28 +371,26 @@ public List<IListed> Everything()
 }
 ```
 
-`Lighthouse` is my example — yours is whatever your topic is made of.
+`ClawMachine` is the example. Yours is your record's name.
 
-**`this` is the object the method is running on.** You have seen it before: it is the word that was sitting at the top of the Variables pane last week when the debugger stopped inside a constructor. In an instance method it means *the one of me that somebody called this on*, which here is the registry itself.
+**`this` is the object the method is running on.** Here that's the registry itself. You saw the word in the debugger's **Variables** pane, where it was the object being built.
 
-Then `Program.cs` prints the listing with a loop that knows about exactly one thing — the promise:
+Then one loop prints the listing. It never names either class:
 
 ```csharp
-// Project/Program.cs
-foreach (IListed thing in registry.Everything())
+// Program.cs
+foreach (IListed row in registry.Everything())
 {
-    Console.WriteLine($"{thing.Kind,-10}{thing.Line()}");
+    Console.WriteLine($"{row.Kind,-14}{row.Line()}");
 }
 ```
 
 ```
-REGISTRY  Lighthouses of the Outer Banks - 3 on file
-LIGHTHOUSE  Bodie Island - 156ft - visited 1x
-LIGHTHOUSE  Cape Hatteras - 210ft - visited 0x
-LIGHTHOUSE  Currituck Beach - 162ft - visited 0x
+REGISTRY      Every claw machine I have lost money to - 3 on file
+CLAW MACHINE  Bowling alley - 0 visits
+CLAW MACHINE  Rest stop - 1 visits
+CLAW MACHINE  Pizza place - 0 visits
 ```
-
-Two classes, one list, one loop, and the loop cannot name either of them.
 
 ---
 
@@ -406,15 +398,14 @@ Two classes, one list, one loop, and the loop cannot name either of them.
 
 | What you see | What it means |
 |---|---|
-| `CS0535: '...' does not implement interface member '...'` | You wrote `: ISomething` and have not written that member yet. **This is the good one** — it is a to-do list, and there is one line per thing you still owe. |
-| `CS0246: The type or namespace name 'IListed' could not be found` | The file isn't there, or the interface isn't `public`, or the name is spelled differently from the one you are using. |
-| `CS0525: Interfaces cannot contain instance fields` | You wrote `string Kind;` instead of `string Kind { get; }`. An interface holds no data — only the shape of things you can ask. |
-| `CS0501: '...' must declare a body because it is not marked abstract` | You put a `;` after a method **in a class** instead of in the interface. Bodies belong in the class; the semicolon version belongs in the interface. |
-| `CS1503: cannot convert from 'Ad' to 'IScheduleItem'` | That class does not keep the promise yet. Add `: IScheduleItem` after its name and build — the compiler will tell you what is left. |
-| `CS0144: Cannot create an instance of the abstract type or interface` | You wrote `new IScheduleItem(...)`. There is nothing there to make. Make one of the classes that keeps it. |
-| `CS0029: cannot implicitly convert type 'object' to 'SignOut'` | Something is still a `List<object>`. Change the type in the angle brackets, not the loop. |
-| `CS0161: not all code paths return a value` | A method that promises a `string` has a road through it that returns nothing. Usually a `return` inside an `if` and none after it. |
-| The loop prints class names | The list is `List<object>`, or the loop variable is `object`. `object` promises nothing, so `ToString()` is all there is. |
-| Everything on the listing says the same thing | `Line()` is built out of something fixed rather than out of the object it is running on. Read the properties of the thing you are inside. |
-| One kind of item is missing from the list | It never went in — usually a `.Add(...)` that is still commented out, or a class that does not keep the promise so the line would not compile. |
-| A value isn't what you think it is | **Set a breakpoint and look.** [Last week's drill](../week-05/lecture-notes.md#the-debugger-and-what-it-is-actually-for) still applies, and it is still faster than a `Console.WriteLine`. |
+| `CS0535: '...' does not implement interface member '...'` | You made the promise with a colon, and this member isn't written yet. There's one error for each one that's missing. [Use it as a to-do list](#keeping-a-promise). |
+| `CS0246: The type or namespace name 'IListed' could not be found` | The file isn't there, or the name is spelled differently from the one you used. |
+| `CS0525: Interfaces cannot contain instance fields` | You wrote `string Kind;` in the interface. It's `string Kind { get; }`. |
+| `CS0501: '...' must declare a body because it is not marked abstract, extern, or partial` | A method **in your class** ends in a semicolon. That's how it looks in the interface. In the class it needs braces and code. |
+| `CS0144: Cannot create an instance of the abstract type or interface` | You wrote `new IListed()`. Make one of your classes instead. |
+| `CS1503: ... cannot convert from 'Ad' to 'IScheduleItem'` | That class hasn't made the promise. Put `: IScheduleItem` after its name, and build again. |
+| `CS1061: 'ILogEntry' does not contain a definition for 'Watts'` | The interface doesn't have that member. [Ask with `is` first](#when-one-kind-is-different). |
+| `CS0161: ... not all code paths return a value` | There's a way through the method that never reaches a `return`. The `return` is usually inside the loop, and it goes after it. |
+| The loop prints class names | The list is a `List<object>`. Put the interface in the angle brackets. |
+| Every line on the listing says the same thing | `Line()` hands back fixed text. It should read the properties of the object it's in. |
+| A value isn't what you think it is | Set a breakpoint and look. [Week 5's notes have the steps](../week-05/lecture-notes.md#the-debugger-and-what-it-is-actually-for). |

@@ -1,893 +1,644 @@
-# Week 6 Demo — One Loop, Four Kinds of Things 🧊
+# Week 6 Demo — One Loop, Four Kinds of Things 📻
 
-**Haldane Station · duty console · day 247**
+**KDXR 88.1 · the overnight desk · the same station they work on**
 
-Tonight the console stops being a board and starts being a **log** — and the room finds out what it costs to put four different kinds of things on one list, and what it costs not to.
+Tonight is about one list that holds several kinds of things. You work on the **log**, which is the list of what happened on the desk tonight. The students work on the **hour**, which is the list of what goes on the air. After three of your segments you push the files you just finished, and they copy them in to read and run while they work.
 
-> **The shape of the night:** a log that isn't in time order → one list that can tell you nothing → a promise → a third kind of thing that costs one class → and a board that turns out to be a question.
+> **The shape of the night:** a log that is really two lists → one list that can't say anything → an interface, and the log works → a new kind of entry, with the loop untouched → what an interface is not → the one entry that has something the others don't. **Each demo segment is followed by the lab task that practices it.**
 
-**Total: ~110 minutes across the evening**, in the timing table's segments.
+**Total: ~92 minutes of demo, in seven short segments, and five lab blocks between them.** The lesson plan's timing table has the minutes.
 
 ---
 
 ## 0 · Before class
 
-- [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-06/demo/script.html) and confirm the top line says *day 247*. If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
-- [ ] **[`dutyconsole.com`](https://dutyconsole.com) on the projector as they arrive.** Week 6's board is up, and it has the watch log on it for the first time. Say nothing about it
-- [ ] ⚠️ **Put week 5's folder back to its finished state — §1 copies out of it.** Whatever you did to it while rehearsing, this makes tonight's carry-forward correct:
+**The starting state, and check it before anything else:**
+
+```text
+dotnet-db-coursework/      ← open in VS Code. Where week 5 left it: week-01 to week-05, .gitignore, README.md
+dotnet-db-starters/        ← a clone you can push to, next to it
+```
+
+- [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-06/demo/script.html) and confirm the first line under the title says *KDXR 88.1*. If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
+- [ ] ⚠️ **Your own repository, clean, and on GitHub.** From the VS Code terminal of your `dotnet-db-coursework`:
 
   ```bash
-  cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework \
-    && cp ~/Repos/dotnet-db-dev-answer-keys/week-05/demo-starter/Haldane/*.cs week-05/Haldane/
+  git status
   ```
 
-  - 💡 **The answer key is the source of truth, not your own repo** — and those files are **class-ready**, so nothing you copy in can put a spoiler on the projector. The instructor notes live beside them in `demo-starter/NOTES.md`
-  - ⚠️ **No `week-05/Haldane` at all?** Make it first, from the same place:
-
-    ```bash
-    cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework \
-      && dotnet new console -o week-05/Haldane \
-      && dotnet add week-05/Haldane package Spectre.Console --version 0.57.2
-    ```
-
-    Then run the copy above.
-- [ ] **Commit the restore before you start** — it always shows up as changes, and that is expected. Commit it on `main` so tonight's first commit is tonight's work and nothing else
+  You want `Your branch is up to date with 'origin/main'` and `nothing to commit, working tree clean`
+- [ ] ⚠️ **Rehearsed already? Put the repository back.** In the Explorer, delete `week-06`. Then:
 
   ```bash
-  git add . && git commit -m "week 5 demo, restored from the answer key"
+  git add . && git commit -m "back to the end of week 5" && git push
   ```
 
-- [ ] **VS Code open on the demo repo's top** — `dotnet-db-coursework`, exactly where week 5 left it, with `week-01/` through `week-05/` in it
+- [ ] ⚠️ **Rehearsed already? Then `demo/week-06/` in the starters repo has your rehearsal files in it.** Clear it after your last rehearsal
+
+  ```bash
+  git -C ../dotnet-db-starters rm -r --quiet demo/week-06 && git -C ../dotnet-db-starters commit -m "demo: clear week 6" && git -C ../dotnet-db-starters push
+  ```
+
+  `did not match any files` means it is already empty
+- [ ] ⚠️ **Update the starters clone, and prove you can push from it.** Tonight you push to it three times
+
+  ```bash
+  git -C ../dotnet-db-starters pull
+  ```
+
+  ```bash
+  git -C ../dotnet-db-starters push
+  ```
+
+  `Everything up-to-date` is the answer you want
 - [ ] 💡 **What *Highlight* means in this sheet:** select the code you are talking about, so the back row can see which part you mean. A word: double-click it. A phrase: drag across it. A whole line: click its line number in the left margin
-- [ ] ⚠️ **Run `dotnet run --project week-05/Haldane` once before class.** §1 opens by running it, so it has to build on the night — a cold NuGet cache restoring Spectre in front of the room is a slow first minute
-- [ ] ⚠️ **Delete `week-06/` from the demo repo if you've rehearsed.** `dotnet new` refuses to overwrite, and §1 starts with it
-- [ ] 💡 **No debugger tonight.** Week 5's segment was the earned one and this week doesn't need it — if a value surprises you, §7's wrap points them back at it
-- [ ] **Lids down for the demo** — *"you'll write all of this yourself in the lab, on a station that is not this one"*
-  - ⚠️ **Reworded from weeks 4 and 5, and only here.** Those say *"on a station of your own"*, which stopped being true when the lab started shipping its own files and the student's own thing became the project. **Weeks 4 and 5 still carry the old wording** — it is a one-line sweep whenever you want it, not something week 6 changed under them
+- [ ] **A browser tab on the lab README** (`week-06/lab/README.md` on GitHub). It is the projector screen for every lab block tonight
+- [ ] Terminal and editor fonts sized for the back row. **Make the terminal panel tall.** The log is up to ten lines long
 
 ---
 
-## 1 · Where we finished last week
+## 1 · One list, several kinds of things
 
-- [ ] 🎯 **First, last week — running, before anything is made.** *"This is where we got to. It has been a week on the ice"*
-
-  ```bash
-  dotnet run --project week-05/Haldane
-  ```
-
-- [ ] **Press `b`, then `Reyes`.** She comes back; the row flips
-
-  ```
-  │ 14:20 │ Okonkwo   │ MET RUN │ 15:00    │ OUT    │ 1     │
-  │ 14:20 │ Reyes     │ DIG OUT │ 14:45    │ back   │ 1     │
-  │ 09:05 │ Lindqvist │ FUEL    │ 10:30    │ OUT    │ 1     │
-  └───────┴───────────┴─────────┴──────────┴────────┴───────┘
-  2 people outside.
-  3 trips logged today.
-  ```
-
-- [ ] 📖 **Fast — this is a refresher, not a re-teach:** *"a board, a desk with four things it can do, and a trip count that belongs to a person"*
-- [ ] 🎯 **Then the question the night runs on, and let it sit for a second:** *"so what does this console actually know? It knows who is outside. That is it. Somebody dipped the fuel tank this morning, somebody walked out to the masts and read the temperature at noon, somebody dug a vent out — and this console has never heard of any of it. Everything that happens at this station that isn't a person walking out of a door falls straight on the floor"*
-- [ ] **Press `q` to close the desk**
-
-- [ ] **Branch first, and say it as you type it** — *"a branch for tonight, same as every week. Nothing goes straight to `main`, and that goes for your project too"*
-
-  ```bash
-  git checkout -b the-promise
-  ```
-
-- [ ] 💡 **Five seconds, then stop.** Week 5 already said the new part out loud *(the commits counted are the ones on this week's branch)* and this is not a re-teach — it is a habit being modeled
-
-- [ ] **Now make this week's folder.** No commentary — they have watched this five times
-
-  ```bash
-  dotnet new console -o week-06/Haldane
-  ```
-
-- [ ] **Carry last week forward — all four files this time, the whole program**
-
-  ```bash
-  cp week-05/Haldane/*.cs week-06/Haldane/
-  ```
-
-- [ ] 📖 *"Sixth week, and this program has not been written from scratch since week three. It gets copied forward and it gets changed. That is what yours is doing too"*
-
-- [ ] **Add the package**
-
-  ```bash
-  dotnet add week-06/Haldane package Spectre.Console --version 0.57.2
-  ```
-
-- [ ] ⚠️ **Now reload the window.** Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`**
-
-  ```
-  Developer: Reload Window
-  ```
-
-- [ ] 💡 **Same reason as last week and worth ten seconds, because they hit it again in the lab tonight** — VS Code learned what was in this folder when it opened, and `week-06` did not exist then
-
-- [ ] **Open `week-06/Haldane/Program.cs`, and move the date on.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`day 240`** — one hit. Make it read
-
-  ```csharp
-      AnsiConsole.MarkupLine($"[{Dim}]  nearest neighbor: 512 km - winter crew - day 247[/]");
-  ```
-
-- [ ] **Run it** — the desk they know, one week on
-
-  ```bash
-  dotnet run --project week-06/Haldane
-  ```
-
-- [ ] **Press `q`**
-
-- [ ] **And save the week before changing a line of it.** Silent — this is the commit the lab asks them for in its very first step
-
-  ```bash
-  git add . && git commit -m "week 6: the desk, carried forward"
-  ```
+- [ ] **Slide 1 is already up as the room settles.** It names tonight's theme. Read it to them in one go, then the line below
+- [ ] 📖 **Read the slide:** *"Tonight is about interfaces. Every list we have made so far held one kind of thing. Tonight we need a list that holds several kinds. We'll see why the obvious ways don't work. We'll write an interface, and that fixes it. Then we'll add a new kind of thing without touching the loop that prints the list. And in your lab, one loop puts a whole hour of radio on the air."*
+- [ ] 📖 **Then the deal for the night:** *"I work on the log. That's the list of what happened on the desk tonight. You work on the hour, which is the list of what goes on the air. After three of the segments I send you my files, and the lab gives you the commands that copy them in. Lids down while I work, lids up for each lab block."*
 
 ---
 
-## 2 · The log that isn't a log *(slides 2–3)*
+## Lab A · Task 1, Part 1 — 10 minutes
 
-- [ ] 📖 *"Sign-outs are the only thing this console writes down. So let's write down the rest — somebody reads the masts twice a day, and that reading is a fact about this station the program keeps nowhere"*
-
-- [ ] **New file, `week-06/Haldane/Reading.cs`.** Paste the whole class
-
-  ```csharp
-  public class Reading
-  {
-      public string Time { get; }
-      public double Celsius { get; }
-      public CrewMember TakenBy { get; }
-
-      public Reading(string time, double celsius, CrewMember takenBy)
-      {
-          Time = time;
-          Celsius = celsius;
-          TakenBy = takenBy;
-      }
-  }
-  ```
-
-- [ ] 📖 **Nothing new in it, and say so** — *"a time, a number, and the person who took it. It holds a crew member rather than a name, which is exactly what a sign-out has done since last week: a reading is taken by somebody"*
-- [ ] 💡 **That is week 12's second table arriving as furniture** — *a reading, taken by a person, at a time*. **Don't say that out loud**; it is a shape they will meet again, not a promise to make now
-
-- [ ] **Back in `Program.cs`, two of the crew need names of their own.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`// ── the board itself`** — one hit. Select from that line down to and including `crew.Add(new CrewMember("Nakamura"));` and paste this over the lot
-
-  ```csharp
-  // ── the crew ───────────────────────────────────────────────────────────────
-  // The winter crew. Each one is a person the station keeps a count for.
-
-  List<CrewMember> crew = new List<CrewMember>();
-
-  CrewMember okonkwo = new CrewMember("Okonkwo");
-  CrewMember reyes = new CrewMember("Reyes");
-  CrewMember lindqvist = new CrewMember("Lindqvist");
-  CrewMember moretti = new CrewMember("Moretti");
-  CrewMember bhatt = new CrewMember("Bhatt");
-
-  crew.Add(okonkwo);
-  crew.Add(reyes);
-  crew.Add(lindqvist);
-  crew.Add(moretti);
-  crew.Add(bhatt);
-  crew.Add(new CrewMember("Nakamura"));
-  ```
-
-- [ ] 💡 *"Moretti does the weather and Bhatt does comms. They need variables now, because the readings underneath have to point at those exact people"*
-
-- [ ] **And the readings themselves.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`outside.Add(new SignOut("09:05"`** — one hit, the last of the three seeded rows. Paste this **underneath** it
-
-  ```csharp
-
-  // The other things that happen on a watch. Somebody walks out to the masts,
-  // reads the instruments and writes the number down.
-  List<Reading> readings = new List<Reading>();
-  readings.Add(new Reading("12:00", -39.8, moretti));
-  readings.Add(new Reading("14:35", -41.5, bhatt));
-  ```
-
-- [ ] **Now print them.** Go to the very end of `Program.cs` (<kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd>) and paste this on the bottom
-
-  ```csharp
-
-  // The watch log: everything that happened, in the order it happened.
-  void DrawLog()
-  {
-      AnsiConsole.MarkupLine($"[{Dim}]Watch log:[/]");
-
-      foreach (SignOut s in outside)
-      {
-          AnsiConsole.MarkupLine($"[{Dim}]  {Markup.Escape(s.Time)}[/]  "
-              + $"[{Amber}]SIGN OUT[/]  "
-              + $"[{Fg}]{Markup.Escape(s.Who.Name)} - {Markup.Escape(s.Reason)}, "
-              + $"due {Markup.Escape(s.Expected)}[/]");
-      }
-
-      foreach (Reading r in readings)
-      {
-          AnsiConsole.MarkupLine($"[{Dim}]  {Markup.Escape(r.Time)}[/]  "
-              + $"[{Amber}]MET     [/]  "
-              + $"[{Fg}]{r.Celsius:0.0} C, taken by {Markup.Escape(r.TakenBy.Name)}[/]");
-      }
-
-      AnsiConsole.WriteLine();
-  }
-  ```
-
-- [ ] 📖 **Say what it is before it runs** — *"Two lists, so two loops. The first is holding sign-outs, so it can reach for a reason and a due time. The second is holding readings, so it can reach for a temperature and who took it. Each loop was told what is in it — which is why each line comes out right"*
-
-- [ ] **And call it from the board.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`trips logged today`** — one hit, near the bottom of `DrawBoard`. **Select that line and the `AnsiConsole.WriteLine();` directly under it**, and paste this over them
-
-  ```csharp
-      AnsiConsole.MarkupLine($"[{Dim}]{tripsToday} trips logged today.[/]");
-      AnsiConsole.WriteLine();
-
-      DrawLog();
-  ```
-
-- [ ] 🎯 **Predict before it runs, and ask for an answer:** *"the log is going to have five lines on it — three sign-outs and two meteorological readings. Do we have any idea what order they will be in?"* — **and wait**
-
-  ```bash
-  dotnet run --project week-06/Haldane
-  ```
-
-  ```
-  Watch log:
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:35  MET       -41.5 C, taken by Bhatt
-  ```
-
-- [ ] 💥 **Let it sit, then be precise about what is wrong with it** — *"nothing crashed, nothing warned me, and every single line on there is true. It is still not a log. Twenty past two, twenty past two, five past nine, midday. A log is a thing you read down"*
-
-- [ ] 🎞️ **GO TO SLIDE 2** — *Two lists, two loops*
-
-- [ ] 📖 **Say the thing the slide cannot:** *"Two loops, and both of them are correct. Nothing is broken, nothing is misspelled — and that is what makes it hard. There is no bug on this slide to find"*
-
-- [ ] 🎞️ **GO TO SLIDE 3** — *You cannot sort your way out*
-
-- [ ] 📖 **Plant the sorting idea — it gets collected at the terminal in a minute:** *"And you cannot sort your way out of it. Not because sorting is hard, but because there is nothing to sort — two lists, one after the other, and the second does not start until the first has finished"*
-
-- [ ] **Back to the terminal, and make it worse — with something real.** Run it, press `o`, and sign **Moretti** out for a `WALK`, back by `15:30`
-
-  ```bash
-  dotnet run --project week-06/Haldane
-  ```
-
-  ```
-  Watch log:
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    14:57  SIGN OUT  Moretti - WALK, due 15:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:35  MET       -41.5 C, taken by Bhatt
-  ```
-
-- [ ] 🎯 **This is the beat. Point at the fourth line:** *"that is the thing I did five seconds ago, and it is in the middle of the page. The line directly under it happened at midday — three hours earlier"*
-- [ ] 🎯 **Set the night up, then hand them the question — and wait:** *"Every new kind of thing that ever happens on this station is another list, another loop, and another place to forget. How can we solve this sorting problem with multiple lists?"*
-- [ ] **Press `q`**
+- [ ] **Lids up. Put the lab README up in the browser, at *Task 1 in full*.** Do Part 1's six steps on your own machine at the same time as the room. You need week 6 in your folder for §2
+- [ ] 📖 *"Task 1, Part 1: copy week 6 in and commit it. Then reload the window and run the checks. Stop at the stop note after Part 1."*
+- [ ] **Say the number when the checks finish:** *"One out of five. Check 1 is everything the desk already does."*
+- [ ] ⚠️ **Yours committed too?** Your own `week-06` has to be in and committed before §2
+- [ ] 💡 **Say this once, so nobody thinks your screen is broken:** *"The table on my screen is going to say question mark for every song, all night. Fixing the songs is your job, not mine."*
 
 ---
 
-## 3 · One list, and it can tell you nothing *(slides 4–6)*
+## 2 · A log that is really two lists
 
-- [ ] 📖 *"One list, then. It is the only thing that gets me time order, so let's see what it costs"*
-
-- [ ] **In `Program.cs`.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`List<SignOut> outside`** — one hit. **Select from that line down to and including `readings.Add(new Reading("14:35", -41.5, bhatt));`** and paste this over the lot
-
-  ```csharp
-  SignOut fuelRun = new SignOut("09:05", lindqvist, "FUEL", "10:30");
-  SignOut metRun = new SignOut("14:20", okonkwo, "MET RUN", "15:00");
-  SignOut digOut = new SignOut("14:20", reyes, "DIG OUT", "14:45");
-
-  // The board: who is outside right now. Same three as last week.
-  List<SignOut> outside = new List<SignOut>();
-  outside.Add(fuelRun);
-  outside.Add(metRun);
-  outside.Add(digOut);
-
-  // The log: everything that has happened on this watch, in the order it
-  // happened. The same three sign-outs are on it — one object, two lists.
-  List<object> log = new List<object>();
-
-  log.Add(fuelRun);
-  log.Add(new Reading("12:00", -39.8, moretti));
-  log.Add(metRun);
-  log.Add(digOut);
-  log.Add(new Reading("14:35", -41.5, bhatt));
-  ```
-
-- [ ] 📖 **Two things to say, and the second one is a callback** — *"`List<object>`, because `object` is the only thing in C# that a sign-out and a reading both are"*
-- [ ] 📖 *"And notice what is on both lists. The same three sign-outs — not copies of them, the same objects. `fuelRun` up there and `fuelRun` on the log are two names for one thing, which is last week's lesson doing us a favor for once"*
-
-- [ ] **Now one loop.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`void DrawLog()`** — one hit. **Select from that line down to the end of the file** (<kbd>⇧⌘↓</kbd> / <kbd>Ctrl⇧End</kbd>) and paste this over it
-
-  ```csharp
-  // The watch log. One list, one loop.
-  void DrawLog()
-  {
-      AnsiConsole.MarkupLine($"[{Dim}]Watch log:[/]");
-
-      foreach (object entry in log)
-      {
-          AnsiConsole.MarkupLine($"[{Fg}]  {entry}[/]");
-      }
-
-      AnsiConsole.WriteLine();
-  }
-  ```
-
-- [ ] 💡 **Say the honest reason the body is that short** — *"`object` is the top of the whole type system, and there are about four things you can ask one. Printing it is the only one that looks like it might work"*
-
-- [ ] **Run it**
+- [ ] **Run the desk: a DJ name, then `l` for the log. Leave it running**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet run --project week-06/Lab
   ```
 
   ```
-  Watch log:
-    SignOut
-    Reading
-    SignOut
-    SignOut
-    Reading
+    00:40  CALL   Dorothy called the desk
+    01:25  CALL   Teodoro called the desk
+    02:05  CALL   Dorothy called the desk
+    02:50  CALL   Bex called the desk
+    03:30  CALL   Dorothy called the desk
+    01:00  METER  transmitter at 4950 watts
+    03:00  METER  transmitter at 4900 watts
+  Transmitter: 0 watts at the last reading.
   ```
 
-- [ ] 💥 **The second break of the night, and it is the better one. Let it hang:** *"one list. In time order. It builds with nothing to say about it at all — and that is my duty log"*
-- [ ] 📖 *"The list did exactly what I asked. I told it the only thing those five have in common is that they are objects, so an object is all it will ever hand me back. It is not hiding what they are. It was never told"*
-- [ ] **Press `q`**
+- [ ] 📖 **Say what it is:** *"This is the log. It says what happened on the desk tonight. People called. And twice, the DJ read the power meter on the transmitter. The transmitter is the machine that puts the station on the air."*
+- [ ] 🎯 **Ask, and wait:** *"Read down the times. What's wrong with this log?"*
+- [ ] 📖 **Then say it plainly:** *"It goes from 3:30 back to 1 o'clock. A log should be in the order things happened."*
 
-- [ ] 🎞️ **GO TO SLIDE 4** — *`object` promises nothing*
+- [ ] **Still at the desk: `r`, then `Ray`, then `1`. Then `l` again, then `q`**
 
-- [ ] 📖 **Name the trade:** *"So I got the one thing I asked for. The log is in time order. And it cost me everything I knew about what was on it"*
+  ```
+    03:30  CALL   Dorothy called the desk
+    04:01  CALL   Ray called the desk
+    01:00  METER  transmitter at 4950 watts
+    03:00  METER  transmitter at 4900 watts
+  ```
 
-- [ ] 🎞️ **GO TO SLIDE 5** — *An interface is a promise*
+- [ ] 📖 *"Ray just called. His call is the newest thing in the log, and it's in the middle."*
 
-- [ ] 📖 **Frame it and hand off — the explanation lands at the editor:** *"So here is the idea, and it is one idea. Not a list of things that are the same — a list of things that promise the same. Let's go and write it"*
+- [ ] **Open `week-06/Lab/DeskLog.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
 
-- [ ] **Back to the editor. New file, `week-06/Haldane/ILogEntry.cs`.** Paste the whole thing
+  ```text
+  foreach (PhoneCall call in _calls)
+  ```
+
+- [ ] 📖 **Highlight that loop, then the one under it:** *"Here's why. This loop prints every call. Then this loop prints every meter reading. The first reading can't print until the last call has."*
+- [ ] 📖 **Rule out the first idea:** *"Sorting won't fix it. The calls are in one list and the readings are in another. To put them in order, they have to be in the same list."*
+- [ ] 📖 **Before you change it:** *"DeskLog keeps everything that happens on the desk, so the DJ can read it back in order. I want one list, with each thing added when it happens. The question is what kind of list. A list of PhoneCall can't hold a meter reading."*
+- [ ] 📖 **Say what you are going to try:** *"In C#, everything is an object. A call is an object and so is a meter reading. So I'll make a list of object, and it will hold both."*
+
+- [ ] **Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  List<PhoneCall> _calls
+  ```
+
+  **Select from that line down to and including `_readings.Add(new MeterReading("04:01", watts));`, and paste this over it**
 
   ```csharp
-  // What it takes to go on the watch log.
+      // Everything that has happened tonight, in the order it happened.
+      private readonly List<object> _log = new List<object>();
+
+      // The night so far, before your shift.
+      public DeskLog()
+      {
+          _log.Add(new PhoneCall("00:40", "Dorothy"));
+          _log.Add(new MeterReading("01:00", 4950));
+          _log.Add(new PhoneCall("01:25", "Teodoro"));
+          _log.Add(new PhoneCall("02:05", "Dorothy"));
+          _log.Add(new PhoneCall("02:50", "Bex"));
+          _log.Add(new MeterReading("03:00", 4900));
+          _log.Add(new PhoneCall("03:30", "Dorothy"));
+      }
+
+      // Somebody called during your shift.
+      public void TookCall(string who)
+      {
+          _log.Add(new PhoneCall("04:01", who));
+      }
+
+      // The DJ read the meter during your shift.
+      public void TookReading(int watts)
+      {
+          _log.Add(new MeterReading("04:01", watts));
+  ```
+
+- [ ] 📖 **Highlight the first line you pasted:** *"One list, and it's a list of object."* **Then the seven lines in the constructor:** *"These are the same calls and readings as before. Now they're in the order they happened."*
+
+- [ ] **Search for this line — one hit:**
+
+  ```text
+  foreach (PhoneCall call in _calls)
+  ```
+
+  **Select from that line down to and including the line that starts `lines.Add($"{reading.Time}`, and paste this over it.** The `}` under it stays
+
+  ```csharp
+          foreach (object entry in _log)
+          {
+              lines.Add($"{entry}");
+  ```
+
+- [ ] 📖 **Highlight `{entry}`:** *"One list, so one loop. I can't ask an entry for its time, because not every object has a time. So I print the entry itself."*
+
+- [ ] **Run the desk: a DJ name, then `l`, then `q`**
+
+  ```bash
+  dotnet run --project week-06/Lab
+  ```
+
+  ```
+    PhoneCall
+    MeterReading
+    PhoneCall
+    PhoneCall
+    PhoneCall
+    MeterReading
+    PhoneCall
+  ```
+
+- [ ] 💥 **Do not explain it. Ask, and wait:** *"No errors and no warnings. Is this a log?"*
+- [ ] 📖 **Then say what happened:** *"The order is right now. But it doesn't say who called, or when, or what the meter said. All it prints is the name of each class. That's what C# prints for an object, unless the class says something different."*
+- [ ] 🎯 **The line to leave them with:** *"I told the list that these things are objects. So being an object is all the loop knows about them. The list will hold anything, and I can't ask it for anything useful."*
+- [ ] ⚠️ **Leave it broken.** The fix is §3, after they have read an interface that already works
+
+---
+
+## Lab B · Task 1, Part 2 — 8 minutes
+
+- [ ] **Lids up. The lab README, at *Part 2: look at the hour*.**
+- [ ] 📖 *"Your desk has a list with several kinds of things in it too. Task 1, Part 2: run your desk and read the table. One row says what it is, and three rows don't. Then read two short files. No code yet. Stop at the stop note before Task 2."*
+- [ ] 🎯 **Circulating:** ask *"what does WeatherBed have that lets it be in that list?"* The answer is the word after the colon
+
+---
+
+## 3 · An interface *(slide 2)*
+
+- [ ] 📖 **Start from what the loop needs:** *"To print a line in the log, I need three things from every entry. When did it happen? What kind of thing is it? And what does the rest of the line say?"*
+
+- [ ] **Make a new file in `week-06/Lab`.** Right-click the `Lab` folder in the Explorer → *New File…* → name it `ILogEntry.cs`. Paste this into it
+
+  ```csharp
+  // What a thing has to be able to answer before it can go in the log.
   //
-  // Not a class. Nothing is ever `new ILogEntry(...)` — there is nothing here
-  // to make. It is a promise: anything that can answer these three can go on
-  // the log, and the log does not care what else it is.
+  // This is not a class. It holds no code, and nothing is ever made from it.
   public interface ILogEntry
   {
-      // When it happened. Everything on a log has one of these.
+      // When it happened.
       string Time { get; }
 
-      // One word for the KIND column: SIGN OUT, MET, FUEL.
+      // One word for the kind of thing it is, like CALL or METER.
       string Kind { get; }
 
-      // The rest of the line, and this is the part each kind writes for itself.
+      // The rest of the line, in the entry's own words.
       string Line();
   }
   ```
 
-- [ ] 📖 **The definition, and it is the sentence of the night:** *"`interface`, not `class`. There are no bodies in there and there is nothing to make one of. It is a list of what a thing has to be able to answer — and it says nothing whatsoever about what that thing is"*
-- [ ] 💡 **The `I` is a convention, not a rule** — *"the `I` on the front is just something C# programmers do so you can tell at a glance. The compiler could not care less"*
-- [ ] 📖 **Then walk the three, because so far they have only heard the syntax:** *"three things, and that is the whole promise. `Time` — when it happened. `Kind` — one word for what sort of thing it was: MET, SIGN OUT, FUEL. And `Line()` — the rest of the line, handed back as a string. Not printed. Returned — the loop does the printing"*
+- [ ] 📖 **Highlight the word `interface`:** *"This is not a class. It's an interface. It's a list of what a thing has to be able to answer."*
+- [ ] 📖 **Highlight the three members, one at a time:** *"It has to have a Time. It has to have a Kind. And it has to have a method called Line that hands back a string."*
 
-- [ ] **Now `SignOut.cs`, and this is one phrase.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`public class SignOut`** — one hit. Make the line read
+- [ ] 🎞️ **GO TO SLIDE 2** — *An interface is a promise* · *"There's no code inside it. Line ends in a semicolon, and there's nothing in braces. You never make a new ILogEntry. A class promises to have these three things, and then the class writes them."*
+- [ ] 📖 **Point at the capital I:** *"The I at the front stands for interface. The compiler doesn't need it. C# programmers put it there so you can tell what it is from the name."*
 
-  ```csharp
-  public class SignOut : ILogEntry
+- [ ] **Back to the editor. Open `week-06/Lab/PhoneCall.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  public class PhoneCall
   ```
 
-- [ ] 🎯 **Build it before writing a single member — this is the beat, not the typing**
+  **Replace that line with this one.** The new part is the colon and `ILogEntry`
+
+  ```csharp
+  public class PhoneCall : ILogEntry
+  ```
+
+- [ ] 📖 *"The colon makes the promise. PhoneCall now says it has everything ILogEntry asks for. It doesn't yet. I'm going to build it now, before I write anything else."*
+
+- [ ] **Build it**
 
   ```bash
-  dotnet build week-06/Haldane
+  dotnet build week-06/Lab
   ```
 
   ```
-  SignOut.cs(1,24): error CS0535: 'SignOut' does not implement interface member 'ILogEntry.Kind'
-  SignOut.cs(1,24): error CS0535: 'SignOut' does not implement interface member 'ILogEntry.Line()'
-
-  Build FAILED.
-      0 Warning(s)
-      2 Error(s)
+  week-06/Lab/PhoneCall.cs(10,26): error CS0535: 'PhoneCall' does not implement interface member 'ILogEntry.Kind'
+  week-06/Lab/PhoneCall.cs(10,26): error CS0535: 'PhoneCall' does not implement interface member 'ILogEntry.Line()'
   ```
 
-- [ ] 🎞️ **GO TO SLIDE 6** — *The compiler writes the to-do list*
+- [ ] 🎯 **Ask, and wait:** *"The interface asks for three things. The compiler says two are missing. Which one isn't on the list, and why?"*
+- [ ] 📖 **Then the answer:** *"Time isn't missing. PhoneCall already had a Time. So the compiler only lists what's left, and I can use these errors as a to-do list."*
 
-- [ ] 🎯 **Point at what is NOT in that list:** *"I promised three things and it is only asking me for two. `Time` is not on there — this class has had a `Time` on it since week three, and the promise looked, found one, and moved on. That is the whole idea: a promise is about what you can answer, and this class could already answer one of them"*
-- [ ] 💡 *"And read the other two again — that is a to-do list the compiler wrote for me. It is going to keep failing the build until I have done both"*
+- [ ] **In `PhoneCall.cs`, search for this line — one hit:**
 
-- [ ] **Pay it.** Still in `SignOut.cs` — go to the end of the file (<kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd>) and paste this **inside the class**, above its closing `}`
+  ```text
+  public string Who
+  ```
+
+  **Replace that line with this**
 
   ```csharp
+      public string Who { get; }
 
-      // ── the promise the watch log asks for ─────────────────────────────────
-      // Time was already here. These two are everything this class had to add
-      // to go on the log, and nothing above this line changed to make room.
-
-      public string Kind => "SIGN OUT";
+      public string Kind => "CALL";
 
       public string Line()
       {
-          string state = IsBack ? "back" : $"due {Expected}";
-          return $"{Who.Name} - {Reason}, {state}";
+          return $"{Who} called the desk";
       }
   ```
 
-- [ ] 📖 *"And `Line` is the interesting one, because a sign-out knows something nothing else does — whether they came back. Its line reads differently depending, and nothing outside this class has to know that"*
+- [ ] 📖 *"Kind is the word CALL. Line hands back who called. That's everything it promised."*
 
-- [ ] **Same two moves in `Reading.cs`.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`public class Reading`** — one hit. Make the line read
+- [ ] **Now the meter reading. Open `week-06/Lab/MeterReading.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
 
-  ```csharp
-  public class Reading : ILogEntry
+  ```text
+  public class MeterReading
   ```
 
-- [ ] **Then paste these two inside the class, above its closing `}`**
+  **Replace that line with this one**
 
   ```csharp
+  public class MeterReading : ILogEntry
+  ```
 
-      public string Kind => "MET";
+- [ ] **In the same file, search for this line — one hit:**
+
+  ```text
+  public int Watts
+  ```
+
+  **Replace that line with this**
+
+  ```csharp
+      public int Watts { get; }
+
+      public string Kind => "METER";
 
       public string Line()
       {
-          return $"{Celsius:0.0} C, taken by {TakenBy.Name}";
+          return $"transmitter at {Watts} watts";
       }
   ```
 
-- [ ] 💡 **Don't narrate that one** — it is the same move, and the room should feel it is the same move
+- [ ] 📖 *"Same promise, different answers. Its Kind is METER, and its Line says how many watts."*
 
-- [ ] **Now the one-word change.** Back in `Program.cs`, <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`List<object> log`** — one hit. Make the line read
+- [ ] **Back to `DeskLog.cs`. Search for this line — one hit:**
+
+  ```text
+  List<object> _log
+  ```
+
+  **Replace that line with this one**
 
   ```csharp
-  List<ILogEntry> log = new List<ILogEntry>();
+      private readonly List<ILogEntry> _log = new List<ILogEntry>();
   ```
 
-- [ ] 🎯 **Say it while it is on screen:** *"one word. That list has just gone from holding anything and promising nothing, to holding anything that promises three things"*
+- [ ] 📖 *"This was a list of object. Now it's a list of ILogEntry. Anything that made the promise can go in it."*
 
-- [ ] **And the loop can finally ask.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`foreach (object entry in log)`** — one hit. **Select from that line down to and including the `}` that closes it**, and paste this over
+- [ ] **Search for this line — one hit:**
+
+  ```text
+  foreach (object entry in _log)
+  ```
+
+  **Select from that line down to and including `lines.Add($"{entry}");`, and paste this over it.** The `}` under it stays
 
   ```csharp
-      foreach (ILogEntry entry in log)
-      {
-          AnsiConsole.MarkupLine($"[{Dim}]  {Markup.Escape(entry.Time)}[/]  "
-              + $"[{Amber}]{Markup.Escape(entry.Kind),-8}[/]  "
-              + $"[{Fg}]{Markup.Escape(entry.Line())}[/]");
-      }
+          foreach (ILogEntry entry in _log)
+          {
+              lines.Add($"{entry.Time}  {entry.Kind,-5}  {entry.Line()}");
   ```
 
-- [ ] **Run it**
+- [ ] 📖 **Highlight `entry.Time`, `entry.Kind` and `entry.Line()`, one at a time:** *"Now the loop can ask. What time was it? What kind of thing is it? What does your line say? Every entry can answer, because every entry made the promise."*
+
+- [ ] **Run the desk: a DJ name, then `r`, `Ray`, `1`. Then `m` and `4800`. Then `l`, then `q`**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet run --project week-06/Lab
   ```
 
   ```
-  Watch log:
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    14:35  MET       -41.5 C, taken by Bhatt
+    00:40  CALL   Dorothy called the desk
+    01:00  METER  transmitter at 4950 watts
+    01:25  CALL   Teodoro called the desk
+    02:05  CALL   Dorothy called the desk
+    02:50  CALL   Bex called the desk
+    03:00  METER  transmitter at 4900 watts
+    03:30  CALL   Dorothy called the desk
+    04:01  CALL   Ray called the desk
+    04:01  METER  transmitter at 4800 watts
   ```
 
-- [ ] 🎯 **Point at the loop, then at the screen:** *"one `MarkupLine`. Two completely different classes went through it — one of them holds a person and a return time, the other holds a temperature — and that loop cannot name either of them"*
-- [ ] 💡 **Give it its name here, where it is a good thing — not in §6, where it runs out:** *"that has a name, and the name is the least interesting part of it. Polymorphism. One loop, different kinds of things, it never asks which is which — and every one of them answered differently. That is the point: it doesn't matter how each one answers, as long as the promise is kept"*
+- [ ] 📖 *"Now it's a log. The calls and the readings are in one list, in the order they happened. Ray's call and my new reading are at the bottom, where they belong."*
+- [ ] 🎯 **Highlight the whole loop:** *"This loop never says PhoneCall, and it never says MeterReading. It asks every entry the same three questions, and each class answers in its own way."*
 
-- [ ] **One more before you close it — the desk is still running. Press `b`, then `Reyes`, and look at the LOG, not the board**
-
-  ```
-  Watch log:
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, back
-    14:35  MET       -41.5 C, taken by Bhatt
-  ```
-
-- [ ] 🎯 **Then the distinction, and keep it clear of the one you just made:** *"that is not a fourth kind of thing, and it is not the loop being clever. That is the same sign-out, answering the same question, differently — because something happened to it. `due 14:45` became `back`, and `DrawLog` has no idea any of that took place"*
-- [ ] 💡 **This collects the `Line()` claim from a few minutes ago** — the sheet said a sign-out knows something nothing else does. **Now they have watched it happen** instead of being told
-- [ ] 💡 **If somebody asks why a line stamped `14:20` says `back`, that is a good question and the answer plants §6** — *"the log records the trip. The board records what is true now. Hold on to that"*
-- [ ] **Press `q`**
-
-- [ ] **Save it.** Silent
+- [ ] **Commit it.** Silent
 
   ```bash
-  git add . && git commit -m "The log takes anything that keeps a promise"
+  git add . && git commit -m "week 6: one log, in order"
   ```
+
+- [ ] **Push it to the starters repo — one block copies the four files there, commits there, and pushes.** Silent; they watch. `main -> main` at the end means it reached GitHub
+
+  ```bash
+  mkdir -p ../dotnet-db-starters/demo/week-06 && cp week-06/Lab/ILogEntry.cs week-06/Lab/PhoneCall.cs week-06/Lab/MeterReading.cs week-06/Lab/DeskLog.cs ../dotnet-db-starters/demo/week-06/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 6 demo: one log, in order" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+- [ ] ⚠️ **An error stops the block where it happened.** If the commit went through and only the push failed, don't run the block again: it stops at *nothing to commit*. Run only the last part, from `git -C ../dotnet-db-starters pull --rebase` on
+- [ ] 📖 *"My four files are in the starters repo now. You copy them into your project, so your desk has a log that works."*
 
 ---
 
-## 4 · The third kind *(slide 7)*
+## Lab C · Task 2 — 17 minutes
 
-- [ ] 📖 *"Right. Somebody dips the generator's day tank every morning and writes the number on a clipboard. That is not a sign-out and it is not a weather reading"*
+- [ ] **Lids up. The lab README, at *Task 2 in full*.** Part 1 copies your files in, and Part 2 is theirs to write
+- [ ] 📖 *"Task 2: first copy my files in. Then finish the promise that Song already made. It needs a Kind and a Cue. The cue is what the DJ reads off the screen when the song comes up. Stop at the stop note after the commit."*
+- [ ] 🎯 **Circulating:** ask *"the interface asks for four things. Which two did Song already have?"* The answer is `Seconds` and `Play()`
+- [ ] ⚠️ **If your push is still going when the block starts,** they start with Part 2. Their task doesn't need your files; the copy can wait a minute
 
-- [ ] **New file, `week-06/Haldane/FuelCheck.cs`.** Paste the whole class
+---
+
+## ☕ Break — 10 minutes
+
+---
+
+## 4 · A new kind of entry
+
+- [ ] 📖 **Say what is missing:** *"The station's tower has lights on top of it, so planes can see it at night. Once a night, somebody looks out of the window and writes down whether the lights are on. That belongs in the log too."*
+
+- [ ] **Open `week-06/Lab/DeskLog.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  foreach (ILogEntry entry in _log)
+  ```
+
+  Highlight the loop, and leave it highlighted
+- [ ] 🎯 **Ask, and wait for an answer:** *"I'm about to add a third kind of thing to the log. What do I have to change in this loop?"*
+
+- [ ] **Make a new file in `week-06/Lab`.** Right-click the `Lab` folder in the Explorer → *New File…* → name it `TowerCheck.cs`. Paste this into it
 
   ```csharp
-  // The generator day tank, dipped and written down.
-  //
-  // Two properties and a sentence. That is the entire cost of a new kind of
-  // thing on this log.
-  public class FuelCheck : ILogEntry
+  // The lights on top of the tower, so planes can see it. Somebody looks
+  // out of the window once a night and writes down whether they are on.
+  public class TowerCheck : ILogEntry
   {
       public string Time { get; }
-      public int Liters { get; }
+      public bool LightsOn { get; }
 
-      public string Kind => "FUEL";
+      public string Kind => "TOWER";
 
-      public FuelCheck(string time, int liters)
+      public TowerCheck(string time, bool lightsOn)
       {
           Time = time;
-          Liters = liters;
+          LightsOn = lightsOn;
       }
 
       public string Line()
       {
-          return $"day tank {Liters} L";
+          return LightsOn ? "tower lights are on" : "TOWER LIGHTS ARE OUT";
       }
   }
   ```
 
-- [ ] **And put one on the log.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`log.Add(fuelRun);`** — one hit. **Select that line** and paste these two over it
+- [ ] 📖 **Highlight `: ILogEntry`:** *"It makes the same promise."* **Then `Time`, `Kind` and `Line`:** *"And here are the three things it promised. If the lights are out, the line is in capitals, so nobody misses it."*
 
-  ```csharp
-  log.Add(new FuelCheck("07:40", 4300));
-  log.Add(fuelRun);
+- [ ] **Back to `DeskLog.cs`. Search for this line — one hit:**
+
+  ```text
+  _log.Add(new PhoneCall("00:40"
   ```
 
-- [ ] 🎯 **Before you run it — ask, and wait:** *"what do I have to change in `DrawLog` to make this print?"*
+  **Replace that line with these two.** The first one is new
+
+  ```csharp
+          _log.Add(new TowerCheck("00:05", true));
+          _log.Add(new PhoneCall("00:40", "Dorothy"));
+  ```
+
+- [ ] 📖 *"Somebody checked the lights at five after midnight, so it goes in first."*
+
+- [ ] **Run the desk: a DJ name, then `l`, then `q`**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet run --project week-06/Lab
   ```
 
   ```
-  Watch log:
-    07:40  FUEL      day tank 4300 L
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    14:35  MET       -41.5 C, taken by Bhatt
+    00:05  TOWER  tower lights are on
+    00:40  CALL   Dorothy called the desk
+    01:00  METER  transmitter at 4950 watts
+    01:25  CALL   Teodoro called the desk
   ```
 
-- [ ] 🎯 **The payoff, and it is the whole reason this thing exists. Scroll to `DrawLog` and highlight the `foreach` loop inside it:** *"nothing. I wrote a new class, I put one on the list, and this loop printed it. I have not touched this loop since the promise landed, and it has never heard of a fuel check"*
-- [ ] 💡 **The number is a callback and it costs one sentence** — *"four thousand three hundred liters, which some of you may remember dividing by eight hundred in week one"*
-- [ ] **Press `q`**
+- [ ] 🎯 **Highlight the loop again:** *"What did I change in this loop? Nothing. I wrote a new class and I added one to the list. The loop printed it, and the loop has never heard of a tower check."*
+- [ ] 📖 **Say why that matters:** *"With two lists, a third kind of thing meant a third list and a third loop. With an interface, it means one new class."*
 
-- [ ] 🎞️ **GO TO SLIDE 7** — *A new kind costs one class*
-
-- [ ] 📖 **Name what it cost:** *"A whole new kind of thing on the log. One new class, one line to put it on there, and nothing that already worked had to change"*
-
-- [ ] **One more, and this time the log grows while they watch.** In `Program.cs`, <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`void AmendABackBy()`** — one hit. Paste this **above** it
-
-  ```csharp
-  void TakeAReading()
-  {
-      Console.Write("  Who took it: ");
-      string name = Console.ReadLine() ?? "";
-      Console.Write("  Reading (C): ");
-      string typed = Console.ReadLine() ?? "";
-
-      CrewMember? who = Find(name.Trim());
-
-      if (who == null)
-      {
-          AnsiConsole.MarkupLine($"[{Amber}]  Nobody on station by that name. Nothing logged.[/]");
-          return;
-      }
-
-      // Week 2's guard, still earning its keep: a reading that isn't a number
-      // is not a reading, and the log is not the place to find that out.
-      if (!double.TryParse(typed.Trim(), out double celsius))
-      {
-          AnsiConsole.MarkupLine($"[{Amber}]  That isn't a temperature. Nothing logged.[/]");
-          return;
-      }
-
-      log.Add(new Reading("15:02", celsius, who));
-      DrawBoard();
-  }
-
-  ```
-
-- [ ] **Wire it to a key.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`case "w":`** — one hit. **Select from that line down to and including the `break;` under it**, and paste this over them
-
-  ```csharp
-          case "w":
-              LookSomebodyUp();
-              break;
-
-          case "m":
-              TakeAReading();
-              break;
-  ```
-
-- [ ] **And the menu.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`[w]ho  [q]uit`** — one hit. Make the line read
-
-  ```csharp
-      Console.Write("[o]ut  [a]mend  [b]ack  [w]ho  [m]et  [q]uit: ");
-  ```
-
-- [ ] **Run it, press `m`, and put `Nakamura` out on the masts with a reading of `-44`**
+- [ ] **Commit it.** Silent
 
   ```bash
-  dotnet run --project week-06/Haldane
+  git add . && git commit -m "week 6: a third kind of entry"
   ```
 
-  ```
-    14:35  MET       -41.5 C, taken by Bhatt
-    15:02  MET       -44.0 C, taken by Nakamura
-  ```
-
-- [ ] 📖 *"Seven entries now, three different classes, one loop, and the console is finally writing down the things that actually happen here"*
-- [ ] **Press `q`**
-
-- [ ] **Save it.** Silent
+- [ ] **Push it to the starters repo — one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  git add . && git commit -m "A fuel check is a log entry too"
+  cp week-06/Lab/TowerCheck.cs week-06/Lab/DeskLog.cs ../dotnet-db-starters/demo/week-06/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 6 demo: a third kind of entry" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
 
-## 5 · A promise is not a parent *(slides 8–10)*
+## Lab D · Tasks 3 and 4 — 33 minutes
 
-**No code in this segment. Two files already on screen do all the work.**
-
-- [ ] 🎞️ **GO TO SLIDE 8** — *A promise is not a parent*
-
-- [ ] 📖 **The question somebody is holding, asked out loud so it gets answered:** *"three classes now say `: ILogEntry` after their name, and that looks an awful lot like saying one thing is a kind of another. It is not, and the difference matters"*
-- [ ] 📖 *"A sign-out is not a kind of log entry. It is a record of a person leaving a building at forty below, and it was that in week three before any of this existed. What changed tonight is that it can now answer three questions. Nothing about what it IS changed at all — look at the file: everything above those two members is exactly what it was this morning"*
-
-- [ ] 🎞️ **GO TO SLIDE 9** — *One parent. As many promises as you like*
-
-- [ ] 📖 **The rule, said plainly and then left alone:** *"C# lets a class have one parent and as many promises as it likes. That is not an arbitrary limit — it is the language saying what a thing IS is one answer, and what it can DO is a list"*
-- [ ] 💡 **If somebody asks about `abstract class` — thirty seconds, and do not open an editor:** *"there is a way to say 'is a kind of' in C#, and it is a real tool with real uses. It is also a much bigger promise: you inherit somebody else's fields and behavior along with it, and you only get one. Interfaces are the small promise, and the small promise is the one you want most of the time"*
-- [ ] 🎯 **The test, and this is the thing to leave them with:** *"when you are staring at two classes wondering whether they belong together, do not ask what they are. Ask what somebody needs them to DO — and if the answer is the same sentence for both, that sentence is your interface"*
-
-- [ ] 🎞️ **GO TO SLIDE 10** — *Four words, three of them yours*
-
-- [ ] 🎯 **Ask for hands first and pitch from what comes back — do not assume either way:** *"who wrote a class last semester that inherited from another one?"* — **and wait**
-- [ ] 📖 **Then the map. This is a retrospective, not a lecture** — *"there are four words people use about this kind of code, and you have built three of them already without anybody saying them out loud"*
-- [ ] 📖 **One beat per line on the slide, and keep them moving** — *"Encapsulation — week four. `Expected` has a setter that refuses a blank, so nothing outside the class can put rubbish in it. You wrote that three weeks ago"* · *"Abstraction — tonight. That loop knows three questions and nothing whatsoever about what it is holding"* · *"Polymorphism — also tonight, and we have already named it. `Line()` doing three different jobs while the loop cannot tell them apart"*
-- [ ] 🎯 **The fourth one is the point, so slow down for it:** *"and inheritance is the one you have not used, in six weeks. That is not an accident. It is a real tool — but you reach for the small promise first, and for a parent only when you have shared behavior to hand down. That is the whole judgment call, and now you have the four words for it"*
-- [ ] 💡 **If somebody asks how abstraction differs from encapsulation, answer it operationally and move on** — *"encapsulation is about what gets IN. Abstraction is about what the caller has to KNOW"* · ⚠️ **do not let this one run**, it is a genuinely muddy distinction and it will eat the segment
-- [ ] ⚠️ **Running long? This is the beat to shorten** — drop the hands question and the abstraction aside and say the four lines straight off the slide. **Nothing later in the night depends on it**
+- [ ] **Lids up. The lab README, at *Task 3 in full*.** Part 1 copies your files in, and Part 2 is theirs to write
+- [ ] 📖 *"Two new kinds of things for the hour. Task 3 is the station ident. That's when the station says its own name on the air. Task 4 is an ad. In both of them, you make the promise, build, and let the errors tell you what's missing. Stop at the stop note after Task 4's commit."*
+- [ ] 🎯 **Circulating at Task 3:** if somebody writes all the members before the first build, ask them to build now and read the errors out loud
+- [ ] 🎯 **Circulating at Task 4:** ask *"what happens when there are zero runs left and the ad plays again?"* The count has to stay at zero
+- [ ] ⚠️ **The commonest build error is `CS1503`.** They turned the line on in `Program.cs` before the class made the promise
 
 ---
 
-## 6 · The board is a question you ask the log *(slides 11–12)*
+## ☕ Break — 10 minutes
 
-- [ ] 📖 *"One thing left, and it has been sitting in this program since the log existed"*
+---
 
-- [ ] **Run it, press `o`, and sign `Moretti` out for a `WALK`, back by `15:30`**
+## 5 · What an interface is not *(slides 3–4)*
+
+**No code in this segment. Two slides.**
+
+- [ ] 🎞️ **GO TO SLIDE 3** — *A promise is not a parent* · *"PhoneCall colon ILogEntry does not say what a phone call is. It says what a phone call can do. It can tell you its time, its kind and its line."*
+- [ ] 📖 **Then the limit:** *"There's another thing you can write after that colon, and that's the name of a class. That class is called a parent, and your class gets all of its code. In C#, a class can have only one parent. It can have as many interfaces as you like."*
+- [ ] 🎯 **How to decide, said slowly:** *"Say you have two classes, and you wonder if they belong in the same list. Don't ask what they are. Ask what the program needs them to do. If the answer is the same for both, that's your interface."*
+- [ ] 📖 **Tie it to their homework:** *"In your project, the registry and your records are going in the same list. A registry is not a kind of record. But both of them can write a line, and that's all the list needs."*
+
+- [ ] 🎯 **Ask for hands, and wait:** *"Who has written a class that inherited from another class?"*
+- [ ] 🎞️ **GO TO SLIDE 4** — *Four words people use* · *"You'll hear these four words in job interviews. You have already done three of them."*
+- [ ] 📖 **Encapsulation:** *"Encapsulation means a class protects its own data. A caller's count has a private set, so nothing outside the class can change it."*
+- [ ] 📖 **Abstraction:** *"Abstraction means the code only knows what it needs to know. The log's loop knows three things about an entry, and nothing else."*
+- [ ] 📖 **Polymorphism:** *"Polymorphism means one line of code does the right thing for several classes. The loop calls Line, and three classes each give their own answer."*
+- [ ] 📖 **Inheritance:** *"Inheritance means a class has a parent and gets its code. We haven't needed that in this course. Interfaces have been enough."*
+- [ ] 💡 **If somebody asks which one to use, thirty seconds and no editor:** *"Start with an interface. Use a parent when several classes really do share the same code."*
+
+---
+
+## 6 · When one kind is different *(slide 5)*
+
+- [ ] **Run the desk: a DJ name, then `l`, then `q`. Read the line under the log**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet run --project week-06/Lab
   ```
 
   ```
-  │ 14:20 │ Reyes     │ DIG OUT │ 14:45    │ OUT    │ 1     │
-  │ 14:57 │ Moretti   │ WALK    │ 15:30    │ OUT    │ 1     │
-  └───────┴───────────┴─────────┴──────────┴────────┴───────┘
-  4 people outside.
-  4 trips logged today.
-
-  Watch log:
-    07:40  FUEL      day tank 4300 L
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    14:35  MET       -41.5 C, taken by Bhatt
+    03:00  METER  transmitter at 4900 watts
+    03:30  CALL   Dorothy called the desk
+  Transmitter: 0 watts at the last reading.
   ```
 
-- [ ] 💥 **Do not point at it yet. Ask:** *"the board says four people are outside. How many sign-outs are on the log?"* — **and wait for somebody to count them**
-- [ ] 🎯 **Then say what happened, and stay flat about it:** *"Moretti is outside. The station's own record of this watch has never heard of her. No error, no warning, and the board looks perfect"*
-- [ ] 📖 **The cause, in one sentence:** *"there are two lists in this program holding the same things, and when I sign somebody out I only remember to tell one of them. I wrote that method three weeks ago and it has been quietly wrong since the moment the log existed"*
-- [ ] **Press `q`**
+- [ ] 📖 *"The last reading was at 3 o'clock, and it was 4900 watts. The line under the log says zero."*
 
-- [ ] 🎞️ **GO TO SLIDE 11** — *Two lists. One of them forgot*
+- [ ] **Open `week-06/Lab/DeskLog.cs`. Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
 
-- [ ] 📖 **And rule out the cheap fix out loud, because somebody is about to suggest it:** *"I could add the missing line. Then next week there is a third place, and a fourth. The board and the log hold the same sign-outs — one of them has to go, and it is not going to be the log"*
+  ```text
+  return 0;
+  ```
 
-- [ ] **So: ask the log.** Go to the end of `Program.cs` (<kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd>) and paste this on the bottom
+  Highlight the method it is in, `LastWatts`, and leave it highlighted
+- [ ] 📖 **Before you change it:** *"LastWatts tells the DJ how much power the transmitter had, the last time somebody looked. Right now it says zero every time. I want it to go through the log and keep the number from the last meter reading."*
+- [ ] **Replace the `return 0;` line with this**
 
   ```csharp
+          int watts = 0;
 
-  // Every sign-out on the log, and nothing else. `is` asks an entry what it
-  // actually turned out to be, and hands it over under that name.
-  List<SignOut> SignOuts()
-  {
-      List<SignOut> found = new List<SignOut>();
-
-      foreach (ILogEntry entry in log)
-      {
-          if (entry is SignOut s)
+          foreach (ILogEntry entry in _log)
           {
-              found.Add(s);
+              watts = entry.Watts;
           }
-      }
 
-      return found;
-  }
+          return watts;
   ```
 
-- [ ] 📖 **The one new piece of syntax tonight, and it is worth thirty seconds:** *"`entry is SignOut s`. It asks the entry what it actually turned out to be, and if the answer is yes it hands it to me under a name I can use — `s` is a `SignOut` from there on, so I can ask it about `IsBack` and the promise never mentioned that"*
-- [ ] 🎯 **And the honest limit, which is the point of the segment:** *"this is what polymorphism cannot do for you. One loop treating everything the same is the whole trick — right up to the moment you need the one kind that is different, and then you have to ask"*
-- [ ] 💡 **Nothing to run yet, and say so** — *"I have written it, and not one line in this program calls it. Watch what it costs to change that"*
+- [ ] 📖 *"Go through every entry. Keep its watts. After the loop, the last one is the one I kept."*
 
-- [ ] **Now point the board at it.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`in outside)`** — the editor says **5**. Open Replace (<kbd>⌥⌘F</kbd> / <kbd>Ctrl+H</kbd>), put **`in SignOuts())`** in the replace box, and **Replace All**
-- [ ] 💡 *"Five places asked the board a question. All five of them now ask the log"*
-- [ ] 💡 **Still nothing new on screen, and that is worth naming** — *"the board asks the log now. But the desk still writes a new sign-out to the old list, so nothing has actually moved yet. One more edit"*
-
-- [ ] **The muster's copy, and the comment above it, which has just stopped being true.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`A copy, because the next loop`** — one hit. **Select from that line down to and including `List<SignOut> muster = new List<SignOut>(outside);`** and paste this over the three
-
-  ```csharp
-      // SignOuts() builds a fresh list every time it is asked, so crossing
-      // names off this one cannot reach the log.
-      List<SignOut> muster = SignOuts();
-  ```
-
-- [ ] 💡 *"That was last week's copy, and it is free now — `SignOuts` builds a fresh list every time you ask, so there is nothing left to protect"*
-- [ ] 💡 **And the other half, because it is what makes `[b]ack` work at all** — *"the list is new every time. The records inside it are not — they are the same objects that are sitting on the log. Crossing a name off this list cannot touch the log. Calling `Back()` on one of these records absolutely does, and that is week five, still true"*
-
-- [ ] **And the one that caused all this.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`outside.Add(new SignOut("14:57"`** — one hit, inside `SignSomebodyOut`. Make it read
-
-  ```csharp
-          log.Add(new SignOut("14:57", who, reason.Trim(), expected.Trim()));
-  ```
-
-- [ ] **Run it, press `o`, sign `Moretti` out for a `WALK` back by `15:30` again**
+- [ ] **Build it**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet build week-06/Lab
   ```
 
   ```
-  │ 14:57 │ Moretti   │ WALK    │ 15:30    │ OUT    │ 1     │
-  └───────┴───────────┴─────────┴──────────┴────────┴───────┘
-  4 people outside.
-  4 trips logged today.
-
-  Watch log:
-    07:40  FUEL      day tank 4300 L
-    09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-    12:00  MET       -39.8 C, taken by Moretti
-    14:20  SIGN OUT  Okonkwo - MET RUN, due 15:00
-    14:20  SIGN OUT  Reyes - DIG OUT, due 14:45
-    14:35  MET       -41.5 C, taken by Bhatt
-    14:57  SIGN OUT  Moretti - WALK, due 15:30
+  week-06/Lab/DeskLog.cs(61,27): error CS1061: 'ILogEntry' does not contain a definition for 'Watts'
   ```
 
-- [ ] 🎯 **Point at both:** *"the board and the log cannot disagree any more — and not because I remembered to update both. There is nothing to remember. There is one list, and the board is just the log, filtered"*
-- [ ] **Press `q`**
+- [ ] 🎯 **Ask, and wait:** *"Why can't I ask an entry for its watts?"*
+- [ ] 📖 **Then the answer:** *"Watts isn't in the interface. A phone call has no watts, and neither does a tower check. Only a meter reading does. So I have to ask first: is this entry a meter reading?"*
 
-- [ ] **Then take the board out.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`SignOut fuelRun`** — one hit. **Select from that line down to and including `log.Add(new Reading("14:35", -41.5, bhatt));`** and paste this over the lot
+- [ ] **Search for this line with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  watts = entry.Watts;
+  ```
+
+  **Replace that line with this**
 
   ```csharp
-  // ── the watch log ──────────────────────────────────────────────────────────
-  // One book. Everything that has happened since the watch started, in the
-  // order it happened — and going outside is only one of the things that
-  // happen here.
-  //
-  // Three different classes are in this list. It holds them because every one
-  // of them keeps ILogEntry's promise, and for no other reason.
-
-  List<ILogEntry> log = new List<ILogEntry>();
-
-  log.Add(new FuelCheck("07:40", 4300));
-  log.Add(new SignOut("09:05", lindqvist, "FUEL", "10:30"));
-  log.Add(new Reading("12:00", -39.8, moretti));
-  log.Add(new SignOut("14:20", okonkwo, "MET RUN", "15:00"));
-  log.Add(new SignOut("14:20", reyes, "DIG OUT", "14:45"));
-  log.Add(new Reading("14:35", -41.5, bhatt));
+              if (entry is MeterReading reading)
+              {
+                  watts = reading.Watts;
+              }
   ```
 
-- [ ] 📖 *"The board is not gone — it is drawn from the log now. What is gone is the second list: not hidden, not renamed, there is no list of who is outside in this program any more"*
+- [ ] 📖 **Highlight `entry is MeterReading reading`:** *"This asks whether the entry is a meter reading. If it is, I get it under a new name, reading. C# knows that reading is a MeterReading, so I can ask for its watts. If it isn't, the if is false and the loop goes on."*
 
-- [ ] **Run it once more, and do exactly the same thing** — `o`, `Moretti`, `WALK`, back by `15:30`
+- [ ] **Run the desk: a DJ name, then `l`. Then `m` and `4800`. Then `l` again, then `q`**
 
   ```bash
-  dotnet run --project week-06/Haldane
+  dotnet run --project week-06/Lab
   ```
 
+  The first time you press `l`:
+
   ```
-  4 people outside.
-  4 trips logged today.
-  ```
-
-- [ ] 🎯 **The same board, the same log, the same numbers — and that is the point:** *"I deleted a list and nothing changed. That is not luck. That is how you find out a thing was dead: you stop reading it, you prove nothing moved, and only then do you take it out"*
-- [ ] **Press `q`**
-
-- [ ] 🎞️ **GO TO SLIDE 12** — *Ask, when one kind is different*
-
-- [ ] 📖 **Point at the slide and say what it is doing:** *"this is how you tell one kind from another when you have to — and here we have to, because the board needs a list of just the sign-outs"*
-- [ ] 💡 **Then the one thing nothing else says — and cut this first if §6 is running long:** *"One of those `if`s is fine. A chain of them — is this one a sign-out, else is it a reading, else is it a fuel check — is the code telling you something: the thing you keep asking about should have been a question on the interface instead"*
-
-- [ ] 📖 **Before you paste, point at the top of the board:** *"look at that temperature. `Outside: -41.5`. I typed that into the program in week one and it has been sitting there ever since — nobody measured it, and it has never once changed. Watch where it comes from now"*
-- [ ] **One more, and it is the closing beat.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`Safe to go out`** — one hit, in `DrawBoard`. **Select from the `AnsiConsole.MarkupLine($"[{Dim}]Outside:[/]…` line down to and including the `[/]");` under it**, and paste this over them
-
-  ```csharp
-      // The headline temperature is not typed into this program any more. It is
-      // the last reading anybody actually took, read straight off the log.
-      double latest = LatestCelsius();
-
-      AnsiConsole.MarkupLine($"[{Dim}]Outside:[/] [{Cold}]{latest:0.0} C[/]   "
-          + $"[{Dim}]Safe to go out:[/] [{Fg}]{Conditions.IsSafeToGoOut(latest, false)}[/]");
+  Transmitter: 4900 watts at the last reading.
   ```
 
-- [ ] 💡 **Two lines, and say what each one does** — *"ask the log for the most recent reading, then hand that number to the same week-one method that has been answering this question all along. `IsSafeToGoOut` does not change at all — it just stops being fed a constant"*
-- [ ] 📖 **Say what it does as it goes in:** *"walk the log, and every time you find a reading, remember it. You finish holding the LAST one, because each reading overwrites the one before. And it starts at minus forty-one point five, so the board still has a number to show if nobody has taken a reading yet"*
-- [ ] **And the method it needs.** End of the file (<kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd>), paste on the bottom
+  The second time:
 
-  ```csharp
-
-  // The last temperature anybody wrote down. Same question, different type.
-  double LatestCelsius()
-  {
-      double latest = -41.5;
-
-      foreach (ILogEntry entry in log)
-      {
-          if (entry is Reading r)
-          {
-              latest = r.Celsius;
-          }
-      }
-
-      return latest;
-  }
+  ```
+    04:01  METER  transmitter at 4800 watts
+  Transmitter: 4800 watts at the last reading.
   ```
 
-- [ ] 💡 **Name the parallel, then point forward** — *"same filter, different type. `SignOuts` asked the log for sign-outs and handed back a list; this one asks it for readings and hands back a single number — `is Reading r` instead of `is SignOut s`. That is the honest way to do it with what you know tonight, and in week nine you will write it in one line"*
+- [ ] 📖 **After the first `l`:** *"4900. That's the 3 o'clock reading."* **After the second:** *"I read the meter again and it said 4800. Now that's the last reading."*
 
-- [ ] 🎯 **Run it, press `m`, and have `Moretti` come back with a reading of `-52.4`.** Predict first — *"what is going to change on this board?"*
+- [ ] 🎞️ **GO TO SLIDE 5** — *When one kind is different* · *"Most of the time, the loop treats every entry the same way. When you need something only one kind has, ask with the word is."*
+- [ ] 📖 **And when not to:** *"If you write is for every class you have, stop. That means the interface is missing something. Add it there, and let each class answer."*
+
+- [ ] **Commit it.** Silent
 
   ```bash
-  dotnet run --project week-06/Haldane
+  git add . && git commit -m "week 6: the last reading on the meter"
   ```
 
-  ```
-  Outside: -52.4 C   Safe to go out: False
-  ```
-
-- [ ] 🎯 **This is the last thing they see tonight, so land it:** *"that line was the first thing this console ever computed. Week one, `IsSafeToGoOut`, and for five weeks it has been reading a number I typed into the program. It has just started reading a number somebody went outside and measured"*
-- [ ] **Press `q`**
-
-- [ ] **Save it, and push.** Silent — two lines, no commentary
+- [ ] **Push it to the starters repo — one block, as in §3.** Silent. `main -> main` at the end means it reached GitHub
 
   ```bash
-  git add . && git commit -m "The board is a question, not a list"
+  cp week-06/Lab/DeskLog.cs ../dotnet-db-starters/demo/week-06/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 6 demo: the last reading on the meter" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
-  ```bash
-  git push -u origin the-promise
-  ```
+- [ ] 🎯 **Define done on their machine:** *"You're done when `dotnet test week-06/Lab.Checks` says five out of five. And when you press a at your desk, six things go on the air in a row."*
 
 ---
 
-## 7 · Hand off *(slide 13)*
+## Lab E · Task 5, then try to break it — 45 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 13** — *Lab: the hour*
-
-- [ ] 📖 *"Your turn, and it is the same idea in a place where it matters more. An hour of radio is not songs. It is songs, and the station ID you are legally required to run, and the ads somebody paid for, and the forecast. Four different kinds of things, one hour, one loop"*
-- [ ] 🎯 **Define done on their machine:** *"you are done when you press `a` at the desk and six things go out over the air in a row — and one of them counts up, one counts down, and the loop that ran them cannot tell you which is which"*
-- [ ] 💡 **Point at Setup step 3 and the window reload** — same as last week, and it is the reason <kbd>F5</kbd> will find this week's project
+- [ ] **Lids up. The lab README, at *Task 5 in full*.** Part 1 copies your file in, and Parts 2 and 3 are theirs to write
+- [ ] 📖 *"Task 5 is in Hour.cs. The hour adds up how long it is, and then it puts everything on the air. Each one is a loop, and neither loop says the word Song. Then spend a few minutes trying to break your own desk. The list of things to try is under Task 5."*
+- [ ] 📖 **For anyone who's finished:** *"If your lab is done, open this week's homework and start it now, while I'm here. Do Part 1 before you leave. Part 1 is where the questions usually come up."*
+- [ ] 🎯 **Circulating:** the bug to look for is an ad that says `3 left` after it aired. They read `Cue` before they called `Play()`
+- [ ] ⚠️ **Stop when the timing table says to, wherever the room is.** Whatever is left finishes at home
 
 ---
 
-## 8 · Wrap *(slide 14)*
+## 7 · Wrap *(slide 6)*
 
-- [ ] 🎞️ **GO TO SLIDE 14** — *Tonight, in one picture*
-
-- [ ] 📖 **Four sentences, and then stop** — *"a class says what a thing is. An interface says what it can answer. One list holds anything that answers, and one loop is all it takes. And when you need the one kind that is different, you ask"*
-- [ ] 🎯 **The forward line, and it is a real promise:** *"the log is one list, in order, and it is the record of this watch. Next time you shut the program down it is gone — and in week eight it stops being gone"*
-- [ ] **Homework: your project repo URL in Canvas, and only that one**
-- [ ] ⚠️ **Say the checks line out loud, because it cost people last week** — *"your project's checks are different every week. Part 1 copies this week's in. Skip it and last week's will happily tell you five out of five before you have written anything"*
+- [ ] 🎞️ **GO TO SLIDE 6** — *Tonight, in one picture* · *"A class says what a thing is. An interface says what a thing can answer. A list of an interface holds every class that made the promise. And when you need the one that's different, you ask with is."*
+- [ ] 🎯 **The forward line:** *"Every night you run checks that somebody else wrote. Next week, you write your own."*
+- [ ] **Homework: one URL in Canvas, your project repo**
+- [ ] 📖 **Say what the homework is** — *"Your project prints a list, and every line is one of your records. This week the list gets a heading, and your registry writes it. You write the interface, and both classes make the promise."*
+- [ ] ⚠️ **Say the branch line out loud** — *"Your homework goes on a branch, and nothing goes straight to main."*
+- [ ] ⚠️ **Say the checks line out loud** — *"Part 1 copies this week's checks into your project. If you skip it, last week's checks say five out of five, and you haven't done anything yet."*

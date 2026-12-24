@@ -1,53 +1,55 @@
 # Week 6 Lab — The Hour 📻
 
-It's 4 AM at **KDXR 88.1, "The Owl."** The rotation is loaded, the switchboard is yours, and in about a minute the station is legally obliged to say its own call letters out loud.
+It's 4 AM at **KDXR 88.1, "The Owl."** An hour of radio is not only songs. It's a song, then the station saying its own name, then an ad that Pham's Bakery paid for, then the weather. Those are four different kinds of things, and they all go out in one hour, in order.
 
-An hour of radio is not songs. It's a song, then the **station ID**, then the **ad** Pham's Bakery paid for, then the **forecast** read over a music bed — and then more songs. Four different kinds of things, one hour, in order, adding up to sixty minutes.
+Your desk has a list for that hour. Right now only one thing on it can say what it is, and the desk says the hour is zero minutes long.
 
-Tonight the desk gets an hour it can actually run. Right now it has one item on it that knows what it is, and a clock that says nothing is scheduled.
+Tonight you fix the songs, add the station ident and the ad, and write the loop that puts all of it on the air.
 
-**Time:** ~50 minutes in class — **target tonight: all five green, and an hour that runs itself.**
+**"The desk" is the program you work on in these labs.** It's what the DJ runs in the terminal during a shift. When a step says *run the desk*, it means run that program. **The hour** is the list of what goes on the air from 4 to 5 AM.
 
-> [!NOTE]
-> **Missed a week?** You're not behind. `Broadcast.cs`, `Rotation.cs`, `Caller.cs` and `Switchboard.cs` all ship **already finished** — including last week's work, so you have a working switchboard whether or not you wrote one. Tonight happens in five other files.
-
-## Setup
-
-Three steps, all from the **one VS Code window you keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
-
-**1. Confirm your coursework window is open.** If VS Code is already showing `dotnet-db-coursework` from last week — done, skip to step 2. Otherwise: **File → Open Folder → `dotnet-db-coursework` → Open.**
+**In class this lab comes in five blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five checks green.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
-> **No `dotnet-db-coursework` folder at all?** Then you're starting from scratch, which is fine — [week 1's setup guide](../../week-01/setup-guide.md) makes it and connects it to GitHub. Do that first; nothing tonight depends on having been here last week.
+> **Missed week 5, or didn't finish the lab?** You're not behind. Tonight's folder comes with everything it needs, including a finished switchboard.
 
-**2. Update your starters clone — from the terminal you already have.** `` Ctrl+` `` (it opens standing at the top of your repo), then:
+## The tasks
+
+**Run the checks after every task, before you start the next one.** Each task turns exactly one more check green, so the number tells you where you are.
+
+**Commit every time a check goes green.** It's three clicks in the Source Control view, and each task gives you the message to paste. Nobody collects this lab. It's practice for the homework, where [your commits are graded](../homework.md#commit-as-you-go).
+
+| # | Check | What to do |
+|---|-------|------------|
+| 1 | `TheDeskStillAnswers` | Copy the week in, and look at the hour. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 2 | `ASongKnowsHowToBeScheduled` | [A song says what it is](../lecture-notes.md#keeping-a-promise), and what the DJ reads. **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `TheIdentIsAnItemToo` | The station ident [makes the same promise](../lecture-notes.md#a-promise-you-already-keep). **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `AndSoIsTheAd` | So does the ad, and [its count goes down](../lecture-notes.md#the-same-method-four-different-jobs). **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `TheHourRunsItself` | [One loop adds up the hour](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise), and one loop puts it on the air. **[Task 5 in full ↓](#task-5-in-full)** |
+
+### Task 1 in full
+
+**Check:** `Check1_TheDeskStillAnswers`
+
+Nothing to write in this one. You copy the week in, commit it, and look at the hour.
+
+#### Part 1: copy the week in
+
+**1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Missing one? [Make the coursework folder](../../week-01/setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../../week-01/setup-guide.md#then-clone-the-starters), then come back.
+
+**2. Get this week from the starters repo.** `` Ctrl+` `` opens the terminal at the top of your repo, which is where every command runs.
 
 ```bash
-cd ../dotnet-db-starters
-git pull
-cd ../dotnet-db-coursework
+git -C ../dotnet-db-starters pull
 ```
 
-One hop sideways into the clone, pull, hop back.
-
-> [!NOTE]
-> **`cd: no such file or directory`?** You haven't cloned it. From the same terminal:
-> ```bash
-> cd ..
-> git clone https://github.com/jgrissom/dotnet-db-starters.git
-> cd dotnet-db-coursework
-> ```
-> Now the two folders sit side by side, and the pull above will work every week after.
-
-**3. Copy this week in — one command, from the same terminal.**
-
-You haven't moved: step 2 left you standing at the top of your repo, which is exactly where this runs.
+**3. Copy this week in — one command, from the same terminal:**
 
 ```bash
 cp -r ../dotnet-db-starters/week-06 .
 ```
 
-The `.` on the end means **right here** — the top of your repo. Nothing to find, nothing to drag. Same line on Mac and Windows.
+The `.` on the end means **right here** — the top of your repo. Same line on Mac and Windows.
 
 > [!CAUTION]
 > **Run it once.** If a `week-06` folder is already there, this replaces what's inside it — **your own work included, without asking**.
@@ -55,92 +57,76 @@ The `.` on the end means **right here** — the top of your repo. Nothing to fin
 <details>
 <summary><b>Command didn't work, or you need a do-over?</b> Your file manager does the same job — and it asks first.</summary>
 
-1. Open `dotnet-db-starters`. It holds nothing but week folders — find **`week-06`**.
+1. Open `dotnet-db-starters`, and find the folder **`week-06`**.
 2. **Copy** it (⌘C / Ctrl+C) — **not a drag**, which *moves* it out of the clone.
 3. Open `dotnet-db-coursework` → **Paste**.
 
 </details>
 
-It appears in your VS Code Explorer immediately — the folder is there and you can open the files:
+It appears in your VS Code Explorer immediately:
 
 ```
 dotnet-db-coursework/      ← your VS Code window, all semester
 ├─ week-01/
 ├─ …
+├─ week-05/
 └─ week-06/                ← the folder you just copied in
-   ├─ Lab/                 ← the hour — tonight's work happens in here
+   ├─ Lab/                 ← the desk — tonight's work happens in here
    └─ Lab.Checks/          ← the lab's checks — read-only, never edit
 ```
 
-> [!TIP]
-> **Reload the window now, before you start.** Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`**.
+**4. Save it with the buttons, before you change anything.** Open the Source Control view. Then:
+
+- Hold the mouse over the word **Changes** and click the **+**. That stages every file.
+- Click in the message box and paste this:
+
+  ```text
+  week 6: starter
+  ```
+
+- Click **✓ Commit**, then **Sync Changes**.
+
+> [!NOTE]
+> **The view is empty, or Sync has nowhere to go?** Your repository from week 1's homework isn't set up — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) does that. **The buttons are the same commands you already know**, so the terminal does the same job whenever they misbehave:
 >
-> VS Code worked out what was in this folder **when you opened it** — and `week-06` wasn't there then. Reloading is how it finds out. It saves you red squiggles on code that's perfectly fine, and a debugger that can't find this week's project.
+> ```bash
+> git add .
+> git commit -m "week 6: starter"
+> ```
+>
+> ```bash
+> git push
+> ```
 
-> [!IMPORTANT]
-> **Two folders, not four — same as the last two weeks.** Your homework lives in your **project repo**, in its own window. [`homework.md`](../homework.md) picks up there, and this lab is the worked example for it.
+**5. Reload the window.** Open the Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>), type `reload`, and choose **`Developer: Reload Window`**.
 
-**Then run the checks** — from the terminal, naming the week:
+VS Code looked for the projects in this folder when you opened it, and `week-06` wasn't here yet. Reloading makes it look again.
+
+**6. Run the checks:**
 
 ```bash
 dotnet test week-06/Lab.Checks
 ```
 
-**1 / 5 passing.** Check 1 is weeks 1–5, shipped finished and still on the air. The other four are tonight.
-
-**Commit that before you change anything** — it's the week exactly as you were handed it, and it makes every later commit obviously *your* work. Source Control view: stage (**+**), paste, **✓ Commit**, **Sync**.
-
-```
-week 6: starter
-```
-
-> [!NOTE]
-> **Nobody grades these commits.** The lab is never collected — this is practice with the safety on. [The homework counts its own](../homework.md#commit-as-you-go), separately.
+**1 / 5.** Check 1 is the first five weeks, which came in finished. The other four are tonight.
 
 > [!CAUTION]
-> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-06/Lab.Checks` and `dotnet run --project week-06/Lab`, with the week in front. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
+> **Every command names its week.** It's `dotnet test week-06/Lab.Checks` and `dotnet run --project week-06/Lab`, with the week in front. Forget the week and you'll get `MSB1003`. Add the week and go again.
 
-## Where tonight's work happens
+> [!NOTE]
+> **In class, stop here.** Part 2 comes after the next part of the demo. Working at home? Carry straight on.
 
-**Eleven files are in there, and seven of them matter tonight** — open the first two before you start.
+#### Part 2: look at the hour
 
-| File | What it is |
-|---|---|
-| `Lab/IScheduleItem.cs` | **The promise**, and it ships written. Three lines of it are the whole week. Read it first — you never edit it. |
-| `Lab/WeatherBed.cs` | **The worked example.** One class that already keeps the promise, all four members, done. Read it before Tasks 2, 3 and 4. Don't change it. |
-| `Lab/Song.cs` | Week 4's, plus two members that ship saying nothing. **Task 2.** |
-| `Lab/StationId.cs` | The legal ID. Keeps no promise yet. **Task 3.** |
-| `Lab/Ad.cs` | A spot somebody paid for. **Task 4.** |
-| `Lab/Hour.cs` | The hour itself — `Rotation`'s shape, holding a promise instead of a class. **Task 5.** |
-| `Lab/Program.cs` | The shift. **You change exactly two characters in it, twice** — Tasks 3 and 4 each tell you which line, and the line says so itself. |
-| `Lab/Broadcast.cs`, `Rotation.cs`, `Caller.cs`, `Switchboard.cs` | Weeks 1–5, finished. Don't touch them; check 1 goes red if you do. |
-
-## The tasks
-
-**Commit every time a check goes green.** Three clicks in the Source Control view, and each task below hands you the message to paste.
-
-| # | Check | What to do |
-|---|-------|------------|
-| 1 | *(check 1 is already green)* | Run the shift and look at the hour. No code. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `ASongKnowsHowToBeScheduled` | Two members on `Song`, and it already has the other two. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheIdentIsAnItemToo` | A class whose whole job is keeping the promise. **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `AndSoIsTheAd` | Same again — and this one counts the other way. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `TheHourRunsItself` | Two loops, and neither knows what a song is. **[Task 5 in full ↓](#task-5-in-full)** |
-
----
-
-### Task 1 in full
-
-Nothing to write. Work a shift and look at it.
+**7. Run the desk:**
 
 ```bash
 dotnet run --project week-06/Lab
 ```
 
-Type a DJ name. The hour draws itself — **leave the shift running**, there is one more key to press in a moment.
+Type your name when it asks `DJ on duty:`. The desk draws the hour:
 
 ```
-── 04:00 - the hour ───────────────────────────────────────────
 ╭─────────┬──────────────────────────────────────────────┬────────╮
 │ KIND    │ CUE                                          │ LENGTH │
 ├─────────┼──────────────────────────────────────────────┼────────┤
@@ -152,40 +138,116 @@ Type a DJ name. The hour draws itself — **leave the shift running**, there is 
 4 items - 0:00 on the clock.
 ```
 
-**Four things on the hour and one of them can tell you what it is.** [A list holds one type](../lecture-notes.md#one-list-holds-one-type-and-that-is-the-problem), and this one holds `IScheduleItem` — so the only things on it are the ones that keep the promise. The three question marks are songs — you can see their lengths, so the desk knows how long they run and nothing else about them.
+The three rows with a question mark are songs. The **CUE** column is what the DJ reads when that row comes up, and a song doesn't have one yet. The weather row is the only one that says what it is.
 
-Two things aren't on that list at all: the **station ID** and **Pham's Bakery's ad**. They exist as files in `Lab/` and the hour will not take them.
+**8. Type `a`.** That's supposed to put the hour on the air. Nothing goes out. Then type `q` to end the shift.
 
-Now press `a` — *put the hour on air*:
+**9. Open `week-06/Lab/IScheduleItem.cs` and read it.** It isn't a class. It's an **interface**: a list of [what a thing has to be able to answer](../lecture-notes.md#an-interface-is-a-promise) before it can go in the hour. It asks for four things: `Kind`, `Cue`, `Seconds` and `Play()`.
 
-```
-[r]equest  [h]our  [a]ir  [c] switchboard  [q]uit: a
-```
+**10. Open `week-06/Lab/WeatherBed.cs` and find all four of them.** Then look at the first line of the class, `public class WeatherBed : IScheduleItem`. The colon is where the class promises to have them. This class came in finished, so you can use it as an example all night.
 
-Nothing happens. Nothing goes out. **Now press `q`.**
+**That's all of Task 1. Don't write any code yet.** This table is for reference: it shows which files the later tasks use.
 
-**Open `Lab/IScheduleItem.cs` and read it before you go any further.** It ships written, it is three questions long, and [it is the only reason any of tonight works](../lecture-notes.md#an-interface-is-a-promise). Then open `Lab/WeatherBed.cs`, which is the one class in the folder that already answers all three — [that is why it is the only row on the hour that says anything](../lecture-notes.md#keeping-a-promise).
+| File | When you use it |
+|---|---|
+| `week-06/Lab/Song.cs` | **Task 2.** One song. It already makes the promise, and two of its answers are blank |
+| `week-06/Lab/StationId.cs` | **Task 3.** The station saying its own name |
+| `week-06/Lab/Ad.cs` | **Task 4.** An ad somebody paid for |
+| `week-06/Lab/Hour.cs` | **Task 5.** The class that holds the hour. `Add`, `Count` and `All` come finished |
+| `week-06/Lab/Program.cs` | **Tasks 3 and 4 turn on one line each.** Change nothing else in it |
+| `week-06/Lab/IScheduleItem.cs`, `week-06/Lab/WeatherBed.cs` | **Read them, never edit them.** They're finished |
+| `week-06/Lab/DeskLog.cs`, `PhoneCall.cs`, `MeterReading.cs` | **Never edit them.** Your instructor finishes them during the demo, and Tasks 2, 3 and 5 each start by copying in the new versions |
+| `week-06/Lab/Broadcast.cs`, `Rotation.cs`, `Caller.cs`, `Switchboard.cs` | **Never edit them.** They're finished |
+| `week-06/Lab.Checks/` | **Never edit it.** You run it at the end of every task |
 
----
+> [!NOTE]
+> **In class, stop here.** Task 2 comes after the next part of the demo. Working at home? Carry straight on.
 
 ### Task 2 in full
 
 **Check:** `Check2_ASongKnowsHowToBeScheduled`
 
-Open `Lab/Song.cs`. Everything in it is week 4's, except the last two members, which ship like this:
+This task has two parts. First you copy in the files your instructor just finished. Then you make a song say what it is.
 
-- **`Kind` — rewrite it.** It says `"?"`. It should say what a song is, in one word, for the KIND column. Every kind of item on the hour needs its own word — [that column is how the DJ tells them apart at four in the morning](../lecture-notes.md#one-list-one-loop).
-- **`Cue` — rewrite it.** It says `"(nothing to cue)"`. It is what the DJ reads off the screen when the item comes up, so for a song it has to name **the track and who it is by**. The wording and the punctuation between them are yours; the two facts aren't. Read them off `Title` and `Artist` — [the properties, not the fields behind them, and it is still week 4's reason](../../week-04/lecture-notes.md#private-set--the-one-to-slow-down-on).
+#### Part 1: copy in your instructor's files
 
-> [!IMPORTANT]
-> **Look at what `Song` does NOT have to do.** `IScheduleItem` asks for four things and two of them have been in this file since week 4 — a `Seconds`, and a `Play()` that takes nothing and returns nothing. [A class that could already answer owes you nothing for it](../lecture-notes.md#keeping-a-promise). That is why `: IScheduleItem` ships already on the class: it was half true before you got here.
+**1. Get the newest files from the starters repo:**
 
-> [!TIP]
-> **`Lab/WeatherBed.cs` is the shape, done once.** Four members, one class, no surprises. Read it, then come back — don't copy it, because a weather bed and a song answer completely different things.
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's four files into your lab:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-06/ILogEntry.cs week-06/Lab/
+cp ../dotnet-db-starters/demo/week-06/PhoneCall.cs week-06/Lab/
+cp ../dotnet-db-starters/demo/week-06/MeterReading.cs week-06/Lab/
+cp ../dotnet-db-starters/demo/week-06/DeskLog.cs week-06/Lab/
+```
+
+> [!NOTE]
+> **Working at home? Copy one more file:**
 >
-> **Still stuck? Write what you can, then run the checks and *read* check 2.** It goes through the promise one member at a time and names the one that isn't answering yet — `Seconds` and `Play()` included, if they ever stop answering. **It says something different depending on how far you've got**, so run it again after each change.
+> ```bash
+> cp ../dotnet-db-starters/demo/week-06/TowerCheck.cs week-06/Lab/
+> ```
+>
+> Your instructor writes this one later in the class, and the finished `DeskLog.cs` uses it.
 
-**Run the shift.** Type a DJ name, look at the hour, then `q`:
+**3. Rebuild the desk so it uses the new files:**
+
+```bash
+dotnet build week-06/Lab --no-incremental
+```
+
+**4. Run the desk.** Type your name, then `l` for the log, then `q`:
+
+```bash
+dotnet run --project week-06/Lab
+```
+
+```
+  00:40  CALL   Dorothy called the desk
+  01:00  METER  transmitter at 4950 watts
+  01:25  CALL   Teodoro called the desk
+  02:05  CALL   Dorothy called the desk
+```
+
+The log is what happened on the desk tonight. The calls and the meter readings are in one list now, in order. *(Working at home, your copy is the finished one, so the first line is a check of the tower lights.)*
+
+#### Part 2: a song says what it is
+
+**5. Open `week-06/Lab/Song.cs` and find the comment `TODO — Task 2`.** Two lines are under it:
+
+```csharp
+    public string Kind => "?";
+
+    public string Cue => "(nothing to cue)";
+```
+
+**6. Change `Kind` so it says what a song is, in one word.** Use `SONG`.
+
+**7. Change `Cue` so it gives the title and the artist.** Use a `$"..."` string with `Title` and `Artist` in it.
+
+⚠️ **Change only those two lines.** The interface asks for four things, and `Song` already has the other two. `Seconds` and `Play()` have been in this file since week 4.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+`week-06/Lab/WeatherBed.cs` has the same two lines with its own answers. Here they are for a song:
+
+```csharp
+public string Kind => "SONG";
+
+public string Cue => $"{Title} - {Artist}";
+```
+
+</details>
+
+[The notes explain what a class has to do once it makes the promise](../lecture-notes.md#keeping-a-promise).
+
+**8. Save the file, then run the desk.** Type your name, then `q`:
 
 ```bash
 dotnet run --project week-06/Lab
@@ -200,71 +262,126 @@ dotnet run --project week-06/Lab
 4 items - 0:00 on the clock.
 ```
 
+**Three rows changed, and you didn't touch the loop that draws them.** That loop is in `Program.cs`, and it never mentions a song.
 
 > [!NOTE]
-> **Yours may not read exactly like that, and that is fine.** From here the `Kind` and `Cue` wording is yours to choose, so the blocks in this lab show *one* way of saying it — the one the answer key happens to use. **No check compares your wording to it.** What the checks ask is that the words are there at all, that no two kinds use the same one, and that the cue carries the facts the desk needs. If your rows say something different and the count still goes up, you are right and the block is just a different DJ.
+> **Your words can be different from these.** The checks want a title and an artist in a song's cue. They don't compare your wording to this page.
 
-**Three rows lit up and you did not touch the code that draws them.** That loop is in `Program.cs`, it has never heard of a song, and it did not change.
-
-**Then the checks:**
+**9. Run the checks:**
 
 ```bash
 dotnet test week-06/Lab.Checks
 ```
 
-**2 / 5.**
+**2 / 5.** Checks 1 and 2 are green.
 
-**Green? Commit it:**
+**10. Commit it**, with the same three clicks as in Task 1:
 
-```
+```text
 week 6 lab: a song knows how to be scheduled
 ```
 
----
+> [!NOTE]
+> **In class, stop here.** Task 3 comes after the next part of the demo. Finished early? Open `week-06/Lab/PhoneCall.cs` and `week-06/Lab/MeterReading.cs`, and find the three things [`ILogEntry` asks for](../lecture-notes.md#one-list-one-loop) in each one. Working at home? Carry straight on.
 
 ### Task 3 in full
 
 **Check:** `Check3_TheIdentIsAnItemToo`
 
-At the top of every hour, this station has to say its own call letters out loud. That takes twelve seconds and it is not a song — so it is a class of its own, and its entire job is to keep the promise.
+At the top of every hour, the station has to say its own name on the air. That's called the **station ident**. It takes twelve seconds, and it isn't a song. So it's a class of its own.
 
-Open `Lab/StationId.cs`. `Words` and the constructor ship; the rest is this:
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's two files into your lab:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-06/TowerCheck.cs week-06/Lab/
+cp ../dotnet-db-starters/demo/week-06/DeskLog.cs week-06/Lab/
+```
+
+**3. Rebuild the desk so it uses the new files:**
+
+```bash
+dotnet build week-06/Lab --no-incremental
+```
+
+(Working at home, you copied these at Task 2. Copying them again changes nothing.)
+
+**4. Run the desk.** Type your name, then `l`, then `q`:
+
+```bash
+dotnet run --project week-06/Lab
+```
+
+```
+  00:05  TOWER  tower lights are on
+  00:40  CALL   Dorothy called the desk
+  01:00  METER  transmitter at 4950 watts
+```
+
+**5. Open `week-06/Lab/TowerCheck.cs` and read it.** It's a new kind of thing for the log. You're about to write a new kind of thing for the hour, the same way.
+
+#### Part 2: write the ident
+
+**6. Open `week-06/Lab/StationId.cs`. Make the promise.** Put `: IScheduleItem` after the class name:
 
 ```csharp
 public class StationId : IScheduleItem
+```
+
+**7. Build it now, before you write anything else:**
+
+```bash
+dotnet build week-06/Lab
+```
+
+```
+error CS0535: 'StationId' does not implement interface member 'IScheduleItem.Kind'
+error CS0535: 'StationId' does not implement interface member 'IScheduleItem.Cue'
+error CS0535: 'StationId' does not implement interface member 'IScheduleItem.Seconds'
+error CS0535: 'StationId' does not implement interface member 'IScheduleItem.Play()'
+```
+
+**Those four errors are your to-do list.** Each one names something the class promised and doesn't have yet.
+
+**8. Write the four of them**, inside the class, where the `TODO — Task 3` comment is:
+
+- **`Kind`** is one word: `IDENT`. It has to be different from a song's.
+- **`Cue`** is what the DJ says. The class already has that in `Words`, so `Cue` hands back `Words`.
+- **`Seconds`** is always `12`.
+- **`Play()`** counts how many times the ident has been on the air. It needs a number to count with. Make a property called `TimesAired` with `{ get; private set; }`, and have `Play()` add one to it. It's the same pair as `PlaysTonight` and `Play()` in `Song.cs`.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public int TimesAired { get; private set; }
+
+public string Kind => "IDENT";
+
+public string Cue => Words;
+
+public int Seconds => 12;
+
+public void Play()
 {
-    public string Words { get; }
-
-    // Readable anywhere, moved by Play() and nothing else. Last week's shape.
-    public int TimesAired { get; private set; }
-
-    public string Kind => "IDENT";
-
-    public string Cue => Words;
-
-    public int Seconds => 12;
-
-    public StationId(string words)
-    {
-        Words = words;
-    }
-
-    public void Play()
-    {
-        TimesAired++;
-    }
+    TimesAired++;
 }
 ```
 
-Three things in there are worth a second before you move on:
+</details>
 
-- **`: IScheduleItem` after the class name is the promise being made.** [Build the project the moment you have typed it and before you write a member](../lecture-notes.md#keeping-a-promise) — the compiler answers with one `CS0535` per thing you still owe, which is the most useful to-do list you will get tonight.
-- **`Seconds => 12` is worked out, not stored.** Nothing is handed in for it and nothing needs to be. [The hour never asks where the number came from](../lecture-notes.md#a-new-kind-costs-one-class) — same shape as `Length` in week 4.
-- **`Cue => Words` is one fact under two names.** [The ident already knew what it says](../lecture-notes.md#a-promise-you-already-keep); the property just points at it.
+[The notes explain why `Cue => Words` is enough](../lecture-notes.md#a-promise-you-already-keep).
 
-**Then turn it on.** In `Lab/Program.cs`, find the line that starts `// hour.Add(new StationId` and take the `//` off the front. That is the only edit you make to that file in this task.
+**9. Turn it on.** Open `week-06/Lab/Program.cs` and find the line that starts `// hour.Add(new StationId`. Delete the `//` and the space after it. Now the hour has an ident in it.
 
-**Run the shift** — type a DJ name, look at the hour, then `q`:
+**10. Save both files, then run the desk.** Type your name, then `q`:
 
 ```bash
 dotnet run --project week-06/Lab
@@ -280,50 +397,75 @@ dotnet run --project week-06/Lab
 5 items - 0:00 on the clock.
 ```
 
-**A fifth row, at the top, and again nothing that draws the hour changed.**
+**There's a new row at the top, and the loop that draws the rows didn't change.**
 
-**Then the checks:**
+**11. Run the checks:**
 
 ```bash
 dotnet test week-06/Lab.Checks
 ```
 
-**3 / 5.**
+**3 / 5.** Checks 1, 2 and 3 are green.
 
-**Green? Commit it:**
+**12. Commit it:**
 
-```
+```text
 week 6 lab: the ident is an item too
 ```
-
----
 
 ### Task 4 in full
 
 **Check:** `Check4_AndSoIsTheAd`
 
-Pham's Bakery bought **three runs** tonight. Somebody paid for those, so the desk has to know how many are left.
+Pham's Bakery paid for **three** ads tonight. Every time the ad goes on the air, there's one fewer left.
 
-Open `Lab/Ad.cs`. `Sponsor`, `Copy`, `Remaining` and the constructor ship. **Everything else is yours, and it is the same two steps as the ident: keep the promise — `: IScheduleItem` after the class name — then write the four members below.**
+**1. Open `week-06/Lab/Ad.cs`. Make the promise**, the same way as in Task 3: put `: IScheduleItem` after the class name.
 
-What each one has to be:
+**2. Build it, and read the to-do list:**
 
-- **`Kind`** — one word, and **not one another kind is already using**. There are four sorts of things on this hour and four words in that column.
-- **`Cue`** — two things it must carry, and the wording around them is yours. It has to name the **sponsor**, because an ad the DJ can't attribute is an ad the station runs again for free. And it has to show **how many runs are left on the buy** — that is what the desk prints the moment the spot airs, and it is the only thing on the screen that says an airing actually happened.
-- **`Seconds`** — a spot is **thirty seconds**. It has been thirty seconds since radio began, and nothing is handed in for it.
-- **`Play()`** — this is the one that counts the other way. Every airing spends one run off the buy. ⚠️ **It never goes below zero:** a negative count would mean the station aired more spots than the sponsor bought, so the method asks before it spends.
+```bash
+dotnet build week-06/Lab
+```
 
-> [!TIP]
-> **Task 3 is the template and this should be quicker.** That is the actual lesson of the week showing up in your own hands — [the first kind of thing is not cheaper this way; the third one is](../lecture-notes.md#a-new-kind-costs-one-class).
->
-> **Still stuck? Write what you can, then run the checks and *read* check 4.** It takes the four members the promise asks for in turn, then the rule that is easiest to miss — that a buy never goes below zero. **It says something different depending on how far you've got**, so run it again after each change.
+It's the same four errors, for `Ad` this time.
 
-> [!IMPORTANT]
-> **Four classes now have a method called `Play()` and all four do something different** — one counts up, one counts down, one sets a flag, one is a song. [The loop that calls it never finds out which is which](../lecture-notes.md#the-same-method-four-different-jobs), and that is the whole point rather than an accident.
+**3. Write the four of them**, inside the class, where the `TODO — Task 4` comment is:
 
-**Then turn it on**, same as last time: in `Lab/Program.cs`, take the `//` off the line that starts `// hour.Add(new Ad`.
+- **`Kind`** is one word that no other kind uses: `AD`.
+- **`Cue`** has to give the sponsor's name, and how many are left. The class has `Sponsor`, `Copy` (the words of the ad) and `Remaining`.
+- **`Seconds`** is always `30`.
+- **`Play()`** takes one off `Remaining`.
 
-**Run the shift** — type a DJ name, look at the hour, then `q`:
+⚠️ **`Remaining` never goes below zero.** The bakery paid for three. So `Play()` asks `if (Remaining > 0)` before it takes one off.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+`\"` puts a quotation mark inside a string.
+
+```csharp
+public string Kind => "AD";
+
+public string Cue => $"{Sponsor} - \"{Copy}\" ({Remaining} left)";
+
+public int Seconds => 30;
+
+public void Play()
+{
+    if (Remaining > 0)
+    {
+        Remaining--;
+    }
+}
+```
+
+</details>
+
+[The notes compare the four `Play()` methods](../lecture-notes.md#the-same-method-four-different-jobs).
+
+**4. Turn it on.** In `week-06/Lab/Program.cs`, find the line that starts `// hour.Add(new Ad`, and delete the `//` and the space after it.
+
+**5. Save both files, then run the desk.** Type your name, then `q`:
 
 ```bash
 dotnet run --project week-06/Lab
@@ -340,51 +482,147 @@ dotnet run --project week-06/Lab
 6 items - 0:00 on the clock.
 ```
 
-**Six items, four classes, one loop.** And a clock that still insists nothing is scheduled.
+**Six rows, and four different classes.** The clock still says `0:00`. That's Task 5.
 
-**Then the checks:**
+**6. Run the checks:**
 
 ```bash
 dotnet test week-06/Lab.Checks
 ```
 
-**4 / 5.**
+**4 / 5.** Only check 5 is left.
 
-**Green? Commit it:**
+**7. Commit it:**
 
-```
+```text
 week 6 lab: and so is the ad
 ```
 
----
+> [!NOTE]
+> **In class, stop here.** Task 5 comes after the next part of the demo. Finished early? Try item 1 of [⭐ Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
 
 ### Task 5 in full
 
 **Check:** `Check5_TheHourRunsItself`
 
-Open `Lab/Hour.cs`. It is `Rotation` and `Switchboard` again — a private list, `Add`, `Count`, `All()` — with [one difference, and it is the type in the angle brackets](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise). Those three ship finished. The two at the bottom are yours.
+The hour has everything in it. In this task it adds up how long it is, and then it goes on the air.
 
-**`TotalSeconds`** — the hour has to add up. Walk the items, add up their `Seconds`, hand back the total. It ships saying `0`, which is why the clock has said `0:00` all night. [The shape is the day-total loop from last week's notes](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise), and nothing in it knows what a song is.
+#### Part 1: copy in your instructor's file
 
-**`Run()`** — put the hour on air. This is the one the whole night has been for:
+**1. Get the newest files from the starters repo:**
 
-- **Make a `List<string>` to fill.** It ships handing back an empty one built inside the `return`, and there is nowhere to put a line in that. [Make it, fill it in the loop, hand it back](../lecture-notes.md#making-a-list-to-hand-back) — three steps, always that order.
-- **Walk the items and `Play()` each one** — every kind counts an airing differently and this loop will never find out how.
-- **Add one line per item to your list**, and hand the list back at the end. The shape is the item's `Kind`, then `" - "`, then its `Cue`:
+```bash
+git -C ../dotnet-db-starters pull
+```
 
-  ```
-  SONG - Nightjar - The Lamplighters
-  ```
+**2. Copy your instructor's `DeskLog.cs` over yours:**
 
-- ⚠️ **`Play()` the item *before* you read its `Cue`.** An ad that has just aired has one fewer run left, and the desk should print what actually happened rather than what was about to.
+```bash
+cp ../dotnet-db-starters/demo/week-06/DeskLog.cs week-06/Lab/
+```
 
-> [!NOTE]
-> **Why `Run()` hands back a list of strings instead of printing.** The same reason every week since week 1: [logic goes in a class where a check can call it](../../week-01/lecture-notes.md#where-your-code-has-to-live), and printing stays in `Program.cs`. Check 5 reads those strings.
+**3. Rebuild the desk so it uses the new file:**
 
-> [!TIP]
-> **Stuck on this one? Write what you can, then run the checks and *read* check 5.** It takes the total first, then the lines, then whether every kind actually moved rather than just the song — and it is the one that catches reading a `Cue` before you played the item. **It says something different depending on how far you've got**, so run it again after each change.
+```bash
+dotnet build week-06/Lab --no-incremental
+```
 
-**Run the shift.** DJ name, then `a`, then `h`, then `q`:
+**4. Run the desk.** Type your name, then `l`, then `q`. Read the line under the log:
+
+```bash
+dotnet run --project week-06/Lab
+```
+
+```
+Transmitter: 4900 watts at the last reading.
+```
+
+That number comes from `LastWatts`, at the bottom of `DeskLog.cs`.
+
+#### Part 2: how long is the hour?
+
+**5. Open `week-06/Lab/Hour.cs` and find `public int TotalSeconds => 0;`.** It answers zero every time, so the clock says `0:00`.
+
+**6. Replace that line with a property that has a loop in it.** `=> 0` has no room for a loop, so it becomes `get { ... }`:
+
+- Start with `int total = 0;`.
+- Go through everything in the hour: `foreach (IScheduleItem item in _items)`.
+- Inside the loop, add `item.Seconds` to the total.
+- After the loop, hand the total back.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public int TotalSeconds
+{
+    get
+    {
+        int total = 0;
+
+        foreach (IScheduleItem item in _items)
+        {
+            total += item.Seconds;
+        }
+
+        return total;
+    }
+}
+```
+
+</details>
+
+[The notes have another loop in the same shape](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise).
+
+**7. Save the file, then run the desk.** Type your name, then `q`. Read the line under the table:
+
+```bash
+dotnet run --project week-06/Lab
+```
+
+```
+6 items - 14:57 on the clock.
+```
+
+**That's 14 minutes and 57 seconds of radio.**
+
+#### Part 3: put it on the air
+
+**8. In `week-06/Lab/Hour.cs`, find `public List<string> Run()`.** It hands back an empty list. That's why typing `a` puts nothing on the air. The desk prints one line for each string in the list.
+
+**9. Replace `return new List<string>();` with these steps, in this order:**
+
+- **Make a list to fill:** `List<string> aired = new List<string>();`
+- **Go through everything in the hour**, with the same `foreach` as before. The next two steps go inside the loop.
+- **Play it:** `item.Play();`
+- **Add its line to the list.** The line is the `Kind`, then ` - `, then the `Cue`: `aired.Add($"{item.Kind} - {item.Cue}");`
+- **After the loop, hand the list back:** `return aired;`
+
+⚠️ **Call `Play()` before you read `Cue`.** An ad's cue says how many are left. If you read it first, the desk prints the count from before the ad went out.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public List<string> Run()
+{
+    List<string> aired = new List<string>();
+
+    foreach (IScheduleItem item in _items)
+    {
+        item.Play();
+        aired.Add($"{item.Kind} - {item.Cue}");
+    }
+
+    return aired;
+}
+```
+
+</details>
+
+[The notes explain why the list is made before the loop](../lecture-notes.md#making-a-list-to-hand-back).
+
+**10. Save the file, then run the desk.** Type your name, then `a`, then `q`:
 
 ```bash
 dotnet run --project week-06/Lab
@@ -399,91 +637,74 @@ dotnet run --project week-06/Lab
   ON AIR  SONG - Long Way Round - The Ferrymen
 ```
 
-**Six things went out over the air from one `foreach`.** The ad is down to two, the weather bed says it's been read, and the two songs and the ident each moved a number of their own that you cannot see from here.
+**Six things went on the air, from one loop.** The ad says `2 left`, and the weather says it's been read. Each class did its own `Play()`, and your loop never says which class it's playing.
 
-Press `h` and look at the clock:
-
-```
-6 items - 14:57 on the clock.
-```
-
-**Fourteen minutes and fifty-seven seconds of radio**, added up by a loop that has never heard of a song, an ad, an ident or a forecast.
-
-**Then the checks:**
+**11. Run the checks:**
 
 ```bash
 dotnet test week-06/Lab.Checks
 ```
 
-**5 / 5.**
+**5 / 5.** 🎉
 
-**Then clock out — commit the shift**, the same way you did after Tasks 2, 3 and 4:
+**12. Commit it:**
 
-```
+```text
 week 6 lab: the hour runs itself
 ```
 
-**That's five commits, and you didn't set out to make any of them** — you saved every time you got somewhere solid.
+> [!NOTE]
+> **In class:** if your lab is done, [start the homework](../homework.md#part-1--catch-up-then-branch) while your instructor is in the room. Do Part 1 before you leave. [Now try to break it](#now-try-to-break-it) and [⭐ Done early?](#-done-early) are there if you want more.
 
 ---
 
 ## Now try to break it
 
-The shift is yours. Spend the last few minutes actually attacking it:
+Your hour works. Spend a few minutes trying to break it:
 
 ```bash
 dotnet run --project week-06/Lab
 ```
 
-- Press `a` **four times**. What does Pham's Bakery's ad say on the fifth? Is that right?
-- Take a request as `Dorothy` and pick song **2**. Then press `h`. Where did it go, and how long is the hour now?
-- Take a request and press Enter at the song prompt instead of typing a number.
-- Take a request and type `banana` at the song prompt.
-- Press `a`, then `c`. Dorothy's row says what she asked for — is the play count on that song the real one, or a copy of it?
+- Type `a` four times. What does the ad say the fourth time? Is that what a station should do?
+- Type `r`, call as `Dorothy`, and ask for song **2**. Then type `h`. Where did her song go, and how long is the hour now?
+- Type `r`, then a name, and then only <kbd>Enter</kbd> when it asks for the song.
+- Type `m`, and then a word where the desk wants a number.
+- Type `r` and call as `Ray`. Then type `l`. Where is his call in the log?
 
 > [!TIP]
-> **Found something odd?** That's the best possible outcome and it's worth a minute. Is it a `Play()` that counts in the wrong direction, a `Cue` read before the item aired, or a genuine design question about what an hour *should* do?
+> **Found something odd?** Decide whether it's a mistake in your code, or a question about what the desk *should* do. Both are worth finding.
 
 ## ⭐ Done early?
 
-1. **A `Jingle`.** Six seconds, no counting, and the station has four of them. One class, and the hour takes it without a single other line changing — [which is the only reason any of this is worth doing](../lecture-notes.md#a-new-kind-costs-one-class).
-2. **`Hour.Songs()`.** Hand back just the songs on the hour, so the desk can list what a caller could ask for. [You need `is` for that](../lecture-notes.md#when-one-kind-is-different), and think about what it returns when there are none.
-3. **The hour is over an hour.** Give `Hour` a `bool Overruns` — more than 3600 seconds and the DJ has a problem. No field behind it.
-4. ⭐ **Write your own promise.** A caller can request a song. They cannot request an advert, and they certainly cannot request the weather. So: an interface of your own — call it `IRequestable`, one member, whatever a caller needs to be able to ask for by name — and put it on `Song` and on nothing else. [The syntax is four lines and it is all in the notes.](../lecture-notes.md#an-interface-is-a-promise) **This is the one item on this list that is also your homework**, so it is worth the ten minutes: tonight's lab hands you `IScheduleItem` already written, and this week's homework asks you to write one from scratch.
-5. ⭐ **The one that pays off later:** give `Hour` a `LongestItem()` that hands back the item that runs longest. It returns an `IScheduleItem`, so the caller gets something it can ask three questions and nothing else. In **week 9** that whole loop becomes one line.
+1. **A jingle.** Write a `Jingle` class: six seconds long, with a name. Make it an `IScheduleItem`, and add one to the hour in `Program.cs`. [Nothing else should have to change](../lecture-notes.md#a-new-kind-costs-one-class).
+2. **Your own interface.** A caller can ask for a song. They can't ask for an ad or the weather. Write an interface called `IRequestable` with one member, and put it on `Song` and nothing else. [The notes show how one is written](../lecture-notes.md#an-interface-is-a-promise). The homework has you write one too, so this is good practice.
+3. **Only the songs.** Give `Hour` a `Songs()` that hands back just the songs. [You need `is` for this one](../lecture-notes.md#when-one-kind-is-different).
+4. **Too long.** Give `Hour` a `bool Overruns` that says whether it's longer than 3600 seconds.
+5. **The longest thing in the hour.** Give `Hour` a `LongestItem()`. What should it hand back when the hour is empty? In **week 9** that whole loop becomes one line.
 
 ## 🆘 Stuck?
 
 | What you see | What it means |
 |---|---|
 | `MSB1003: Specify which project` | You're at the top of your repo and didn't name the week. `dotnet test week-06/Lab.Checks`. |
-| `CS0535: '...' does not implement interface member` | **The good one.** You made the promise and haven't kept it yet — there's one line per member you still owe. [It's a to-do list.](../lecture-notes.md#keeping-a-promise) |
-| `CS1503: cannot convert from 'Ad' to 'IScheduleItem'` | You uncommented the line in `Program.cs` before the class kept the promise. Add `: IScheduleItem` after the class name. |
-| `CS0501: 'Ad.Play()' must declare a body` | You copied the interface's `void Play();` into the class. In a class it needs `{ }` — [the semicolon version only belongs in the interface](../lecture-notes.md#an-interface-is-a-promise). |
-| `CS0525: Interfaces cannot contain instance fields` | You edited `IScheduleItem.cs`. Don't — it ships written. |
-| `CS0144: Cannot create an instance of the abstract type or interface` | You wrote `new IScheduleItem(...)`. [There is nothing there to make.](../lecture-notes.md#an-interface-is-a-promise) |
-| `CS0161: not all code paths return a value` | `Run()` or `TotalSeconds` has a road through it that returns nothing — usually a `return` inside the loop instead of after it. |
-| `CS1002` or `CS1525` where `TotalSeconds` is | You put a loop inside `=> 0`. An `=>` property computes one expression and has no room for statements — it becomes `{ get { ... } }`. [The shape is in the notes.](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise) |
-| `CS0246: The type or namespace name 'IScheduleItem' could not be found` | The spelling. Capital `I`, capital `S`, capital `I` — `IScheduleItem`. |
-| The hour still shows `?` for the songs | `Song.Kind` is still the shipped `"?"`. Both members have to change, not just one. [What each one is for.](../lecture-notes.md#keeping-a-promise) |
-| The clock still says `0:00` | `TotalSeconds` is still the shipped `=> 0`. That's Task 5, and [the shape is in the notes](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise). |
-| `a` prints nothing | `Run()` is still handing back an empty list. That's Task 5 too. |
-| The ident or the ad never appears | The `hour.Add(...)` line in `Program.cs` is still commented out. Tasks 3 and 4 each turn one on. |
-| Pham's Bakery says `-1 left` | `Play()` is spending a run it doesn't have. Ask before you spend — [each kind counts its own way](../lecture-notes.md#the-same-method-four-different-jobs), and this is the one that counts down. |
-| The ON AIR line shows the ad's count *before* it aired | You read `Cue` before calling `Play()`. Swap the two lines. |
-| Two kinds of items share a word in the KIND column | Four sorts of things, four words — [that column is what the one loop prints](../lecture-notes.md#one-list-one-loop). The check says which two collided. |
-| `dotnet test` passes but the hour still looks wrong | Run the program, not just the checks. The checks never look at `Program.cs`, and most of tonight is only visible on the hour. |
-| Breakpoints never stop | Command Palette → **`Developer: Reload Window`**, then <kbd>F5</kbd>. `.NET: Restart Language Server` does not fix it. |
-| <kbd>F5</kbd>'s project list has no `week-06` in it | The editor learned which projects exist when you opened the folder, and this week's did not exist yet. **`Developer: Reload Window`.** |
-| Not sure what an interface actually *is* | [An interface is a promise](../lecture-notes.md#an-interface-is-a-promise) — three lines, and none of them is a class. |
-| Not sure why the printing loop never changes | [One list, one loop](../lecture-notes.md#one-list-one-loop). It asks questions instead of naming types. |
-
-> [!NOTE]
-> **Source Control view empty, or Sync has nowhere to go?** Your repo setup from week 1's homework isn't done — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) sets the repo up. **The buttons are only a second view of the commands you already know**, so the terminal does the same job whenever they misbehave:
->
-> ```bash
-> git add .
-> git commit -m "week 6 lab: a song knows how to be scheduled"
-> ```
+| `CS0535: '...' does not implement interface member` | You made the promise, and that member isn't written yet. There's one error for each. [Use it as a to-do list](../lecture-notes.md#keeping-a-promise). |
+| `CS0246: The type or namespace name 'TowerCheck' could not be found` | You have the newer `DeskLog.cs`, and it uses a file you haven't copied. Run Task 3's step 2. |
+| `CS0246: The type or namespace name 'ILogEntry' could not be found` | One of the four files in Task 2's step 2 didn't get copied. Run all four lines again. |
+| `CS1503: ... cannot convert from 'Ad' to 'IScheduleItem'` | You turned the line on in `Program.cs`, and the class hasn't made the promise. Put `: IScheduleItem` after the class name. |
+| `CS0501: 'Ad.Play()' must declare a body` | You copied `void Play();` out of the interface. [In a class it needs braces and code](../lecture-notes.md#an-interface-is-a-promise). |
+| `CS0161: ... not all code paths return a value` | A `return` is inside the loop, and it goes after it. |
+| `CS1525` or `CS1002` near `TotalSeconds` | You put a loop after `=>`. [It has to be `get { ... }`](../lecture-notes.md#a-class-that-holds-a-list-of-a-promise). |
+| The desk doesn't show what your instructor's files should do | The copy landed but the old build is still running. `dotnet build week-06/Lab --no-incremental`, then run it again. |
+| `cp: ... No such file or directory` | The file isn't in your starters clone yet. Run the `git -C ../dotnet-db-starters pull` line again. In class, your instructor may still be pushing it. |
+| The songs still say `?` | `Kind` still says `"?"` in `Song.cs`, or the file isn't saved. |
+| The clock still says `0:00` | `TotalSeconds` still says `=> 0`. That's Task 5, Part 2. |
+| `a` puts nothing on the air | `Run()` still hands back an empty list. That's Task 5, Part 3. |
+| The ident or the ad isn't in the table | Its line in `Program.cs` still has `//` in front of it. |
+| The ad says `-1 left` | `Play()` takes one off without asking first. It needs `if (Remaining > 0)`. |
+| The ad says `3 left` when it goes on the air | You read `Cue` before you called `Play()`. Swap the two lines. |
+| `dotnet test` passes but the hour looks wrong | Run the desk again and read the table. The checks never look at `Program.cs`. |
+| Red squiggles on code you copied in | VS Code hasn't seen the new files yet. **`Developer: Reload Window`.** If `dotnet build week-06/Lab` works, your code is fine. |
+| Not sure why the log needed an interface at all | [One list holds one type](../lecture-notes.md#one-list-holds-one-type-and-that-is-the-problem), and [a list of `object` can't answer anything](../lecture-notes.md#object-holds-anything-and-promises-nothing). |
 
 **Prev:** [Week 5 Lab — The Switchboard](../../week-05/lab/) · **Next:** [Week 6 Homework — Two Kinds of Rows](../homework.md)

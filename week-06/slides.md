@@ -25,73 +25,21 @@ style: |
 
 <!-- _paginate: false -->
 
+
 # Week 6 — One Loop, Four Kinds of Things
+
+**Interfaces: one list that holds several kinds of things**
+
+- why a list of `object` holds everything and says nothing
+- an **interface**: what a thing has to be able to answer
+- a new kind of thing, and the loop doesn't change
+- **your lab:** one loop puts a whole hour on the air
 
 .NET Database Development · Week 6 of 16
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · the log that isn’t a log' -->
-
-## Two lists, two loops
-
-```csharp
-foreach (SignOut s in outside)  { ... }
-foreach (Reading r in readings) { ... }
-```
-
-```
-14:20  SIGN OUT  Okonkwo
-14:20  SIGN OUT  Reyes
-09:05  SIGN OUT  Lindqvist
-12:00  MET       -39.8 C
-```
-
-Every line is true. It is still not a log.
-
----
-
-<!-- _footer: '🖥️ Demo §2 · the log that isn’t a log' -->
-
-## You cannot sort your way out
-
-There is nothing to sort.
-
-They are in **two different lists**, and the second one
-does not start until the first has finished.
-
-Every new kind of thing is:
-
-- another list
-- another loop
-- another place to forget
-
----
-
-<!-- _footer: '🖥️ Demo §3 · one list, and it can tell you nothing' -->
-
-## `object` promises nothing
-
-```csharp
-List<object> log = new List<object>();
-
-foreach (object entry in log)
-{
-    Console.WriteLine(entry);
-}
-```
-
-```
-SignOut
-Reading
-SignOut
-```
-
-It holds anything. You can ask it nothing.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · one list, and it can tell you nothing' -->
+<!-- _footer: '🖥️ Demo §3 · an interface' -->
 
 ## An interface is a promise
 
@@ -104,157 +52,72 @@ public interface ILogEntry
 }
 ```
 
-No bodies. Nothing to `new`.
-
-A list of what a thing must be able to **answer** —
-and nothing about what it **is**.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · one list, and it can tell you nothing' -->
-
-## The compiler writes the to-do list
-
-```
-error CS0535: 'SignOut' does not implement
-  interface member 'ILogEntry.Kind'
-
-error CS0535: 'SignOut' does not implement
-  interface member 'ILogEntry.Line()'
-```
-
-Three were promised. It asks for **two**.
-
-`Time` was already there.
+- no code inside: `Line();` ends in a semicolon
+- you never write `new ILogEntry()`
+- a class makes the promise with a colon: `PhoneCall : ILogEntry`
+- then **the class** writes all three
 
 ---
 
-<!-- _footer: '🖥️ Demo §4 · the third kind' -->
-
-## A new kind costs one class
-
-```csharp
-public class FuelCheck : ILogEntry
-```
-
-```
-07:40  FUEL      day tank 4300 L
-09:05  SIGN OUT  Lindqvist - FUEL, due 10:30
-12:00  MET       -39.8 C, taken by Moretti
-```
-
-The loop that printed that has not been touched
-since the promise landed.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · a promise is not a parent' -->
+<!-- _footer: '🖥️ Demo §5 · what an interface is not' -->
 
 ## A promise is not a parent
 
-`SignOut : ILogEntry` does **not** say
-*a sign-out is a kind of log entry*.
+`PhoneCall : ILogEntry` says what a call **can do**,
+not what it **is**.
 
-It says *a sign-out can answer these three questions*.
+- one **parent** class at most — you get all of its code
+- as many **interfaces** as you like — you get no code
 
-Everything above those two new members is
-exactly what it was this morning.
-
----
-
-<!-- _footer: '🖥️ Demo §5 · a promise is not a parent' -->
-
-## One parent. As many promises as you like.
-
-C# gives a class **one** base class
-and **any number** of interfaces.
-
-That is the language saying:
-
-- what a thing **is** — one answer
-- what it can **do** — a list
+> **Don't ask what two classes are.**
+> **Ask what the program needs them to do.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · a promise is not a parent' -->
+<!-- _footer: '🖥️ Demo §5 · what an interface is not' -->
 
-## Four words, three of them yours
+## Four words people use
 
-**Encapsulation** — week 4. `Expected` refuses a blank.
+**Encapsulation** — a class protects its own data. `private set`
 
-**Abstraction** — tonight. The loop knows three questions.
+**Abstraction** — code knows only what it needs: three members
 
-**Polymorphism** — tonight. `Line()`, three different jobs.
+**Polymorphism** — one call, several answers. `entry.Line()`
 
-**Inheritance** — the one you have not used.
-
----
-
-<!-- _footer: '🖥️ Demo §6 · the board is a question' -->
-
-## Two lists. One of them forgot.
-
-```
-4 people outside.
-
-Watch log:
-  ...
-  14:35  MET  -41.5 C, taken by Bhatt
-```
-
-Moretti is outside.
-The station's record of the watch has never heard of her.
-
-No error. No warning. The board looks perfect.
+**Inheritance** — a class with a parent. We haven't needed it
 
 ---
 
-<!-- _footer: '🖥️ Demo §6 · the board is a question' -->
+<!-- _footer: '🖥️ Demo §6 · when one kind is different' -->
 
-## Ask, when one kind is different
+## When one kind is different
 
 ```csharp
-foreach (ILogEntry entry in log)
+foreach (ILogEntry entry in _log)
 {
-    if (entry is SignOut s)
+    if (entry is MeterReading reading)
     {
-        found.Add(s);
+        watts = reading.Watts;
     }
 }
 ```
 
-One loop treating everything the same is the trick —
-right up to the kind that isn't.
+Only a meter reading has `Watts`. So **ask first**.
+
+Writing `is` for every class? The interface is missing something.
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · hand off' -->
-
-## Lab: the hour
-
-An hour of radio is not songs.
-
-It is a **song**, a **station ID**, an **ad** somebody paid for,
-and the **forecast** — four classes, one list, one loop.
-
-`Song` already keeps half the promise.
-The other three are yours.
-
-**⏱️ 50 minutes · target tonight: 5 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §8 · one picture' -->
+<!-- _footer: '🖥️ Demo §7 · wrap' -->
 
 ## Tonight, in one picture
 
-| | says |
-|---|---|
-| a **class** | what a thing is |
-| an **interface** | what it can answer |
-| `List<IThing>` | anything that answers |
-| `is` | …and when one is different |
+**a class** — what a thing is
 
-The log is the whole record of this watch.
+**an interface** — what a thing can answer
 
-Shut the program down and it is gone. **Week 8.**
+**`List<ILogEntry>`** — holds every class that made the promise
+
+**`is`** — asks for the one that's different
+
+Week 7: you write the checks.
