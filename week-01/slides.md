@@ -58,7 +58,7 @@ You'll meet the first one in **week 3**.
 ## Toolchain check
 
 ```bash
-dotnet --version     # want 10.x
+dotnet --list-sdks   # want a 10. line
 git --version
 git config --global user.name
 ```

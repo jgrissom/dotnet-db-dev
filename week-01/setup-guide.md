@@ -7,16 +7,16 @@
 Open a terminal (**PowerShell** on Windows, **Terminal** on macOS) and run these:
 
 ```bash
-dotnet --version
+dotnet --list-sdks
 git --version
 git config --global user.name
 ```
 
-You want, in order: a version starting with **`10.`**, any git version, and **your own name**. Then open **VS Code** and confirm the **C#** extension by Microsoft is installed.
+You want, in order: a list with a line that starts with **`10.`** in it, any git version, and **your own name**. Then open **VS Code** and confirm the **C#** extension by Microsoft is installed.
 
 | Result | Go to |
 |---|---|
-| `dotnet` missing, or a version below `10.` | [1. The .NET 10 SDK](#1-the-net-10-sdk) |
+| `dotnet` missing, or no line that starts with `10.` | [1. The .NET 10 SDK](#1-the-net-10-sdk) |
 | VS Code not installed | [2. Visual Studio Code](#2-visual-studio-code) |
 | No **C#** extension | [3. The C# extension](#3-the-c-extension) |
 | `git` missing, or `user.name` prints nothing | [4. Git, and telling it who you are](#4-git-and-telling-it-who-you-are) |
@@ -42,17 +42,17 @@ The SDK is the compiler, the runtime, and the `dotnet` command in one download. 
 **✓ Check.** Open a **new** terminal and run:
 
 ```bash
-dotnet --version
+dotnet --list-sdks
 ```
 
-You want something starting with `10.`:
+You want a line that starts with `10.`. The folder at the end is different on Windows:
 
 ```
-10.0.102
+10.0.102 [/usr/local/share/dotnet/sdk]
 ```
 
 > [!NOTE]
-> **Already have .NET 8 or 9 from your last course?** Install 10 anyway — SDKs sit side by side and nothing you wrote before breaks. If `dotnet --version` still reports the old one afterwards, restart the machine.
+> **Already have .NET 8 or 9 from your last course, or a newer one like 11?** Install 10 anyway. This course uses 10, and a newer one doesn't replace it. They sit side by side, and nothing you wrote before breaks. If there's still no `10.` line afterwards, restart the machine.
 
 > [!WARNING]
 > **`command not found` / `'dotnet' is not recognized`?** Nine times in ten the terminal was already open when you installed, and it's still using the old list of programs. **Close it completely and open a new one.** If it still fails after that, restart before trying anything cleverer.
@@ -230,7 +230,8 @@ Plus a compiler, an editor that understands C#, and a private repo on GitHub wai
 
 ## 🆘 If something wouldn't install
 
-- **`dotnet --version` prints an 8.x or 9.x number** — an older SDK from a previous course is being found first. Install 10 anyway; both can coexist. If it still reports the old one, restart.
+- **`dotnet --list-sdks` has no line that starts with `10.`** — you have a different version, older or newer. Install 10 as well; they sit side by side. If the line still isn't there, restart.
+- **A lab stops with "You must install or update .NET to run this application"** — .NET 10 is missing, even if you have a newer one. [Install 10](#1-the-net-10-sdk).
 - **VS Code says "The .NET Core SDK cannot be located"** — VS Code was open during the SDK install. Quit it entirely (not just the window) and reopen.
 - **The C# extension sits on "Downloading"** forever — usually campus wifi. Try again on a different network, or come find me before class.
 - **`git config --global user.name` prints nothing after you set it** — the `--global` flag was mistyped, or you set it in a terminal that has since closed without the command actually running. Run it again and re-check.

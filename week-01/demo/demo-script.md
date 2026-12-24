@@ -92,11 +92,11 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] 🎞️ **GO TO SLIDE 3** — *Toolchain check* · *"Open the setup guide. Run the checks at the top. Read a section only if its check failed."* Leave the slide up for the whole segment
 - [ ] **Lids up. Point the room at [`setup-guide.md`](../setup-guide.md).** Walk the room for this segment and do not present. Everyone is at a different step
 - [ ] ⚠️ **Name the two mix-ups before they cost anyone ten minutes.** VS **Code** is not Visual **Studio**. The **C#** extension is not **C# Dev Kit**
-- [ ] 🎯 **The two failures worth saying once to the whole room:** *"If the terminal says command not found, the terminal was open while you installed. Close it completely and open a new one. If dotnet version says 8 or 9, that is the SDK from your last course. Install 10 as well. They live side by side."*
+- [ ] 🎯 **The two failures worth saying once to the whole room:** *"If the terminal says command not found, the terminal was open while you installed. Close it completely and open a new one. If the list has no line that starts with 10, install .NET 10. Do that even if you have a newer one. They live side by side."*
 - [ ] ⚠️ **`git config --global user.name` is the check most of them fail.** A first C# course rarely sets it up. It is two commands, and the guide has them
 - [ ] ⚠️ **Section 5 of the guide is the one that gets skipped.** It is not an install, so fast finishers stop reading. The lab needs all three things it makes: an empty `dotnet-db-coursework` folder of their own, a clone of `dotnet-db-starters` next to it, and a private `dotnet-db-coursework` repository on GitHub with you added as a collaborator
 - [ ] 📖 **Say why there are two folders:** *"dotnet-db-coursework is yours, and it starts empty. dotnet-db-starters is mine. You copy things out of mine. You never work inside it."*
-- [ ] **✓ CHECKPOINT:** every machine prints a `10.` from `dotnet --version`, prints a name from `git config --global user.name`, and has both folders side by side
+- [ ] **✓ CHECKPOINT:** every machine shows a line that starts with `10.` from `dotnet --list-sdks`, prints a name from `git config --global user.name`, and has both folders side by side
 
 ---
 

@@ -28,7 +28,7 @@ No error, no warning, and no squiggle in the editor. Eight songs at five minutes
 
 By the end of this session, students can:
 
-1. Check a working toolchain — `dotnet --version`, VS Code with the C# extension, git with an identity — and install whatever was missing.
+1. Check a working toolchain — `dotnet --list-sdks`, VS Code with the C# extension, git with an identity — and install whatever was missing.
 2. Say what a project is, what the `.csproj` is for, and where `bin/` and `obj/` come from.
 3. Explain why `43 / 8` is `5`, state that **no error and no warning was issued**, and say what that means about what a compiler checks.
 4. **Say which of their files a test can call, and why logic left in `Program.cs` can be neither tested nor graded.**
@@ -104,8 +104,8 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 |---|---|
 | Someone says *"we did all this last semester"* | Agree: *"You did, and we are not doing it again. Wait for the division."* Then make sure §4 and §5 deliver. |
 | The room has passed the toolchain check and is waiting | Start Lab A early and take the break early. Give the minutes to Lab E. Don't stretch the recap. |
-| `dotnet --version` says "command not found" | The terminal was open during the install. Close it **completely** and open a new one. |
-| Someone has .NET 8 or 9 from their last course | Install 10 as well; they live side by side. If `dotnet --version` still reports the old one, restart the machine. |
+| `dotnet --list-sdks` says "command not found" | The terminal was open during the install. Close it **completely** and open a new one. |
+| Someone has .NET 8, 9 or 11, and no 10 | Install 10 as well; they live side by side. The course needs 10, and a newer one doesn't replace it. If there is still no `10.` line, restart the machine. |
 | A machine is locked down and won't install | They sit with a neighbor tonight. Sort the machine out before week 2. |
 | A student's copy command says it cannot find the files | Your push has not landed, or they have not pulled. They start the task; the copy can wait. |
 | Your push asks you to sign in, on the projector | §0's push test is there to prevent this. Sign in, and carry on. |
