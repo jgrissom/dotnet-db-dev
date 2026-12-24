@@ -1,109 +1,133 @@
 # Week 4 — Lesson Plan
 
-**Topic:** OOP with a reason — `private`, properties, `private set` — and the semester project begins: their own topic, a public repo, and branch → pull request → merge.
+**Topic:** OOP with a reason — `private`, properties, `private set`, and a class that owns its list. Then the semester project begins: a topic they pick, a public repo, and branch → pull request → merge
 **Session length:** 3h 45m
 
-> The night convicts a class the room has been looking at since week 3. Four public fields, on the projector all term, never once questioned — and one typed correction at −39 is all it takes to lose a person's return time without a single warning. Every fix after that is a door closing. Then they get a repo of their own.
+> One question all night: who is allowed to change this? Three lines of ordinary code change something they shouldn't, and each one is the reason for the next thing you write. After the second break the students start a program of their own, and they add to it every week until week 16.
 
 ## 🎯 The payoff moment — the demo's
 
-**A typo that becomes a compile error while they watch.** In §4 the instructor "fixes a misspelled name" — `outside[2].Name = "Okonkow";` — which compiles, runs, and quietly renames *the wrong person*, because index 2 is Lindqvist, not Okonkwo. Nobody in the room notices at first; that's the point.
-
-Then `Name` becomes `{ get; }`, the build is run again, and the line that was fine ninety seconds ago is:
+**The callers change places, and nobody called.** In §2 the desk draws two callers, with the newest on top. The instructor presses one key, and they swap. Press it again and they swap back.
 
 ```
-error CS0200: Property or indexer 'SignOut.Name' cannot be assigned to -- it is read only
+│ Dorothy │ something with strings │
+│ Bex     │ that one again         │
 ```
 
-**Deleting that line is the fix.** Not a code review, not somebody being careful — the program can no longer be built if it rewrites who was outside.
+The list gets made `private`, and **they still swap**, because `All()` returns the real list. One `new` stops it.
 
-⚠️ **This is not "the compiler catches you", which this room has heard.** It's *you decide what the compiler is allowed to let through* — the same tool, pointed by them for the first time.
+**It only works if the instructor stops talking after each run.** Ask *"Nobody called. Why did they move?"* and wait.
 
 ## 🎯 The payoff moment — the lab's
 
-**They press `g` and watch their own rotation get vandalised.** At the end of Task 2 the board finally fills with three songs — and the 03:14 automation glitch reaches straight in:
+**A student presses `g` and watches the desk stop an attack that worked twenty minutes ago.** At the end of Task 2 the glitch wipes a title and sets a song to minus 400 seconds:
 
 ```
-  tried title -> ""   got in - now
+  tried title -> ""   got in - now 
   tried seconds -> -400   got in - now -400
 ```
 
-Track 1 has no name any more. **Nothing crashed, nothing warned, and the board is now lying.**
+At the end of Task 4:
 
-Then Task 3 lands and one line flips to `refused - still Nightjar`. Task 4 flips the next. By Task 5 the glitch bounces off everything it tries.
+```
+  tried title -> ""   refused - still Nightjar
+  tried seconds -> -400   refused - still 227
+```
 
-⚠️ **Circulate at Task 2 and let the vandalism land before anybody fixes it.** The temptation is to rush them to Task 3; the whole lab is better if they sit with a board that just lied to them. **A student who never sees the attack succeed has no idea what they spent the hour defending against.**
+⚠️ **Make sure everybody presses `g` at the end of Task 2.** Somebody who never sees the attack work doesn't know what Tasks 3 and 4 are for.
 
 ## Learning objectives
 
 By the end of this session, students can:
 
-1. Say what a public field costs — that there is nowhere to put a rule — and point at a case where it silently destroyed data.
-2. Write a property with a private backing field, and say what `value` is.
-3. Write a setter that refuses a bad value, and explain why refusing is not the same as crashing.
-4. Use an auto-property, and say what it buys over a public field on the day a rule is needed.
-5. Use `{ get; }` for a fact that is set once, and `{ get; private set; }` for a fact only the class itself may change.
-6. Write a computed property with no backing field, and say why storing it would be a bug.
-7. Build a class that owns a private collection and hands out a **copy**, and say what returning the real list would undo.
-8. Take a feature from branch → commit → push → pull request → merge, and say why the plain merge is the one that leaves a merge commit.
+1. Say what a public field costs: any line can write any value, and there is nowhere to put a rule.
+2. Write a property with a private field behind it, and say what `value` is.
+3. Write a `set` that turns away a bad value and keeps the old one.
+4. Use `{ get; set; }` for a fact with no rule, and say why it's still better than a field.
+5. Use `{ get; }` for a fact that never changes, and `{ get; private set; }` with a method for a fact only the class may change.
+6. Write a property that is worked out and not stored.
+7. Write a class that owns a private list and hands out a **copy**, and say what goes wrong without the copy.
+8. Take work from a branch to a pull request to a merge, and get the merge back onto their own computer.
 
 > [!NOTE]
-> **Objectives 1 and 5 are the week.** Everything else is syntax they can look up. If the night runs short, protect §2's break and §5 — §6's project talk can be compressed to the slides, because the homework repeats all of it in writing.
+> **Objectives 1, 5 and 7 are the week.** If the night runs short, protect §2 and §4, and Lab E. A student who leaves without a repo on GitHub has to do that part alone.
 
 ## Materials
 
-- `slides.md` / `slides.html` — the deck
-- `lecture-notes.md` on your second screen
+- `slides.md` / `slides.html` — the deck, six slides
 - **Demo cue sheet:** [`demo/demo-script.md`](demo/demo-script.md) ([clickable version](https://jgrissom.github.io/dotnet-db-dev/week-04/demo/script.html))
-- **The instructor demo repo**, where week 3 left it — `week-01/` … `week-03/` in it, clean
-- ⚠️ **A browser signed in to GitHub, on the demo repo.** §7 opens a real pull request in front of the room
-- ⚠️ **Delete `week-04/` from the demo repo if you've rehearsed** — `dotnet new` refuses to overwrite
+- ⚠️ **Your `dotnet-db-coursework` where week 3 left it** — `week-01` to `week-03`, everything pushed. §0 checks it, and says how to put it back after a rehearsal
+- ⚠️ **A starters clone you can push to, next to it.** §0 tests a push
+- ⚠️ **A browser signed in to GitHub**, with no `lighthouse-log` left from a rehearsal
+- **A browser tab on the lab README**
+
+## The chunked night, on one station
+
+Each demo segment is followed by the lab task that practices it. **The demo builds a switchboard of callers while the lab builds a rotation of songs** — the same techniques, on different things.
+
+| You write | They write | The technique |
+|---|---|---|
+| `Switchboard`: `Add`, `Count`, `All` | `Rotation`: `Add`, `Count`, `All` | a private list, and a copy for whoever asks |
+| `Caller.Request` | `Song.Title`, `Artist`, `Seconds` | a `set` with a rule in it |
+| `Caller.Dedication` | `Song.Length` | worked out, not stored |
+| `Caller.CallsTonight` and `Calls()` | `Song.PlaysTonight` and `Play()` | `private set`, and the one method that moves it |
+| the `lighthouse-log` repo, a branch, a pull request | their own repo and branch | the homework's Parts 2, 3 and 5 |
+
+- **After §2, §3 and §4 you push your files to `demo/week-04/` in the starters repo.** Tasks 2, 3 and 5 each open with the student pulling and copying them in. Students never edit those files in this lab, so a copy cannot overwrite their work.
+- ⚠️ **Nothing in the lab waits on a push.** Their tasks are in `Rotation.cs` and `Song.cs`. If a push stalls, they start the task and copy your files when they land. With every push copied in, their check count does not move.
+- **Push only what you just ran.** Each push comes right after the segment's last run.
+- **Every lab block ends at an "In class, stop here" note** in the README, except the last one, which ends the lab.
+- **`Caller.cs` and `Switchboard.cs` are for this week only.** Week 5's starter does not depend on them.
 
 ## Timed agenda
 
 | Time | Duration | Segment |
 |------|----------|---------|
-| 0:00 | 12 min | **The class you already write** *(slide 2, demo §1)*. `SignOut` on screen — *"tell me what's wrong with it."* **Nothing is.** Then `week-04/Haldane` by command, **all three files carried forward** and one date edited — last week's desk running, with nothing written tonight. |
-| 0:12 | 23 min | 💥 **A correction, at −39** *(slides 3–4, demo §2)*. The desk gains an `[a]mend` action — one line writing into a public field. Typed `15:15` works; **Enter-only wipes Reyes's return time and nothing complains.** The count still says three. Let it sit. |
-| 0:35 | 10 min | **☕ Break** |
-| 0:45 | 27 min | **A door instead of a hole** *(slides 5–7, demo §3)*. Private field, property, `value`, the `if`. 🎯 **Point at the unchanged caller** — `s.Expected = newTime;` inside `AmendABackBy`, character for character. Re-run with the same keystrokes: the blank never happens. |
-| 1:12 | 22 min | 🎯 **Some things should never change** *(slide 8, demo §4)*. The "helpful typo" that renames Lindqvist. Then `{ get; }`, then `dotnet build` → **CS0200**, and deleting the line is the fix. |
-| 1:34 | 21 min | **Only the station says you came back** *(slide 9, demo §5)*. `IsBack { get; private set; }` and `Back()`. STATUS column, and the count becomes *people not back* rather than *rows*. |
-| 1:55 | 10 min | **☕ Break** |
-| 2:05 | 18 min | **Your own topic** *(slides 10–12, demo §6)*. The private list and the copy. Then the project: their topic, their repo, public. 🎯 **"Each one of my ___ has many ___"**, out loud, with their own ideas. Sell the odd ones. |
-| 2:23 | 15 min | **Branch, pull request, merge** *(slide 13, demo §7)*. Push the branch they didn't know he was on, open a real PR, **read the diff**, plain-merge it, `checkout main` + `pull`. |
-| 2:38 | 5 min | **Lab launch** *(slide 14, demo §8)*. Done is defined on their machine: press `g` and nothing gets through. |
-| 2:43 | 50 min | **Lab: the rotation that fights back** *(slide 14 stays up)*. **In-class target: 5 green, and the glitch bouncing.** Circulate hard at Task 2. |
-| 3:33 | 12 min | **Wrap-up** *(slide 15, demo §9)*. Field · property · `private set`. Project repo URL in Canvas. Week 5 tease: **`static`, and what it costs.** |
+| 0:00 | 5 min | **Welcome** *(slide 1, demo §1)*. The theme slide, read aloud, and how the night works. |
+| 0:05 | 15 min | **Lab A: Task 1** — copy the week in, commit it, and find a rotation with no songs in it. **1 / 5.** |
+| 0:20 | 22 min | 💥 **A list only its own class can change** *(demo §2)*. The callers change places. `private`, then `All()` giving the list away, then a copy. **Push #1.** |
+| 0:42 | 16 min | **Lab B: Task 2** — the rotation keeps its own list. Then press `g`. |
+| 0:58 | 20 min | 💥 **A property that can say no** *(demo §3)*. An early Enter wipes a request. A private field, a `get`, a `set` with a rule. Then a property that isn't stored. **Push #2.** |
+| 1:18 | 10 min | **☕ Break** |
+| 1:28 | 25 min | 🎯 **Lab C: Tasks 3 and 4** — `Title`, `Artist` and `Seconds` turn away bad values, and `Length` tells the truth. |
+| 1:53 | 18 min | 💥 **Facts nobody else can change** *(slide 2, demo §4)*. The wrong person gets renamed. `{ get; }`, then `{ get; private set; }` and one method. **Push #3.** |
+| 2:11 | 12 min | **Lab D: Task 5** — only playing a song moves the play count. **5 / 5.** |
+| 2:23 | 10 min | **☕ Break** |
+| 2:33 | 10 min | **Your own topic** *(slides 3–4, demo §5)*. 🎯 *"Each one of my ___ has many ___"*, out loud, with their ideas. |
+| 2:43 | 24 min | 💥 **A repository, a branch, a pull request** *(slide 5, demo §6)*. All of it done live, on a real repo. After the merge, a file disappears until `git pull`. |
+| 3:07 | 30 min | 🎯 **Lab E: start the homework** — Parts 1, 2 and 3. Everybody leaves with a repo on GitHub and a branch. |
+| 3:37 | 8 min | **Wrap-up** *(slide 6, demo §7)*. Three things, and the two that cost points. |
 
 > [!NOTE]
-> **The table sums to exactly 225 minutes.** If the night runs long, the two places to take it from are named in the objectives: §6 compresses to its slides, and §7 can drop the diff-reading beat. **Do not take it from the lab.**
+> **The table sums to exactly 225 minutes: 107 at the front of the room in seven segments, 98 of lab in five blocks, and two breaks.** If the night runs long, take it from §3's last part, *A property that isn't stored*, because Task 4 explains it again. **Do not take it from Lab E.**
 
 ## Instructor notes
 
-- 🎯 **§1's question has to be asked without irony.** *"Tell me what's wrong with this class"* — and the honest answer is *nothing*. If somebody says *"the fields should be private"*, ask **why**, and let them try to finish it. Most rooms cannot, because it has always been a rule rather than a reason. **That failure to finish the sentence is the whole setup for the next twenty minutes.**
-- ⚠️ **Do not fix the break in §2 the moment it lands.** The blank `EXPECTED` cell wants to sit on screen while you talk. The consequence is the line that matters: *"the board is perfectly happy, and it has thrown away the only fact that says Reyes is late."*
-- ⚠️ **§4's typo must be typed as a helpful thing, not as a demo.** *"While I'm in here, I noticed a typo in Okonkwo's name."* The room has to believe you mean it. Then the reveal is double: it's misspelled **and** it's the wrong row.
-- 🎯 **Slow down on `private set` in §5.** It is the one shape in the night that does something a field cannot do at all, and it is the sentence the wrap repeats. *"There is no line you can write, anywhere in this program, that claims somebody came back who didn't."*
-- ⚠️ **"Shouldn't it throw?" will be asked in §3, and it is a good question.** The complete week-4 answer is *"sometimes, and choosing is a real design decision — it's week 13's whole subject."* Say it and move on; a five-minute detour into exceptions costs §4.
-- ⚠️ **`static` will be asked about again and it is week 5's.** `Rotation` and `Registry` are both instance classes this week precisely so that next week has something to contrast with. Don't pre-empt it.
-- **§6 is the only segment where the room talks more than you do.** Take two or three topics out loud and pressure-test each one against *"has many."* A topic that can't finish the sentence is cheaper to kill tonight than in week 12.
-- ⚠️ **Sell the weird topics, and mean it.** The instinct in a vocational room is to pick something employer-shaped. Say plainly that the best project in the room will be the strangest one, and that nobody enjoys presenting a list of products in week 16.
-- ⚠️ **§7 opens a real pull request on the projector.** Rehearse the GitHub half — the branch push URL, the Compare & pull request banner, the merge button. **The failure mode is fumbling in the browser**, which reads as the workflow being fiddly when it isn't.
-- **Say the squash-merge trap exactly once**, in §7, and put it in the homework in writing. It costs 2 points for work they actually did, and it's the single most likely silent deduction of the week.
-- **The lab's Task 2 is where the demo's break happens to them.** Circulate then, not at the end.
+- 🎯 **§2 depends on silence.** The callers change places twice, once with a public list and once with a private one. Let the room see it before you say anything.
+- ⚠️ **Your rotation stays empty all night.** Filling it is Task 2, and it's theirs. Say so once, in Lab A, so nobody thinks your screen is broken.
+- ⚠️ **In §3, type a real request first, then the blank.** The room has to see the change work before they see it go wrong.
+- 🎯 **In §3, go back and highlight `caller.Request = request;`.** The line didn't change, and now it runs a rule.
+- ⚠️ **In §4, rename Bex as if you mean it.** Say it's a correction. The room should find the mistake on the screen, not in your voice.
+- **"Shouldn't it crash?" will be asked in §3.** *"Sometimes it should. Choosing between those two is week 13."* Then move on.
+- **`static` may come up.** Week 5 is about it. *"Tonight each switchboard has its own list"* is enough.
+- 🎯 **§5 is the one segment where the room talks more than you do.** Hear as many topics as you have time for. An idea that can't fill in the second blank costs nothing to change tonight, and a lot in week 12.
+- ⚠️ **§6 is real browser work on the projector.** Rehearse it. The part to be slow on is after the merge, when `Registry.cs` is gone from the Explorer. Ask where it went, and wait.
+- ⚠️ **In Lab E, look at three things on every screen:** the program is called `Project`, the folder is not inside `dotnet-db-coursework`, and the repo is *Public*.
+- **No debugger tonight.** It gets its own segment in week 5.
 
 ## What could go wrong
 
 | If | Then |
 |---|---|
-| `dotnet new console -o week-04/Haldane` refuses | You rehearsed and left `week-04/` behind. Delete it; §0 says so. |
-| The §2 break doesn't land because somebody types a time out of habit | Run it again and press Enter yourself, deliberately, narrating the gloves. **The Enter-only run is the beat** — don't leave it to chance a second time. |
-| Somebody says "so just validate it in `Program.cs`" | The best objection of the night. *"You can — and then the next place that sets it has to remember too, and the one after that."* The rule belongs where the data lives, once. |
-| Somebody asks why not make everything `{ get; }` | Then nothing can ever be corrected, including the return time Reyes actually radioed in. **The week is about choosing per fact**, not about locking everything. |
-| A student asks whether properties are slower than fields | Not in any way they will ever measure, and the JIT inlines the trivial ones. Don't spend more than a sentence. |
-| §7's PR flow stalls on GitHub | Have the repo's Pull requests tab already open in a second tab. If it's genuinely down, the branch and the `git log --graph` still tell the story; the homework instructions are written and don't depend on the demo working. |
-| A student's project repo is private | They lose nothing this week — `repoReachable` is about it cloning — but week 15's optional code-review reading needs it public. Fix it in the moment; it's two clicks. |
-| A student names the console project after their topic | The checks can't load it. `Assembly.Load("Project")` needs it called `Project` — the homework says so in a `[!CAUTION]`, and it's the most likely single point of failure this week. **Ask to see one during the lab.** |
-| The lab finishes early | The *Done early?* list is real, and item 4 (a `TotalSeconds` on the rotation) is the one that gets collapsed to one line in week 9. |
-| Somebody breaks their setter into infinite recursion | `set { Title = value; }` instead of `set { _title = value; }` — it hangs, then `StackOverflowException`. It's in the lab's 🆘 table and in the notes, and it is the single most common property bug there is. |
+| Somebody says *"just don't reverse the list"* | *"You could. Then the next person who draws it has to know that too. The class can make it impossible."* |
+| Somebody says *"check for a blank in `Program.cs`"* | *"You could. Then every line that sets a request has to check. In the class, you write it once."* |
+| Somebody asks why not make everything `{ get; }` | Then Dorothy can't change her request. The answer is different for each fact |
+| A student's desk stops with *Stack overflow* | Their `set` writes to the property and not to the private field. It's in the lab's 🆘 table |
+| `CS0102` | The old field is still there next to the new property |
+| A student's copy command says it cannot find the files | Your push has not landed, or they have not pulled. They start the task; the copy can wait |
+| GitHub is slow or down in §6 | Do everything up to `git commit` on your own computer, and show slide 5. The homework has every step in writing |
+| Your first push in §6 is refused | The repository on GitHub wasn't empty. Delete it, and make it again with everything left off |
+| `src refspec main does not match any` in Lab E | Nothing is committed, or their first branch is called `master`. `git branch -M main` renames it |
+| A student's program isn't called `Project` | Rename it now. Close the files, rename the folder and the `.csproj` inside it to `Project`, and run again |
+| A student has no topic | Read them the table in the homework's Part 1. Or ask what they own too many of |
+| The lab is finished early | The homework's Part 1, or the first item under *Done early?* |

@@ -27,188 +27,32 @@ style: |
 
 # Week 4 — OOP With a Reason
 
-.NET Database Development · Week 4 of 16
+**Who is allowed to change this?**
+
+- A list only its own class can change
+- A property that can say no
+- A number everybody can read, and one class can move
+- **Your lab:** the same three, on the songs in the rotation
+- **Your project:** a topic you pick, a repository, and a pull request
 
 ---
 
-<!-- _footer: '🖥️ Demo §1 · the class nobody complained about' -->
+<!-- _footer: '🖥️ Demo §4 · a count that only a call can move' -->
 
-## What's wrong with this class?
+## Which one do I write?
 
-```csharp
-public class SignOut
-{
-    public string Time;
-    public string Name;
-    public string Reason;
-    public string Expected;
-}
-```
+| Who can change it? | Write |
+|---|---|
+| anybody, to any value | `{ get; set; }` |
+| anybody, but not to a bad value | a `set` with an `if` |
+| nobody, once it is made | `{ get; }` |
+| only this class | `{ get; private set; }` |
 
-It has been on that board all term.
+**Never a public field.** It has nowhere to put a rule.
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · the correction' -->
-
-## A correction, at −39
-
-Reyes radios in. She'll be another half hour.
-
-```csharp
-// inside AmendABackBy()
-s.Expected = newTime;
-```
-
-The duty officer is wearing gloves.
-
-They hit Enter a beat early.
-
----
-
-<!-- _footer: '🖥️ Demo §2 · what it costs' -->
-
-## Nothing happened
-
-```
-│ 14:20 │ Reyes     │ DIG OUT │          │
-└───────┴───────────┴─────────┴──────────┘
-3 people outside.
-```
-
-No exception. No warning. No squiggle.
-
-**The board has lost the one fact that says she's late.**
-
----
-
-<!-- _footer: '🖥️ Demo §3 · a hole in the wall' -->
-
-## What a public field is
-
-A hole in the wall of your class.
-
-Anything, anywhere, at any time, can write
-
-anything at all into it —
-
-and there is **nowhere to put rules**.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · a door with somebody at it' -->
-
-## A property is a door
-
-```csharp
-private string _expected = "unknown";
-
-public string Expected
-{
-    get { return _expected; }
-    set
-    {
-        if (!string.IsNullOrWhiteSpace(value))
-        {
-            _expected = value.Trim();
-        }
-    }
-}
-```
-
----
-
-<!-- _footer: '🖥️ Demo §3 · the line outside did not change' -->
-
-## The caller never noticed
-
-```csharp
-// inside AmendABackBy()
-s.Expected = newTime;
-```
-
-**The same line as before.**
-
-Reads like a field. Written like a field.
-
-Now a method runs on the way in.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · some things never change' -->
-
-## Some facts are not editable
-
-```csharp
-public string Name { get; }
-```
-
-No setter at all. Set once, in the constructor.
-
-A sign-out is a record of something that happened.
-
-**You do not get to edit who it was.**
-
----
-
-<!-- _footer: '🖥️ Demo §5 · the record is the authority' -->
-
-## `private set`
-
-```csharp
-public bool IsBack { get; private set; }
-
-public void Back()
-{
-    IsBack = true;
-}
-```
-
-Read it anywhere. Write it **nowhere else**.
-
-There is no line you can write that claims
-
-somebody came back who didn't.
-
----
-
-<!-- _footer: '🖥️ Demo §6 · the class that holds the list' -->
-
-## The list is nobody's business
-
-```csharp
-private readonly List<Lighthouse> _items
-    = new List<Lighthouse>();
-
-public int Count => _items.Count;
-
-public List<Lighthouse> All()
-{
-    return new List<Lighthouse>(_items);  // a COPY
-}
-```
-
-Return `_items` and the `private` meant nothing.
-
----
-
-<!-- _footer: '🖥️ Demo §6 · your own topic' -->
-
-## Your project starts tonight
-
-Your topic. Your records. Your repo — **public**.
-
-Every week from here extends **this same program**:
-
-behavior · interfaces · tests · a file
-
-queries · a database · CRUD · a second table
-
-**Week 16 you present it.**
-
----
-
-<!-- _footer: '🖥️ Demo §6 · the sentence that picks your topic' -->
+<!-- _footer: '🖥️ Demo §5 · your own topic' -->
 
 ## Finish this sentence
 
@@ -220,51 +64,54 @@ Albums have many **tracks**.
 
 Claw machines have many **attempts**.
 
-⚠️ **Can't finish it? Pick another topic — tonight.**
+⚠️ **Can't finish it? Pick another topic tonight.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · branch, pull request, merge' -->
+<!-- _footer: '🖥️ Demo §5 · your own topic' -->
 
-## Nothing goes straight to `main` again
+## One program, all semester
 
-```bash
-git checkout -b the-registry
-git push -u origin the-registry
-```
+**Next:** find one, take one out · interfaces · tests
 
-Then: open the pull request, read your own diff,
+**Then:** a file · questions · a database
 
-and press **Merge pull request**.
+**After that:** a second table · what to do when things go wrong
 
-⚠️ Not *Squash*. Not *Rebase*. The plain one.
+**The last week:** you present it.
 
----
+<br>
 
-<!-- _footer: '🖥️ Demo §8 · hand off' -->
-
-## Lab: the rotation that fights back
-
-Two files. Five checks. **1 / 5 out of the box.**
-
-At 03:14 the automation glitches and starts
-
-writing nonsense into your rotation.
-
-Every task you finish, one more attack bounces.
-
-**⏱️ 50 minutes · target tonight: 1–5 green.**
+Your topic. Your repository. **Public.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §9 · one picture' -->
+<!-- _footer: '🖥️ Demo §6 · a pull request' -->
 
-## Tonight, in one picture
+## How work gets into `main`
 
-**A field** — anything can say anything.
+1. **Branch**, and commit your work there
+2. **Push** the branch
+3. **Open a pull request**, and read what changed
+4. **Merge pull request** (the plain button)
+5. `git checkout main`, then **`git pull`**
 
-**A property** — somebody at the door decides what gets in.
+<br>
 
-**`private set`** — the record is the authority on itself.
+Steps 3 and 4 happen on GitHub. Step 5 brings it back to you.
 
-And a repo of your own, with your name on it.
+---
+
+<!-- _footer: '🖥️ Demo §7 · wrap' -->
+
+## Tonight, three things
+
+**A field** lets anybody write anything.
+
+**A property** lets the class decide.
+
+**New work** goes on a branch, and gets into `main` through a pull request.
+
+<br>
+
+**Homework:** your record, your registry, and your first merge.

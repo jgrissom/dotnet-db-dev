@@ -1,256 +1,237 @@
 # Week 4 — Lecture Notes
 
-## OOP with a reason, and a repo of your own
+## Who is allowed to change this?
 
-Three weeks ago you wrote a class in about forty seconds and nobody made a fuss about it. You've been writing them since your first C# course. Tonight is not about what a class *is*.
+You've been writing classes for a while. This week isn't about what a class is. It's about one question to ask for every fact in one: **who is allowed to change this?**
 
-Tonight is about a decision you have been making without being told it was a decision.
+Until now the answer has been *anybody*, because your classes have had `public` fields. These notes show what that costs, and the four other ways to write it.
 
 ---
 
-## The thing nobody told you
+## What a public field costs
 
-Here is `SignOut` from week 3. It has been on the projector all term:
+Here is a class for one person on the phone at KDXR:
 
 ```csharp
-// Haldane/SignOut.cs — week 3's version
-public class SignOut
+// week-04/Lab/Caller.cs — the first version
+public class Caller
 {
-    public string Time;
     public string Name;
-    public string Reason;
-    public string Expected;
+    public string Request;
 
-    public SignOut(string time, string name, string reason, string expected)
+    public Caller(string name, string request)
     {
-        Time = time;
         Name = name;
-        Reason = reason;
-        Expected = expected;
+        Request = request;
     }
 }
 ```
 
-Nothing is wrong with it. It compiles, it runs, the board draws.
+It compiles, and it works. Dorothy asked for *something with strings*, and the desk shows it.
 
-Now: the station has a correction to make. Reyes radioed in — the vent is worse than it looked, she'll be another half hour. The duty officer types the new time in, and the program stores it:
+Then Dorothy rings back with a new request. This is inside `RingBack()` in `Program.cs`, and `caller` is Dorothy:
 
 ```csharp
-// inside Program.cs, in the AmendABackBy() the desk calls when you press `a`
-Console.Write("  Whose back-by is changing: ");
-string name = Console.ReadLine() ?? "";
-Console.Write("  New back-by: ");
-string newTime = Console.ReadLine() ?? "";
+Console.Write("  What do they want now: ");
+string request = Console.ReadLine() ?? "";
 
-foreach (SignOut s in outside)
-{
-    if (s.Name == name)
-    {
-        s.Expected = newTime;
-        return;
-    }
-}
+caller.Request = request;
 ```
 
-The duty officer, wearing gloves, at −39, hits Enter a beat early. `newTime` is `""`.
+The DJ presses <kbd>Enter</kbd> too early, so `request` is `""`:
 
 ```
-┌───────┬───────────┬─────────┬──────────┐
-│ TIME  │ NAME      │ REASON  │ EXPECTED │
-├───────┼───────────┼─────────┼──────────┤
-│ 09:05 │ Lindqvist │ FUEL    │ 10:30    │
-│ 14:20 │ Reyes     │ DIG OUT │          │
-│ 14:20 │ Okonkwo   │ MET RUN │ 15:00    │
-└───────┴───────────┴─────────┴──────────┘
-3 people outside.
+│ Bex     │ that one again │
+│ Dorothy │                │
 ```
 
-No exception. No warning. No red squiggle. The board still cheerfully reports three people outside — and it has quietly lost the one fact that would have told anybody Reyes is late.
+Dorothy's request is gone. Nothing crashed, and nothing warned anybody.
 
-**That is what a public field is.** It is a hole in the wall of your class. Anything, anywhere in your program, at any time, can write anything at all into it, and there is no place to stand between the outside world and your data.
-
-> [!IMPORTANT]
-> This is the promise from week 1 being collected. You were told that week 4 is where `public` and `private` get a reason. **The reason is not "encapsulation is good practice."** The reason is that a field gives you nowhere to put rules.
+**That is what a public field costs.** Any line in the program can write any value into it. You want to say *a request can't be blank*, and a field has nowhere to put that rule.
 
 ---
 
 ## A property is a field with a doorman
 
-A property looks like a field from the outside and is a pair of methods on the inside.
+A property looks like a field to the rest of the program. Inside, it's two small pieces of code: a `get` that runs when somebody reads it, and a `set` that runs when somebody writes to it. The `set` is where the rule goes.
+
+This is inside `Caller`, in place of `public string Request;`:
 
 ```csharp
-public class SignOut
-{
-    private string _expected = "unknown";      // the field. Private. Nobody's business.
+private string _request = "anything";
 
-    public string Expected                     // the property. Public. The only way in.
+public string Request
+{
+    get { return _request; }
+    set
     {
-        get { return _expected; }
-        set
+        if (!string.IsNullOrWhiteSpace(value))
         {
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                _expected = value.Trim();
-            }
+            _request = value.Trim();
         }
     }
 }
 ```
 
-Three things to notice, and the third is the one that matters:
+Line by line:
 
-1. **`_expected` is the *backing field*.** The underscore isn't syntax — it's just the usual way C# programmers write "this is the private one behind a property." The compiler doesn't care.
-2. **`value` is a keyword.** Inside a `set`, `value` is whatever was on the right of the `=`. You never declare it; it's just there.
-3. **Nothing outside changed.** `s.Expected = newTime;` is the *exact same line* it was before. It reads like a field, it's written like a field — and now a method runs on the way in.
+- **`private string _request`** is where the text is really stored. It's called the **backing field**. `private` means only the code inside this class can use it. The underscore is a habit C# programmers have, so that a reader can see it's the private one. C# doesn't require it.
+- **`get`** hands back what's stored.
+- **`set`** runs every time somebody writes to `Request`.
+- **`value`** is whatever they tried to write. You don't declare it. Inside a `set`, C# gives it to you.
+- **The `if`** is the rule. A blank doesn't get stored, so the old request stays.
 
-Run the same blank correction against that version:
+**The line that writes to it didn't change.** `caller.Request = request;` looks the same as when `Request` was a field, and now it runs your code. That's also true of the constructor: `Request = request;` goes through the `set`, so your rule covers new callers too.
+
+Now the same early <kbd>Enter</kbd> does nothing:
 
 ```
-│ 14:20 │ Reyes     │ DIG OUT │ 14:45    │
+│ Dorothy │ the slow one   │
 ```
 
-The blank never happened. The old value is still there. Nothing crashed, nothing was announced, and the board still knows when Reyes is due.
+> [!WARNING]
+> **The `set` has to write to the private field, never to the property itself.** `set { Request = value; }` calls the same `set` again, which calls it again, until the program stops with a *Stack overflow*. It's the most common mistake with properties.
 
 > [!NOTE]
-> **Refusing is not the same as crashing.** The setter above quietly keeps the old value. That's a design decision, and it's the right one for a duty board — the alternative is a console that throws an exception at the person holding the radio. Throwing *is* sometimes right, and choosing between them is **week 13's** whole subject.
+> **Turning a value away isn't the same as crashing.** This `set` quietly keeps the old value. Sometimes a crash is the better answer, and week 13 is about how to choose.
 
 ### The short form, for when there's no rule
 
-Most properties don't need a rule. Writing eight lines for those would be miserable, so C# has a shorthand:
+Many facts don't need a rule. For those there's a one-line version, called an **auto-property**:
 
 ```csharp
 public string Condition { get; set; } = "unknown";
 ```
 
-That's an **auto-property**. The compiler writes the backing field for you — you never see it and can't name it. It behaves exactly like a public field *today*, and the difference is that on the day you need a rule, you write the rule and **nothing else in your program has to change**. With a field, that day is a day of edits.
+C# makes the private field for you. The `= "unknown"` at the end is optional, and it's the starting value.
+
+**Why not just use a field, then?** Because one day you may need a rule. With a property you add it in one place, and no other line in the program changes. That's why C# programmers use properties for anything `public`, with or without a rule.
 
 ---
 
 ## `private set` — the one to slow down on
 
-Here's the shape that does something a field simply cannot — both of these go **inside your class**, alongside its other members:
+Some facts change, and only the class itself should change them. How many times has Dorothy rung tonight? The number has to go up. It should only go up when she really calls.
+
+Both of these go inside `Caller`:
 
 ```csharp
-public bool IsBack { get; private set; }
+public int CallsTonight { get; private set; }
 
-public void Back()
+public void Calls()
 {
-    IsBack = true;
+    CallsTonight++;
 }
 ```
 
-`public` on the property, `private` on the setter. Read it from anywhere; write it from **nowhere except inside this class**.
+**Everybody can read `CallsTonight`. Only code inside the class can write it.** So the rest of the program can't change the number. It can only call `Calls()`, which adds one.
 
-So the only way anybody comes back from the ice is `Back()`. There is no line you can write, anywhere else in the program, that claims Reyes is safely indoors. Try it and the compiler stops you:
+Try to write it from `Program.cs`, and the program doesn't build:
 
 ```
-error CS0272: The property or indexer 'SignOut.IsBack' cannot be used in this
-context because the set accessor is inaccessible
+error CS0272: The property or indexer 'Caller.CallsTonight' cannot be used in this context because the set accessor is inaccessible
 ```
 
-Same shape, counting instead of flagging — this pair lives inside `Song`, in the lab:
+In the lab, `PlaysTonight` and `Play()` on a song are the same pair.
 
-```csharp
-public int PlaysTonight { get; private set; }
-
-public void Play()
-{
-    PlaysTonight++;
-}
-```
-
-The play count can now only move by a song actually being played. It cannot say something that didn't happen.
-
-> [!IMPORTANT]
-> **This is the sentence to take home.** A public field means *anything can say anything about this record*. `private set` means **the record is the authority on itself**, and everybody else has to ask it to do something rather than reaching in and rewriting history.
+**Always write both halves.** A `private set` with no method to move it stays at its starting value forever.
 
 ### And when it should never change at all
 
-One member, inside the class, in place of the `public string Name;` field it replaces:
+Some facts are settled when the object is made. This goes inside `Caller`, in place of `public string Name;`:
 
 ```csharp
 public string Name { get; }
 ```
 
-No setter of any kind. It can only be assigned in the constructor, and after that it is fixed for the life of the object. A sign-out is a record of something that happened — you don't get to edit *who it was* afterwards.
+There is no `set`. The constructor can fill it in once, and after that nothing can write to it. A line that tries doesn't build:
+
+```
+error CS0200: Property or indexer 'Caller.Name' cannot be assigned to -- it is read only
+```
+
+### Which one do I write?
+
+| Who is allowed to change it? | Write |
+|---|---|
+| anybody, to any value | `{ get; set; }` |
+| anybody, but not to a bad value | a private field, and a `set` with an `if` |
+| nobody, once it's made | `{ get; }` |
+| only this class | `{ get; private set; }`, and a method that changes it |
 
 ---
 
 ## A property that isn't stored anywhere
 
-Properties don't have to have a field behind them. This one goes inside `Song`, next to `Seconds`, and is worked out fresh every time somebody asks:
+A property doesn't need a field behind it. This one goes inside `Song`, next to `Seconds`:
 
 ```csharp
 public string Length => $"{Seconds / 60}:{Seconds % 60:00}";
 ```
 
-227 seconds comes out as `3:47`.
+It's worked out again every time somebody asks. A song of 227 seconds has a length of `3:47`.
 
-- `Seconds / 60` is **whole ÷ whole = whole** — week 1's trap, finally being useful on purpose. 227 / 60 is 3.
+- `Seconds / 60` is a whole number divided by a whole number, so C# drops the remainder. That gives 3.
 - `Seconds % 60` is the remainder, 47.
-- `:00` pads to two digits, so 187 seconds is `3:07` and not `3:7`.
-- `=>` is just a short way of writing `get { return ...; }`. There is no `set`, because there is nothing to set — ask for `Length` twice after changing `Seconds` and you get two different answers, both correct.
+- `:00` makes it two digits, so 187 seconds is `3:07` and not `3:7`.
+- `=>` is a shorter way to write `get { return ...; }`. There's no `set`, because there's nothing to store.
 
-**Storing it would be a bug waiting to happen**: you'd have two facts that have to agree, and one day they wouldn't.
+**Why not store it?** Then there would be two facts that have to match, `Seconds` and `Length`. Every line that changes one would have to remember the other.
 
 ---
 
 ## The class that holds the collection
 
-Last week's log was this:
+A list has the same problem as a field. If it's `public`, any line in the program can change it.
+
+In class, the switchboard's list started out public. To show the newest call first, the desk turned the list around before drawing it. That turned the *real* list around, so the callers changed places every time the desk drew them.
+
+Here is the version that holds. This is the whole file:
 
 ```csharp
-public static class RequestLog
+// week-04/Lab/Switchboard.cs
+public class Switchboard
 {
-    public static List<Call> Tonight = new List<Call>();
-}
-```
+    private readonly List<Caller> _callers = new List<Caller>();
 
-One copy, shared by the whole program, and anybody could reach in and empty it. This week it becomes an object that owns its list:
-
-```csharp
-public class Rotation
-{
-    private readonly List<Song> _songs = new List<Song>();
-
-    public void Add(Song song)
+    public void Add(Caller caller)
     {
-        _songs.Add(song);
+        _callers.Add(caller);
     }
 
-    public int Count => _songs.Count;
+    public int Count => _callers.Count;
 
-    public List<Song> All()
+    public List<Caller> All()
     {
-        return new List<Song>(_songs);      // ← a COPY
+        return new List<Caller>(_callers);
     }
 }
 ```
 
-You make one with `new Rotation()`, and the list inside it is nobody else's business.
+- **The list is `private`.** Only `Add`, `Count` and `All` can touch it.
+- **`Count` asks the list.** Don't keep a separate number next to a list. Then two things have to match, and one day they won't.
+- **`All()` hands out a copy.** `new List<Caller>(_callers)` makes a new list with the same callers in it. Whoever gets it can reorder it or empty it, and the real one stays the same.
 
 > [!WARNING]
-> **`All()` returning a copy is the whole point, and it's the easiest line in the week to get wrong.** Write `return _songs;` and you have handed out the real list. Whoever asked can now empty your rotation, and your `Count` will agree with them — so the `private` on `_songs` was never doing anything at all.
->
-> One `new` is the difference between a registry and a pile of things anybody can kick over.
-
-`readonly` on the field means *this variable will always point at this same list*. It does **not** mean the list can't change — you can still `Add` to it. It's a promise about the arrow, not about the box.
+> **`return _callers;` compiles, it runs, and it undoes the `private`.** It hands the real list to whoever asked. In this week's work it's the easiest line to get wrong.
 
 > [!NOTE]
-> **`Count` asks the list.** Never keep a separate `int` counter alongside a collection. That's two facts that have to agree, and the day they don't, one of them is lying and you can't tell which.
+> **`readonly` doesn't mean the list can't change.** It means the variable always holds this same list. You can still add to it.
+
+You make one of these with `new Switchboard()`, and it has its own list inside it.
 
 ---
 
-## Your project starts tonight
+## Your project starts this week
 
-From this week the homework is **your own program, on a topic you choose**, and every week from here extends that same program: behavior (5), interfaces (6), tests (7), a save file (8), queries (9), a database (10), full CRUD (11), a second related table (12), defenses (13). You present it in week 16.
+From here on the homework is **your own program, on a topic you choose**, and every week adds to that same program: finding things (5), interfaces (6), tests (7), a save file (8), questions (9), a database (10), changing and removing (11), a second related table (12), and what happens when things go wrong (13). You present it in week 16.
 
 ### Picking a topic
 
-Pick something you'd actually want to look at a list of. The oddest topics are the best ones — they're more fun to build, much more fun to present, and nobody else has one.
+Pick something you'd like to look at a list of. The odd topics are more fun to build and more fun to present, and nobody else will have yours.
 
 > [!IMPORTANT]
-> **One hard constraint, and it lands in week 12: your topic must be able to grow a *second, related* thing.** Not another list — a thing that *belongs to* one of your records.
+> **It has to pass one test, and that matters in week 12.** Finish this sentence: *"Each one of my ___ has many ___."* In week 12 the second blank becomes a second table.
 >
 > | Your topic | The second thing, in week 12 |
 > |---|---|
@@ -259,11 +240,11 @@ Pick something you'd actually want to look at a list of. The oddest topics are t
 > | Albums | a **track** |
 > | Trails | a **hike** — the date, the weather, how long it took |
 >
-> If you can't finish the sentence *"each one of my things has many ___"*, pick a different topic now rather than in week 12.
+> If you can't fill in the second blank, pick a different topic now.
 
 ### The one class whose shape isn't up to you
 
-Everything about your project is yours — what it's about, what your records are called, what it prints. **One class is fixed**, because it's how the checks find your code without knowing anything about your topic:
+Your project is yours: what it's about, what your records are called, what it prints. **One class is fixed**, because it's how the checks find your code:
 
 ```csharp
 // Project/Registry.cs
@@ -283,21 +264,21 @@ public class Registry
 }
 ```
 
-`Lighthouse` is my example — yours is whatever your topic is made of, called whatever you want to call it. **`Registry`, `Topic`, `NewItem`, `Add`, `Count` and `All` are the six names that have to be spelled exactly that way.**
+It's the switchboard again, with two more members. `Lighthouse` is an example. Yours is whatever your topic is made of. **The class `Registry` and its five members, `Topic`, `NewItem`, `Add`, `Count` and `All`, have to be spelled exactly this way.**
 
-Why `NewItem` exists, since your program barely uses it: I have never seen your code. The checks know one name — `Registry` — and everything else they learn from what `NewItem` hands back. It's the door. Without it there is no way to check your work without me guessing what you called things, and guessing doesn't work.
+**Why is there a `NewItem`?** The checks have never seen your code. They know the name `Registry`, and they call `NewItem` to get one of your records. That's how they find out what your record is called and what's in it.
 
-⚠️ **`NewItem` takes one `string` and nothing else** — always, however many facts your record carries. That is a rule about the *shape*, not just the spelling. If your record needs three things to be built, give the extras defaults and let `NewItem` pass only the name. Widen it and the checks can't find the door at all.
+⚠️ **`NewItem` takes one `string` and nothing else**, however many facts your record has. A name is all the checks know. If your constructor needs more than a name, give the extra ones a default.
 
 ### And here is the record it hands back
 
-The `Registry` above is the fixed half. This is the other half — the class the whole project is *about* — with every shape this week taught, and a note on why each one is the shape it is:
+This is a whole record, with each kind of property from this week in it:
 
 ```csharp
-// Project/Lighthouse.cs — my example. Yours is whatever your topic is made of.
+// Project/Lighthouse.cs
 public class Lighthouse
 {
-    // A RULE, so the field is written by hand: a light with no name is a blank row.
+    // Anybody can change it, but not to a blank.
     private string _name = "(unnamed)";
     public string Name
     {
@@ -305,10 +286,10 @@ public class Lighthouse
         set { if (!string.IsNullOrWhiteSpace(value)) { _name = value.Trim(); } }
     }
 
-    // NO rule, so the short form. One line, and it can grow a rule later.
+    // Anybody can change it, to anything.
     public string Condition { get; set; } = "unknown";
 
-    // A rule again. Nothing is nought feet tall, so 0 means "haven't measured".
+    // Anybody can change it, but only to a height that makes sense. 0 means nobody measured it.
     private int _heightFeet;
     public int HeightFeet
     {
@@ -316,15 +297,12 @@ public class Lighthouse
         set { if (value > 0) { _heightFeet = value; } }
     }
 
-    // The lighthouse's OWN business. Anyone may read; only Visit may move them,
-    // and they move together — which no outside caller could keep straight.
+    // Only this class can change it, and only Visit does.
     public int Visits { get; private set; }
-    public DateOnly? LastVisit { get; private set; }
 
-    public void Visit(DateOnly when)
+    public void Visit()
     {
         Visits++;
-        LastVisit = when;
     }
 
     public Lighthouse(string name, string condition = "unknown", int heightFeet = 0)
@@ -336,51 +314,54 @@ public class Lighthouse
 }
 ```
 
-**Read it as four decisions, because that's the week's actual question — *which shape, and why*:**
-
-| Member | Shape | Because |
+| Member | Written as | Because |
 |---|---|---|
-| `Name`, `HeightFeet` | private field + a setter that refuses | there is a rule, and a rule needs somewhere to live |
-| `Condition` | [the short form](#the-short-form-for-when-theres-no-rule) | there is no rule. Don't write eight lines for nothing |
-| `Visits`, `LastVisit` | [`{ get; private set; }`](#private-set--the-one-to-slow-down-on) | the record's own bookkeeping — nobody outside gets to claim a visit that didn't happen |
-| `Visit(...)` | a method | **this is what makes `private set` honest.** A sealed property with nothing to move it is decoration — it promises "only I change this" and then nothing ever does |
+| `Name`, `HeightFeet` | a private field, and a `set` with an `if` | some values are wrong |
+| `Condition` | [the short form](#the-short-form-for-when-theres-no-rule) | any text is fine |
+| `Visits` | [`{ get; private set; }`](#private-set--the-one-to-slow-down-on) | it should only go up when somebody visits |
 
-⚠️ **Notice what isn't here: `{ get; }`.** [It's a real shape](#and-when-it-should-never-change-at-all) and it's the right one for a fact that never changes — but it can only ever be filled **in the constructor**, and `NewItem(string)` has nothing to fill it *with* except a name. Choose it for the height of a lighthouse and every record the registry makes is stuck at `0` forever, with `CS0200` waiting for you when you try to fix it. Save `{ get; }` for something derived from the name itself, or a constant.
-
-**`Visits` and `LastVisit` are also a down payment on week 12.** Right now they're two summary values on the record. When your topic grows its second, related thing — *each lighthouse has many visits* — those become real rows in a second table, and the count stops being something you maintain at all.
+⚠️ **Be careful with `{ get; }` in your record.** [Nothing can change it after the constructor](#and-when-it-should-never-change-at-all), and `NewItem` gives the constructor only a name. Use `{ get; }` for the height, and every lighthouse `NewItem` makes is 0 feet tall for good.
 
 ---
 
 ## Branch, pull request, merge
 
-Until now you've committed straight to `main`. From tonight, **every feature arrives on a branch and goes through a pull request** — the workflow every job you'll have uses, and the one that makes it possible to change your mind before it's permanent.
+Until now you've committed straight to `main`. From this week, `main` is the version that works, and new work happens on a **branch**: a separate line of commits. When the work is finished, a **pull request** asks for the branch to go into `main`. You read what changed, and then you **merge** it. Teams work this way everywhere.
 
-The whole round trip:
-
-```bash
-git checkout -b sealed-play-count
-```
-
-Make your changes, commit as you go, then:
+**1. Make a branch.** The name says what the work is:
 
 ```bash
-git push -u origin sealed-play-count
+git checkout -b the-registry
 ```
 
-GitHub answers that push with a URL for opening a pull request. Open it, give it a title that says what changed, and **scroll down to the changed files before you do anything else — that is the diff:** every line this branch added or took away, measured against `main`. Read it. Then **merge it with the plain "Merge pull request" button**.
+**2. Do the work, and commit as you go.** The commits go on the branch.
+
+**3. Push the branch:**
+
+```bash
+git push -u origin the-registry
+```
+
+**4. On GitHub, click `Compare & pull request`.** Give it a title that says what changed.
+
+**5. Read the diff.** Scroll down to the changed files. Green lines were added, and red lines were taken away. When you work alone, this is the only time anybody checks your work before it goes in.
+
+**6. Click `Create pull request`, then `Merge pull request`, then `Confirm merge`.**
+
+**7. Get the merge onto your own computer:**
 
 ```bash
 git checkout main
+```
+
+```bash
 git pull
 ```
 
-That last `pull` is the one people forget. The merge happened on GitHub; your laptop doesn't know about it until you ask.
+**After the `checkout` and before the `pull`, your new files are missing.** The merge happened on GitHub, and your `main` is still the old one. The `pull` brings them back.
 
 > [!WARNING]
-> **Use "Merge pull request", not "Squash and merge" or "Rebase and merge".** All three are legitimate and you'll meet the others at work — but only the plain merge leaves a **merge commit**, which is what the grader reads out of your repo to see that you did the round trip.
-
-> [!NOTE]
-> **A pull request on your own repo, with nobody to review it, is not theater.** It's a place to read your own diff before it's permanent — which catches more than you'd think — and in week 15 it's where code review happens.
+> **Use "Merge pull request", not "Squash and merge" or "Rebase and merge".** You may meet the other two at a job. In this course, only the plain merge leaves a **merge commit**, and that's what the grader looks for.
 
 ---
 
@@ -388,14 +369,15 @@ That last `pull` is the one people forget. The merge happened on GitHub; your la
 
 | What you see | What it means |
 |---|---|
-| `CS0272: ... cannot be used in this context because the set accessor is inaccessible` | You're assigning to a `private set` property from outside the class. That's the property doing its job — call the method that changes it (`Back()`, `Play()`, `Visit()`) instead. |
-| `CS0200: Property or indexer '...' cannot be assigned to — it is read only` | The property has a `get` and no `set` at all. Either it's meant to be set only in the constructor, or you meant to give it a `private set`. |
-| Your setter runs forever, then `StackOverflowException` | The classic: `set { Expected = value; }` — the setter assigning to *itself*. It must assign to the **backing field**: `set { _expected = value; }`. |
-| `CS0103: The name '_expected' does not exist` | You wrote the property but not the private field above it, or spelled one of them differently. |
-| A value you set "doesn't stick" | Your setter is refusing it, which may be exactly right. Check the rule — `if (value >= 1)` turns away 0 as well as negatives. |
-| `CS1717: Assignment made to same variable` | Inside a constructor, `Name = Name;` instead of `Name = name;`. Capital letters matter. |
-| Your `Count` disagrees with what's on screen | Something is keeping a separate counter, or `All()` handed out the real list and somebody changed it. |
-| `dotnet test Project.Checks` says `Assembly.Load("Project")` failed | The console project must be called **`Project`** and sit beside `Project.Checks` at the top of your project repo. |
-| `error NU1101` / restore failures on the project repo | You made the project with `dotnet new console -o Project` and it needs one restore. It has no packages this week, so this is almost always a network blip. |
-| `git push` says `src refspec ... does not match any` | You're on a branch you never committed on. Commit first, then `git push -u origin <branch>`. |
-| GitHub shows no "Compare & pull request" banner | You pushed to `main` instead of a branch. Make the branch, push that, and the banner appears. |
+| `CS0272: ... cannot be used in this context because the set accessor is inaccessible` | A line outside the class is writing to a `private set` property. Call the method that changes it: `Calls()`, `Play()`, `Visit()`. |
+| `CS0200: Property or indexer '...' cannot be assigned to -- it is read only` | The property has a `get` and no `set`. Either it should never change, and the line is wrong, or it needs a `set`. |
+| The program stops with `Stack overflow` | A `set` is writing to its own property: `set { Request = value; }`. It has to write to the private field: `_request = value;`. |
+| `CS0103: The name '_request' does not exist in the current context` | The private field is missing, or it's spelled differently. |
+| `CS0102: The type '...' already contains a definition for '...'` | The old field is still there next to the new property. Delete the field. |
+| `CS1061: '...' does not contain a definition for '...'` | The list is private now, and some line outside the class still uses it. Use `All()` or `Count`. |
+| A value you set doesn't stay | Your `set` turned it away. Check the rule: `value >= 1` turns away 0 as well as the negative numbers. |
+| `CS1717: Assignment made to same variable` | `Name = Name;` in a constructor, where you wanted `Name = name;`. Capital letters matter. |
+| The order changes, or the list is empty, and nobody meant to change it | `All()` hands out the real list. Return a copy. |
+| `dotnet test Project.Checks` can't find `Project` | The program has to be called `Project`, and it has to be next to `Project.Checks` at the top of your project repo. |
+| `git push` says `src refspec ... does not match any` | That branch isn't there, or nothing has been committed on it. `git branch` lists the ones you have. |
+| GitHub has no `Compare & pull request` button | Click *Pull requests*, then *New pull request*, and choose your branch. If it isn't in the list, it hasn't been pushed. |

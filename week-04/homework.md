@@ -2,23 +2,23 @@
 
 **20 points · due before next class**
 
-Last week you were asked to bring two or three ideas for something you'd want to keep a list of. Tonight one of them becomes a program you'll still be working on in the last week of the semester.
+Last week you were asked to bring two or three ideas for something you'd want to keep a list of. Now one of them becomes a program, and you'll still be working on it in the last week of the semester.
 
-This is the hinge week. From here, every homework extends **this same program**: behavior (5), interfaces (6), tests (7), a save file (8), queries (9), a database (10), full CRUD (11), a second related thing (12), defenses (13). In week 16 you present it.
+From here on, every homework adds to **this same program**: finding things (5), interfaces (6), tests (7), a save file (8), questions (9), a database (10), changing and removing (11), a second related thing (12), and what happens when things go wrong (13). In week 16 you present it.
+
+**In class you start with Parts 1, 2 and 3**, while your instructor is in the room to help with the setup. Parts 4 and 5 are yours to finish at home.
 
 > [!TIP]
-> **Keep [`lecture-notes.md`](lecture-notes.md) open in a second tab.** Every requirement below links to the section that shows it done, and the [troubleshooting section](lecture-notes.md#-troubleshooting) names this week's actual errors.
+> **Keep [`lecture-notes.md`](lecture-notes.md) open in a second tab.** Every task links to the section that shows it done, and the [troubleshooting section](lecture-notes.md#-troubleshooting) names this week's errors.
 
 ---
 
 ## Part 1 — Pick your topic
 
-Take the ideas you brought and [pick one](lecture-notes.md#picking-a-topic). **Pick the odd one.** A registry of every claw machine you have lost money to is a better project than a registry of products, it is much more fun to present in week 16, and nobody else in the room will have it.
+Take the ideas you brought and [pick one](lecture-notes.md#picking-a-topic). **Pick the odd one.** A list of every claw machine you have lost money to is a better project than a list of products. It's more fun to present in week 16, and nobody else in the room will have it.
 
 > [!IMPORTANT]
-> **One hard constraint, and it comes due in week 12.** Your topic has to be able to grow a **second, related thing** — not another list, but something that *belongs to* one of your records.
->
-> Finish this sentence out loud before you commit to a topic:
+> **Your topic has to pass one test, and it matters in week 12.** Finish this sentence out loud before you decide:
 >
 > > **"Each one of my ___ has many ___."**
 >
@@ -30,40 +30,40 @@ Take the ideas you brought and [pick one](lecture-notes.md#picking-a-topic). **P
 > | Trails | **hikes** — the date, the weather, how long it took |
 > | Arcade cabinets | **high scores** — who, when, how many |
 >
-> If you can't finish that sentence, **pick a different topic now**. Finding out in week 12 is a bad night.
+> In week 12 the second blank becomes a second table. If you can't fill it in, **pick a different topic now**.
 
-You'll need a few facts about each record. Three or more — what it's called, and at least two others that make it worth looking up.
+**Then decide two more things, and write them down:**
+
+- **What one of them is called**, as a C# class name: `Lighthouse`, `ClawMachine`, `Album`. One word, singular, starting with a capital. This is called your **record**.
+- **Three facts about each one.** Its name, and at least two more that make it worth looking up.
 
 ---
 
 ## Part 2 — The repo, before any code
 
-This is your **second** repo, and unlike your coursework repo it is **public** — it's the one you can show people.
+This is your **second** repo. Your coursework repo is private. This one is **public**, because it's the one you can show people.
 
-> [!NOTE]
-> **Push before you write anything.** If your git identity or GitHub login has a problem, you meet it now with nothing on the line, rather than at 11pm holding finished work you can't submit.
+**1. Make it on GitHub.** Click *New repository*, name it after your topic (`claw-machines`, `lighthouse-log`), choose **Public**, and leave everything else off: no README, no .gitignore, no license. You want it empty. Leave that page open, because you need it in step 9.
 
-**1. Make it on GitHub.** New repository → name it after your topic (`claw-machines`, `lighthouse-log`, whatever) → **Public** → **don't** add a README, .gitignore or license. You want it empty.
+**2. Make the folder, and open it in its own window.** In VS Code: **File → New Window**, then **File → Open Folder**. In the window that opens, go to the folder that holds `dotnet-db-coursework`. Click **New Folder**, name it after your topic, and open it.
 
-**2. Make the folder, and open it in its own window.** Same move you used in week 1 to make `dotnet-db-coursework` — VS Code makes the folder for you:
-
-**File → New Window → Open Folder → *New Folder* → name it after your topic → Open.**
-
-⚠️ **The New Folder dialog is where you choose *where* it goes: beside `dotnet-db-coursework`, not inside it.** Two repos, side by side — the same way `dotnet-db-starters` sits beside your coursework.
+⚠️ **The new folder goes next to `dotnet-db-coursework`, not inside it.** They are two separate repos.
 
 > [!IMPORTANT]
-> **Two windows from here on.** Your coursework repo stays open in its own window with tonight's lab in it; this repo gets its own. **Each window's terminal then stands in exactly one place**, which is what stops `MSB1003` — and it's why you don't `cd` between them.
+> **You have two windows from here on.** The coursework window has the labs in it. This one has your project. Each window's terminal opens in its own repo, so you never have to `cd` between them.
 
-**3. Make the project.** `` Ctrl+` `` in the new window. It opens standing **inside your new repo**, which is where every command in this part runs:
+**3. Open the terminal in the new window** with `` Ctrl+` ``. Every command in this homework runs there.
+
+**4. Make the program:**
 
 ```bash
 dotnet new console -o Project
 ```
 
 > [!CAUTION]
-> **The project must be called `Project`, exactly.** That's not a suggestion — the checks load your program by that name, and the folder has to sit at the top of your repo. Name your *repo* whatever you like; the project inside it is `Project`.
+> **It has to be called `Project`, exactly, with a capital P.** The checks load your program by that name. Your *repo* can be called anything you like.
 
-**4. The `.gitignore`.** [Same four lines you wrote in week 1](../week-01/lecture-notes.md#the-gitignore-written-before-your-first-commit), and this repo gets them before its first commit too. **New file at the root of this repo, named `.gitignore`** — the whole thing is:
+**5. Make the `.gitignore`.** Add a new file at the top of the repo, **not** inside `Project`. Name it `.gitignore`, and paste [the same four lines as in week 1](../week-01/lecture-notes.md#the-gitignore-written-before-your-first-commit):
 
 ```
 bin/
@@ -72,72 +72,95 @@ obj/
 .DS_Store
 ```
 
-**5. Bring in the checks.** They ship in the starters clone, and they have to sit *beside* `Project`:
+**6. Copy the checks in:**
 
 ```bash
 cp -r ../dotnet-db-starters/project/week-04/Project.Checks .
 ```
 
-> [!NOTE]
-> **This assumes `dotnet-db-starters` is a sibling folder** — the same clone the lab pulls from, sitting beside this repo and beside `dotnet-db-coursework`. If `cd ../dotnet-db-starters` doesn't exist, clone it: `git clone https://github.com/jgrissom/dotnet-db-starters.git` from one folder up.
->
-> Unlike the lab's copy, **this one is safe to re-run** — it only ever replaces my code, never yours.
-
-Your repo now looks like this, and it's the shape it keeps all semester:
+Your repo now looks like this, and it keeps this shape all semester:
 
 ```
 claw-machines/          ← the top of your project repo
 ├─ Project/             ← your program
-├─ Project.Checks/      ← my checks — read-only, never edit
+├─ Project.Checks/      ← the checks — read-only, never edit
 └─ .gitignore
 ```
 
-**6. First commit and push.** Use the two lines GitHub showed you on the empty-repo page for the remote:
+> [!NOTE]
+> **The copy says `No such file or directory`, or that it cannot find the path?** The starters folder has to be next to this one, and up to date. Get the newest files with `git -C ../dotnet-db-starters pull`. If there's no `dotnet-db-starters` folder at all, [clone it](../week-01/setup-guide.md#then-clone-the-starters).
+
+**7. Run the checks once:**
+
+```bash
+dotnet test Project.Checks
+```
+
+**0 of 5.** Nothing is wrong. You haven't written anything for them to check.
+
+**8. Make the first commit:**
 
 ```bash
 git init
-git add .
-git commit -m "The project, empty"
 ```
 
 ```bash
+git add .
+```
+
+```bash
+git commit -m "The project, empty"
+```
+
+**9. Connect it to GitHub.** On the empty repo's page there's a line that starts with `git remote add origin`. Copy that line from the page and run it. It has your own address in it, and it looks like this:
+
+```
 git remote add origin https://github.com/YOU/claw-machines.git
+```
+
+**10. Push it:**
+
+```bash
 git push -u origin main
 ```
 
+Refresh the page on GitHub. `Project`, `Project.Checks` and `.gitignore` are there, and there is no `bin` or `obj`.
+
+> [!NOTE]
+> **Why push an empty project?** If your GitHub login has a problem, you find out now, with help in the room. The other way to find out is late at night, with finished work you can't submit.
+
 ---
 
-## Part 3 — A branch, because that's how features arrive now
+## Part 3 — A branch
 
-From tonight, **nothing goes straight onto `main` again**. Every feature is [a branch and a pull request](lecture-notes.md#branch-pull-request-merge) — the workflow every job you'll have uses.
+`main` is the version that works. From now on you don't write new code on it. New work goes on [a branch, and gets into `main` through a pull request](lecture-notes.md#branch-pull-request-merge).
 
 ```bash
 git checkout -b the-registry
 ```
 
-You're on the branch. Everything in Part 4 happens here.
+Look at the bottom left corner of VS Code. It said `main`, and now it says `the-registry`. Everything in Part 4 happens on this branch.
+
+> [!NOTE]
+> **In class, this is as far as you have to get.** Time left? Go on to Part 4 while there's somebody to ask.
 
 ---
 
 ## Part 4 — The code
 
-Two files, both in `Project/`.
+You write two classes, both in the `Project` folder: your record, and a `Registry` that holds all of them. They're the same ideas as [the lab](lab/README.md), on your own topic. The notes have [a finished record](lecture-notes.md#and-here-is-the-record-it-hands-back), about lighthouses, to compare with.
 
 ### Write it
 
-**1. Your record.** Here is the shape, with the parts that are yours left open. **Paste this and you have 0 of 5 checks green** — it compiles, it runs, and it earns nothing. The blanks are where your topic shows up, and **each `TODO` below is one task:**
-
-> [!IMPORTANT]
-> ⚠️ **Do not leave it called `Thing`.** Rename the file *and* the class to whatever your topic is actually made of — `BallPark`, `Payphone`, `Lighthouse`, `ClawMachine`. **The checks won't complain either way**, because they find your record through `NewItem` rather than by name — but this is the repo you keep all semester and present in week 16, and a registry of `Thing` is not a project.
+**1. Make your record.** Add a new file inside `Project`, named after your record: `ClawMachine.cs`, `Album.cs`. Paste this into it:
 
 ```csharp
-// Project/Thing.cs — Thing is a PLACEHOLDER. Rename the file and the class.
 public class Thing
 {
-    // TODO — Task 2. These three are holes: anything, anywhere, can write
-    // anything into them. Close every one into a property.
-    // Task 3 gives one of them a rule; Task 4 seals one shut.
-    public string Name;      // ← yours
+    // TODO — Task 2. Turn these three public fields into properties.
+    // TODO — Task 3. One property turns away a bad value.
+    // TODO — Task 4. One property that only this class can change.
+    public string Name;
     public string Note;
     public int Number;
 
@@ -149,18 +172,15 @@ public class Thing
 }
 ```
 
-That is *exactly* the shape you shipped `Call` in last week, and [here is one closed, with the reason beside every decision](lecture-notes.md#and-here-is-the-record-it-hands-back).
-
-**2. The registry.** **[This one class has a fixed shape](lecture-notes.md#the-one-class-whose-shape-isnt-up-to-you)**, because it's how the checks find your code without knowing one word about your topic:
+**2. Make the registry.** Add another new file inside `Project`, named `Registry.cs`. Paste this into it:
 
 ```csharp
-// Project/Registry.cs
 public class Registry
 {
     private readonly List<Thing> _items = new List<Thing>();
 
     // TODO — Task 1. Say what your project is about, in words.
-    public static string Topic => "your topic here";     // ← yours
+    public static string Topic => "your topic here";
 
     public Thing NewItem(string name) => new Thing(name);
 
@@ -173,27 +193,17 @@ public class Registry
 
     public List<Thing> All()
     {
-        // TODO — Task 5. Hand back a COPY, never the list itself.
-        return _items;                                   // ← yours
+        // TODO — Task 5. Hand back a copy, never the list itself.
+        return _items;
     }
 }
 ```
 
-> [!IMPORTANT]
-> **The six names — `Registry`, `Topic`, `NewItem`, `Add`, `Count`, `All` — are spelled exactly that way, every week, all semester.** Everything else is yours: the class name, the file names, the fields, what your program prints.
->
-> ⚠️ **`NewItem` takes exactly one `string` — always, however many facts your record carries.** That is a rule about the *shape*, not just the spelling, and it's the one people widen. If your record needs three things to be built, give the extras defaults — `public BallPark(string name, string team = "unknown", int capacity = 0)` — and let `NewItem` pass only the name. Your longer constructor still works everywhere else.
->
-> `NewItem` exists because I have never seen your code. The checks know the one name `Registry`, and they learn what your record is called from **what `NewItem` hands back**. It's the door — and the checks have to be able to make one of your things knowing **nothing but a name**, which is why it takes one string and no more. Widen it and they can't find the door at all: checks 2 through 5 fail together, for a reason that has nothing to do with your properties.
->
-> 💡 **The private list's name is yours too** — `_items`, `_ballParks`, whatever. Only the six names above are fixed.
-
 ### And a `Program.cs` that runs
 
-Select the whole of `Project/Program.cs` (`⌘A` / `Ctrl+A`) and paste this over it — the two lines `dotnet new` wrote are the SDK's, not yours:
+**3. Open `Project/Program.cs`.** Select everything in it with `⌘A` / `Ctrl+A`, and paste this over it:
 
 ```csharp
-// Project/Program.cs — swap Thing for your record's name, and print your own facts
 var registry = new Registry();
 
 registry.Add(new Thing("the first one"));
@@ -210,33 +220,68 @@ foreach (Thing item in registry.All())
 }
 ```
 
-Then make it yours: real records instead of `"the first one"`, and print the facts your record actually carries.
+**4. Change `Thing` to the name of your record, everywhere, in all three files.** `Thing` is a placeholder. In each file, open Find and Replace with `⌥⌘F` / `Ctrl+H`. Put `Thing` in the first box and your record's name in the second, then replace them all.
+
+⚠️ **The checks won't notice if you skip this**, because they find your record without knowing its name. You'll notice. You keep this program all semester, and a list of `Thing` isn't about anything.
+
+**5. Run it:**
+
+```bash
+dotnet run --project Project
+```
+
+```
+your topic here
+3 on file.
+
+the first one
+the second one
+the third one
+```
+
+**6. Run the checks:**
+
+```bash
+dotnet test Project.Checks
+```
+
+**0 of 5.** The code you pasted runs, and none of the five checks accept it yet. Each task below turns one of them green.
+
+> [!IMPORTANT]
+> **Don't rename `Registry`, or its five members: `Topic`, `NewItem`, `Add`, `Count` and `All`.** The checks have never seen your topic, so [those names are how they find your code](lecture-notes.md#the-one-class-whose-shape-isnt-up-to-you). Everything else is yours to name.
+>
+> ⚠️ **`NewItem` takes one `string`, always.** The checks use it to make one of your records, and a name is all they know. If your constructor needs more than a name, give the extra ones a default, like `ClawMachine(string name, int cents = 50)`, and `NewItem` can stay as it is.
 
 > [!CAUTION]
-> **Ask at most once, and never loop on input.** The grader runs your program with nothing but Enter on the keyboard. A `while` loop waiting for a menu choice hangs it, and a hung program scores zero for running.
-
+> **Ask for input once at most, and never in a loop.** Your program gets graded by running it with nothing typed except Enter. A `while` loop that waits for a menu choice never ends, and a program that never ends gets no points for running.
 
 ### The five checks, one at a time
 
-**Both of these after every task, in this order** — the program tells you whether it's *alive*, the checks tell you whether it's *right*. **The checks never look at `Program.cs`**, which is exactly where the "builds and runs" points live.
+**After every task, run the program first, then the checks.** The program shows you what your code does. The checks tell you whether it's right. The checks never look at `Program.cs`.
 
 | # | Check | What to do |
 |---|---|---|
 | 1 | `YouPickedATopic` | Say what your project is about, in words. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `YourRecordKeepsItsDataToItself` | Close every public field into a property. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `SomethingRefusesABadValue` | One property turns nonsense away. **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `OnlyYourCodeCanChangeIt` | One fact only your own code can move. **[Task 4 in full ↓](#task-4-in-full)** |
+| 2 | `YourRecordKeepsItsDataToItself` | Turn every public field into a property. **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `SomethingRefusesABadValue` | One property turns away a bad value. **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `OnlyYourCodeCanChangeIt` | One fact that only your record can change. **[Task 4 in full ↓](#task-4-in-full)** |
 | 5 | `TheRegistryHoldsRecords` | `All()` hands back a copy. **[Task 5 in full ↓](#task-5-in-full)** |
 
 ### Task 1 in full
 
 **Check:** `Check1_YouPickedATopic`
 
-In `Registry.cs`, replace `"your topic here"` with **what your project is actually about, in words** — `"Every payphone still standing in the county"`, not `"payphones"` and not the example from the notes.
+**1. In `Registry.cs`, find `"your topic here"`.** Replace it with what your project is about, in words. `"Every payphone still standing in the county"` says more than `"payphones"`.
+
+**2. In `Program.cs`, change the three names** from `"the first one"` and so on to three real ones.
+
+**3. Run it.** Your topic is the first line, and your three names are at the bottom:
 
 ```bash
 dotnet run --project Project
 ```
+
+**4. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
@@ -244,7 +289,7 @@ dotnet test Project.Checks
 
 **1 of 5.**
 
-**Green? Commit it:**
+**5. Commit it:**
 
 ```bash
 git add .
@@ -254,19 +299,36 @@ git add .
 git commit -m "The registry, and a topic"
 ```
 
-
 ### Task 2 in full
 
 **Check:** `Check2_YourRecordKeepsItsDataToItself`
 
-**[Every public field becomes a property](lecture-notes.md#a-property-is-a-field-with-a-doorman)** — no public fields left at all. Where a property needs a rule, write the private field and the rule; [where it doesn't, use the short form](lecture-notes.md#the-short-form-for-when-theres-no-rule) — `public string Team { get; set; } = "unknown";`
+Your record has three public fields, so any line in the program can write anything into them. In this task all three become properties. You add the rules in Tasks 3 and 4, and [this table shows all four kinds](lecture-notes.md#which-one-do-i-write).
 
-> [!TIP]
-> **Stuck? Write what you can, then run the checks and *read* check 2.** It names your record and counts what it found — the public fields still open, and how many properties it can see. **It says something different depending on how far you've got**, so run it again after each change.
+**1. In your record's file, replace the three `public` lines with three properties.** For now, all of them can use [the short form](lecture-notes.md#the-short-form-for-when-theres-no-rule): the type, the name, then `{ get; set; }`.
+
+**2. Give them your own names.** Keep `Name`. Change `Note` and `Number` to facts about your topic, like `Location` and `CentsPerPlay`. If you rename `Note`, rename it in the constructor too. You can have more than three.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with the type that property holds. It won't build until you do.
+
+```csharp
+public string Name { get; set; }
+public string Note { get; set; }
+public FILL_THIS_IN Number { get; set; }
+```
+
+</details>
+
+**3. Run it.** It prints the same thing as before:
 
 ```bash
 dotnet run --project Project
 ```
+
+**4. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
@@ -274,28 +336,59 @@ dotnet test Project.Checks
 
 **2 of 5.**
 
-**Green? Commit it:**
+**5. Commit it:**
 
 ```bash
 git add .
 ```
 
 ```bash
-git commit -m "Nothing writes into the record any more"
+git commit -m "The record uses properties"
 ```
-
 
 ### Task 3 in full
 
 **Check:** `Check3_SomethingRefusesABadValue`
 
-**[At least one property refuses a bad value](lecture-notes.md#a-property-is-a-field-with-a-doorman)** — a name that won't go blank, a count that won't go negative, a year that has to be a year.
+At least one of your properties has to turn away a value that can't be right. A name can't be blank. A price can't be negative. **Turning it away means the old value stays.** The program doesn't crash.
 
-⚠️ **Refusing means the old value stays.** Nothing crashes, nothing throws — the property simply declines and keeps what it had.
+**1. Pick the property.** `Name` is a good one to start with, and it's the same as `Title` in [the lab's Task 3](lab/README.md#task-3-in-full).
+
+**2. Replace that one line with two things:**
+
+- **A private field** with a starting value: `private string _name = "(unnamed)";`
+- **A public property** with a `get` that returns the field, and a `set` with an `if` in it. The `set` stores `value` only when it passes your rule.
+
+For text, the rule is usually `!string.IsNullOrWhiteSpace(value)`. For a number, it's usually `value >= 1` or `value >= 0`.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with your rule. It won't build until you do.
+
+```csharp
+private string _name = "(unnamed)";
+
+public string Name
+{
+    get { return _name; }
+    set { if (FILL_THIS_IN) { _name = value; } }
+}
+```
+
+</details>
+
+[The notes go through a property line by line](lecture-notes.md#a-property-is-a-field-with-a-doorman).
+
+**3. See it turn something away.** In `Program.cs`, change one of your three names to `""`, and run it:
 
 ```bash
 dotnet run --project Project
 ```
+
+**The last lines show your starting value where that name was.** Then put the real name back. *(Your rule is on a different property? Try a bad value on that one, and print it.)*
+
+**4. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
@@ -303,17 +396,63 @@ dotnet test Project.Checks
 
 **3 of 5.**
 
+**5. Commit it:**
+
+```bash
+git add .
+```
+
+```bash
+git commit -m "The record turns away a bad value"
+```
+
 ### Task 4 in full
 
 **Check:** `Check4_OnlyYourCodeCanChangeIt`
 
-**[At least one property the outside world can read and cannot write](lecture-notes.md#private-set--the-one-to-slow-down-on)** — `{ get; private set; }`, moved only by a method of yours, or [`{ get; }` set once in the constructor](lecture-notes.md#and-when-it-should-never-change-at-all). **Pick the fact your record is the authority on.**
+At least one property has to be readable by everybody and writable by nobody outside your record. The best one is **something your record counts**: visits to a lighthouse, tries on a claw machine, times you've played an album.
 
-⚠️ **A `private set` with nothing to move it is decoration.** If you seal a number, write the verb that changes it — a count and the method that increments it, not a property nothing ever touches.
+**1. Add a new property to your record** that has `get;` and [`private set;`](lecture-notes.md#private-set--the-one-to-slow-down-on). Give it the type `int`.
+
+**2. Add a method that moves it.** The method is `public void`, it's named after what happened, and it adds one to your number. It's the same pair as `PlaysTonight` and `Play` in [the lab's Task 5](lab/README.md#task-5-in-full).
+
+⚠️ **Write both.** A `private set` with no method to move it stays at 0 forever.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with the line that adds one. It won't build until you do. Rename `Visits` and `Visit` to fit your topic.
+
+```csharp
+public int Visits { get; private set; }
+
+public void Visit()
+{
+    FILL_THIS_IN;
+}
+```
+
+</details>
+
+**3. Use it in `Program.cs`.** Right now the first record is made and added in one line. Give it a name of its own first, so you can call your method on it. Then print the number in the loop. With a lighthouse, those lines look like this:
+
+```
+var first = new Lighthouse("Cape Hatteras");
+first.Visit();
+registry.Add(first);
+```
+
+```
+Console.WriteLine($"{item.Name} - {item.Visits} visits");
+```
+
+**4. Run it.** Your first record has a 1, and the others have a 0:
 
 ```bash
 dotnet run --project Project
 ```
+
+**5. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
@@ -321,29 +460,42 @@ dotnet test Project.Checks
 
 **4 of 5.**
 
-**Green? Commit it:**
+**6. Commit it:**
 
 ```bash
 git add .
 ```
 
 ```bash
-git commit -m "The count is the record's own business"
+git commit -m "Only the record can move its count"
 ```
-
 
 ### Task 5 in full
 
 **Check:** `Check5_TheRegistryHoldsRecords`
 
-Back to `Registry.cs`, and the one line in it that isn't boilerplate: **`All()` [has to hand back a **copy**](lecture-notes.md#the-class-that-holds-the-collection)**, never `_items` itself. Return the real list and you have quietly undone the `private` on it — whoever asked can now empty your registry, and `Count` will agree with them.
+`All()` returns `_items`, which is the registry's own list. Whoever asks for it can empty it.
 
-> [!TIP]
-> **Stuck? Run the checks and *read* check 5.** It asks whether a new registry starts empty, whether adding one makes `Count` say so, and then whether emptying what `All()` handed back changes anything. **That last one is the copy.**
+**1. In `Registry.cs`, find `return _items;`.** Change it to return [a new list with the same records in it](lecture-notes.md#the-class-that-holds-the-collection). It's the same line you wrote in [the lab's Task 2](lab/README.md#task-2-in-full).
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+Replace `FILL_THIS_IN` with the name of your record. It won't build until you do.
+
+```csharp
+        return new List<FILL_THIS_IN>(_items);
+```
+
+</details>
+
+**2. Run it.** It prints the same thing as before, because your program never tried to empty the list:
 
 ```bash
 dotnet run --project Project
 ```
+
+**3. Run the checks:**
 
 ```bash
 dotnet test Project.Checks
@@ -351,37 +503,54 @@ dotnet test Project.Checks
 
 **5 of 5.** 🎉
 
+**4. Print the rest of your facts.** Your loop prints a name and a count. Add your other properties, and give each record real values for them. Run it one more time and look at it. This is the first version of the program you'll present.
+
+**5. Commit it:**
+
+```bash
+git add .
+```
+
+```bash
+git commit -m "The registry hands out a copy"
+```
+
 ### Commit as you go
 
-**Three of the tasks above hand you a commit message** — take them as they come rather than saving everything to the end.
-
-⚠️ **Only commits that change a file in `Project/` count**, and this week they all do. The rubric reads this repo's history, so a commit at the moment something starts working is worth more than one big one at midnight.
+**Every task above ends with a commit.** Make each one when you get there. Three commits is the minimum for the points, and a commit for each task gets you past it.
 
 ---
 
 ## Part 5 — The pull request
 
+**1. Push your branch:**
+
 ```bash
 git push -u origin the-registry
 ```
 
-GitHub answers that push with a URL. Open it (or go to your repo — there'll be a **Compare & pull request** banner), give it a title that says what changed, and open it.
+**2. Open your repo on GitHub**, and click the **Compare & pull request** button near the top.
 
-**[Read your own diff](lecture-notes.md#branch-pull-request-merge) before you merge it** — scroll down to the changed files. Nobody else is going to, and it catches more than you'd expect.
+**3. Give it a title that says what changed.** Then scroll down and [**read the changed files**](lecture-notes.md#branch-pull-request-merge). Green lines were added, and red lines were taken away. Nobody else is checking this one, so it's your chance to catch a mistake.
 
-Then merge it with the plain **"Merge pull request"** button.
+**4. Click `Create pull request`.**
+
+**5. Click `Merge pull request`, then `Confirm merge`.**
 
 > [!CAUTION]
-> **Not "Squash and merge", not "Rebase and merge".** All three are real and you'll meet the others at work — but only the plain merge leaves a **merge commit**, and that's what I read out of your repo to see you did the round trip. Squash-merging costs you 2 points for work you actually did.
+> **Not "Squash and merge", and not "Rebase and merge".** They're behind the arrow next to the green button. Neither one leaves a **merge commit**, and the merge commit is how your grade knows you did this. Using one of them costs 2 points for work you did.
 
-Finally, bring your laptop back in line:
+**6. Back in VS Code, go back to `main` and get the merge:**
 
 ```bash
 git checkout main
+```
+
+```bash
 git pull
 ```
 
-That last one is the step everybody forgets. The merge happened on GitHub; your machine doesn't know until you ask.
+⚠️ **Don't skip the `git pull`.** The merge happened on GitHub, and your computer doesn't have it until you pull. Next week starts from `main`.
 
 ---
 
@@ -389,7 +558,7 @@ That last one is the step everybody forgets. The merge happened on GitHub; your 
 
 **One URL in Canvas: your new project repo.**
 
-Your coursework repo isn't submitted. The lab lives there, and it's never collected.
+Your coursework repo isn't submitted any more. The labs live there, and nobody collects them.
 
 ---
 
@@ -417,18 +586,23 @@ Your coursework repo isn't submitted. The lab lives there, and it's never collec
 
 | What you see | What it means |
 |---|---|
-| `CS0272: ... the set accessor is inaccessible` | You're assigning to a `private set` property from outside the class. That's it working — call your own method instead. |
-| `CS0200: Property ... cannot be assigned to — it is read only` | The property has no `set` at all. Fine if it's meant to be constructor-only; otherwise you wanted `private set`. |
-| Program hangs, or `StackOverflowException` | A setter assigning to itself: `set { Name = value; }`. It must assign to the backing field: `set { _name = value; }`. |
-| `CS0102: ... already contains a definition for 'Name'` | The old `public string Name;` field is still there under the new property. Delete the field. |
-| Check 2 passes but 3 and 4 say **blocked** | They can't run until your record has properties. Same problem as check 2, not a new one. |
-| Check 3: "every settable property stored a nonsense value" | Your setters are rubber stamps. At least one needs an `if` in it — a property with an empty setter *is* a field, just longer to type. |
-| Check 5: "the Registry went from 2 records to 0" | `All()` is handing out `_items` itself. `return new List<Thing>(_items);` |
-| `CS5001: Program does not contain a static 'Main' method` | `Project/Program.cs` is empty — you selected all and deleted without pasting. The block in [Part 4](#and-a-programcs-that-runs) goes there. **A build failure zeroes all five checks**, so this looks far worse than it is. |
-| `NewItem exists, but not with the parameters the homework asks for` | It takes **exactly one `string`** — yours takes more. Give your constructor's extra parameters defaults and let `NewItem` pass just the name. The message prints `yours:` and `wanted:` side by side. |
-| `Assembly.Load("Project")` failed / no tests ran | The console project isn't called `Project`, or it isn't beside `Project.Checks` at the top of your repo. |
-| `git push` → `src refspec ... does not match any` | You're on a branch with no commits on it. Commit first, then push. |
-| No **Compare & pull request** banner on GitHub | You pushed to `main` instead of a branch. `git checkout -b the-registry`, push that. |
-| `MSB1003: Specify which project` | You're in the wrong window. This homework runs from your **project** repo's window; the lab runs from the coursework one. |
+| `CS0246: The type or namespace name 'FILL_THIS_IN' could not be found` | You pasted a hint and the blank is still in it. In Task 2 it's a type, like `int`. In Task 5 it's the name of your record. |
+| `CS0103: The name 'FILL_THIS_IN' does not exist in the current context` | The same thing, from Task 3 or Task 4. Task 3 needs [your rule](lecture-notes.md#a-property-is-a-field-with-a-doorman). Task 4 needs the line that adds one. |
+| `CS0246: The type or namespace name 'Thing' could not be found` | You renamed the class and missed one. Search all three files for `Thing`. |
+| `CS0272: ... the set accessor is inaccessible` | A line outside your record is writing to a `private set` property. [Call your method instead.](lecture-notes.md#private-set--the-one-to-slow-down-on) |
+| `CS0200: Property ... cannot be assigned to -- it is read only` | [That property has no `set` at all.](lecture-notes.md#and-when-it-should-never-change-at-all) If its value has to change later, give it a `private set` and a method. |
+| The program stops with `Stack overflow` | A `set` is writing to its own property: `set { Name = value; }`. [It has to write to the private field](lecture-notes.md#a-property-is-a-field-with-a-doorman): `_name = value;`. |
+| `CS0102: ... already contains a definition for 'Name'` | The old line is still there next to the new property. Delete the old one. |
+| Checks 3 and 4 say **Blocked** | They need properties to look at. Do Task 2 first. |
+| Check 3 says every settable property *stored a nonsense value* | None of your `set`s has an `if` in it. One of them needs a rule. |
+| Check 5 says the Registry *went from 2 records to 0* | `All()` hands out the real list. [Return a copy.](lecture-notes.md#the-class-that-holds-the-collection) |
+| `CS5001: Program does not contain a static 'Main' method` | `Project/Program.cs` is empty. Paste [the block in Part 4](#and-a-programcs-that-runs) into it. |
+| `NewItem exists, but not with the parameters the homework asks for` | [`NewItem` takes one `string`](lecture-notes.md#the-one-class-whose-shape-isnt-up-to-you), and yours takes more. Give your constructor's extra parameters a default. |
+| The checks can't find your program, or no checks run | The program isn't called `Project`, or it isn't next to `Project.Checks` at the top of your repo. |
+| `git push` says `src refspec main does not match any` | Either nothing is committed yet, or git named your first branch `master`. Commit first. If it still fails, run `git branch -M main` and push again. |
+| `git push` says `src refspec the-registry does not match any` | You never made the branch. Run `git checkout -b the-registry`, and push again. |
+| There's no **Compare & pull request** button | Click *Pull requests*, then *New pull request*, and choose `the-registry`. If it isn't in the list, the branch hasn't been pushed. |
+| `MSB1003: Specify which project` | The command is missing its last part. It's `dotnet run --project Project` and `dotnet test Project.Checks`. |
+| It can't find `Project` at all | You're in your coursework window. This homework runs in your project's window. |
 
 **Prev:** [Week 4 Lab — The Rotation That Fights Back](lab/) · **Next:** [Week 5 Homework — Find One, or Find Nothing](../week-05/homework.md)

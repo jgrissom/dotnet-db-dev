@@ -1,462 +1,936 @@
-# Week 4 Demo — The Board That Defends Itself 🧊
+# Week 4 Demo — Who Is Allowed to Change This? 📻
 
-**Haldane Station · duty console · day 233**
+**KDXR 88.1 · the overnight desk · the same station they work on**
 
-Tonight the class you have shown them since week 3 gets convicted. It has been on screen all term as four public fields, and nobody has said a word about it. One typed correction at −39 is all it takes.
+Tonight is about who can change what. You put a switchboard on the desk: a class for one caller, and a class that holds all of them. Three times, a line of ordinary code changes something it shouldn't, and each time the class gets a way to stop it. The students do the same work on the songs in the rotation. After the second break you start a project of your own, in a new repository, and take one change through a branch, a pull request and a merge.
 
-> **The shape of the night:** a class nobody complained about → a blank that gets in → a door instead of a hole → a fact nothing can rewrite → and a repo of their own.
+> **The shape of the night:** a list that gets reordered by accident → a request that goes blank → the wrong person renamed → pick a topic → a repository, a branch, a pull request. **Five lab blocks sit between them, and the last one starts the homework.**
 
-**Total: ~95 minutes across the evening**, in the timing table's segments.
+**Total: ~107 minutes at the front of the room, in seven segments, and five lab blocks between them.** The lesson plan's timing table has the minutes.
+
+> [!IMPORTANT]
+> **The list that flips in §2, the blank request in §3 and the wrong name in §4 are mistakes you make on purpose. Don't announce them.** Each one works because the room sees it go wrong before you say anything.
 
 ---
 
 ## 0 · Before class
 
-- [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-04/demo/script.html) and confirm the top line says *day 233*. If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
-- [ ] **[`dutyconsole.com`](https://dutyconsole.com) on the projector as they arrive.** Week 4's board is up. Say nothing about it
-- [ ] ⚠️ **Put week 3's folder back to its finished state — §1 copies out of it.** Whatever you did to it while rehearsing, this makes tonight's carry-forward correct:
-  ```bash
-  cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework \
-    && cp ~/Repos/dotnet-db-dev-answer-keys/week-03/demo-starter/Haldane/*.cs week-03/Haldane/
-  ```
-  - 💡 **The answer key is the source of truth, not your own repo** — and those files are **class-ready**, so nothing you copy in can put a spoiler on the projector. The instructor notes live beside them in `demo-starter/NOTES.md`
-  - ⚠️ **No `week-03/Haldane` at all?** Make it first, from the same place:
+**The starting state, and check it before anything else:**
 
-    ```bash
-    cd ~/Repos/dotnet-db-dev-course/instructor/dotnet-db-coursework \
-      && dotnet new console -o week-03/Haldane \
-      && dotnet add week-03/Haldane package Spectre.Console --version 0.57.2
-    ```
+```text
+dotnet-db-coursework/      ← open in VS Code. Where week 3 left it: week-01, week-02, week-03, .gitignore, README.md
+dotnet-db-starters/        ← a clone you can push to, next to it
+```
 
-    Then run the copy above.
-- [ ] **Commit the restore before you start — it always shows up as changes, and that is expected.** The answer key's files carry explanatory comments the cue sheet never types, so the copy above rewrites yours with an annotated version: **comments and blank lines only, never logic.** Commit it on `main` so tonight's first commit is tonight's work and nothing else
+- [ ] **Check the published sheet is current.** Open [the hosted cue sheet](https://jgrissom.github.io/dotnet-db-dev/week-04/demo/script.html) and confirm the title says *Who Is Allowed to Change This?* If it doesn't, the Pages deploy is behind — **the markdown is the truth**; you lose checkboxes and Copy buttons, nothing else
+- [ ] ⚠️ **Your own repository, clean, and on GitHub.** From the VS Code terminal of your `dotnet-db-coursework`:
 
   ```bash
-  git add . && git commit -m "week 3 demo, restored from the answer key"
+  git status
   ```
 
-- [ ] **VS Code open on the demo repo's top** — `dotnet-db-coursework`, exactly where week 3 left it, with `week-01/` through `week-03/` in it
+  You want `Your branch is up to date with 'origin/main'` and `nothing to commit, working tree clean`
+- [ ] ⚠️ **Rehearsed already? Put the repository back.** In the Explorer, delete `week-04`. Then:
+
+  ```bash
+  git add . && git commit -m "back to the end of week 3" && git push
+  ```
+
+- [ ] ⚠️ **Rehearsed already? Then `demo/week-04/` in the starters repo has your rehearsal files in it.** Clear it after your last rehearsal
+
+  ```bash
+  git -C ../dotnet-db-starters rm -r --quiet demo/week-04 && git -C ../dotnet-db-starters commit -m "demo: clear week 4" && git -C ../dotnet-db-starters push
+  ```
+
+  `did not match any files` means it is already empty
+- [ ] ⚠️ **Rehearsed §6? Then `lighthouse-log` already exists in two places.** Delete the folder on your computer. On GitHub, open the repository, go to **Settings**, and use **Delete this repository** at the bottom of the page. Or pick a new name tonight, and use it wherever this sheet says `lighthouse-log`
+- [ ] ⚠️ **Update the starters clone, and prove you can push from it.** Tonight you push to it three times
+
+  ```bash
+  git -C ../dotnet-db-starters pull
+  ```
+
+  ```bash
+  git -C ../dotnet-db-starters push
+  ```
+
+  `Everything up-to-date` is the answer you want
+- [ ] **Two browser tabs:** the lab README (`week-04/lab/README.md` on GitHub), and GitHub itself, **signed in as you**. §6 makes a repository and opens a pull request in front of the room
+- [ ] Terminal and editor fonts sized for the back row. **Make the terminal panel tall.** The desk prints two tables tonight
 - [ ] 💡 **What *Highlight* means in this sheet:** select the code you are talking about, so the back row can see which part you mean. A word: double-click it. A phrase: drag across it. A whole line: click its line number in the left margin
-- [ ] ⚠️ **Delete `week-04/` from the demo repo if you've rehearsed.** `dotnet new` refuses to overwrite, and §1 starts with it
-- [ ] **A browser tab signed in to GitHub**, on the demo repo. §7 opens a real pull request in front of them
-- [ ] **Lids down for the demo** — *"you'll write all of this yourself in the lab, on a station of your own"*
 
 ---
 
-## 1 · The class nobody complained about *(slide 2)*
+## 1 · Welcome *(slide 1)*
 
-- [ ] 🎞️ **GO TO SLIDE 2** — *What's wrong with this class?* · *"this has been on the board since week 3. Nobody has complained about it, including me. Have a look at it and tell me what's wrong with it"*
-- [ ] **Let them look.** 🎯 **The honest answer is "nothing", and that is the answer you want.** If somebody says *"they should be private"* — *"why?"* — and let them try to finish the sentence. Most rooms cannot, because it has always been a rule rather than a reason
-- [ ] *"Right. Nothing is wrong with it. It compiles, it runs, the board draws. Hold that thought for about four minutes"*
-
-- [ ] **Make this week's folder.** *"Third time you've watched this — and this week you do it for real, in a repo of your own, before you go to bed"*
-
-  ```bash
-  dotnet new console -o week-04/Haldane
-  ```
-
-- [ ] **Carry last week forward — all three files.** *"Everything the desk was last time, moved across in one line"*
-
-  ```bash
-  cp week-03/Haldane/Conditions.cs week-03/Haldane/SignOut.cs week-03/Haldane/Program.cs week-04/Haldane/
-  ```
-
-- [ ] **Add the package** — the board needs it, same as last week
-
-  ```bash
-  dotnet add week-04/Haldane package Spectre.Console --version 0.57.2
-  ```
-
-- [ ] ⚠️ **Reload the window.** Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`** — VS Code learned this folder's projects when it opened, and `week-04` did not exist then
-
-  ```
-  Developer: Reload Window
-  ```
-
-- [ ] **One edit, in `week-04/Haldane/Program.cs`.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`day 226`** — one hit, in the banner. Make it **`day 233`**
-- [ ] 💡 *"A week has passed on the ice"*
-
-- [ ] **Run it.** The desk they built last time, working
-
-  ```bash
-  dotnet run --project week-04/Haldane
-  ```
-
-  ```
-  ┌───────┬───────────┬─────────┬──────────┐
-  │ TIME  │ NAME      │ REASON  │ EXPECTED │
-  ├───────┼───────────┼─────────┼──────────┤
-  │ 14:20 │ Okonkwo   │ MET RUN │ 15:00    │
-  │ 14:20 │ Reyes     │ DIG OUT │ 14:45    │
-  │ 09:05 │ Lindqvist │ FUEL    │ 10:30    │
-  └───────┴───────────┴─────────┴──────────┘
-  3 people outside.
-
-  [o]ut  [w]ho  [q]uit:
-  ```
-
-- [ ] 🎯 **Press `q` and say what just happened, because it is the week's premise:** *"that is last week's program. I have not written a line tonight — I copied three files and changed a date. From here on, this is one program that grows, which is exactly what your own project is about to be"*
-- [ ] 📖 **Then open `week-04/Haldane/SignOut.cs` and leave it on screen.** *"Four public fields and a constructor. That is the whole class, and it has been on that board since last week"*
-
-- [ ] **Start the branch.** Silent — the habit, not a lesson
-
-  ```bash
-  git checkout -b board-that-defends-itself
-  ```
-
-- [ ] **And save the week before changing a line of it.** Silent
-
-  ```bash
-  git add . && git commit -m "week 4: the desk, carried forward"
-  ```
+- [ ] **Slide 1 is already up as the room settles.** It names tonight's theme. Read it to them in one go
+- [ ] 📖 **Read the slide:** *"Tonight is about who is allowed to change what. We make a list that only its own class can change. We write a property that can turn down a bad value. We make a number that everybody can read and only one class can move. In your lab, you do that for the songs. Then you pick a topic, and start a project that you build for the rest of the semester."*
+- [ ] 📖 **The deal for the night:** *"I work for a few minutes, then you work on your own copy. After three of the segments I send you my files, and the lab gives you the commands that copy them in. Lids down while I work, lids up for each lab block."*
 
 ---
 
-## 2 · A correction, and what it costs *(slides 3–4)*
+## Lab A · Task 1 — 15 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 3** — *A correction, at −39* · *"Reyes gets on the radio. The vent is worse than it looked, she'll be another half hour. The duty officer has to change her return time — and right now the desk has no button for that"*
+- [ ] **Lids up. Put the lab README up in the browser, at *Task 1 in full*.** Do its steps on your own machine at the same time as the room. You need week 4 in your folder for §2
+- [ ] 📖 *"Task 1: copy week 4 in and commit it. Then run the desk and try to play a song. There is nothing to write yet. Stop at the stop note after Task 1."*
+- [ ] 🎯 **Circulating:** an empty table is the right result. Ask *"Program.cs loads three songs. Where did they go?"*
+- [ ] ⚠️ **Yours committed too?** Your own `week-04` has to be in and committed before §2
+- [ ] 💡 **Say this once, so nobody thinks your screen is broken:** *"My rotation stays empty all night. Filling it is your job. I'm working on the callers."*
 
-- [ ] **Add the action.** In `week-04/Haldane/Program.cs`, <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`void LookSomebodyUp`** — one hit. Paste this **directly above it**
+---
+
+## 2 · A list only its own class can change
+
+### The people on the line
+
+- [ ] **Lids down.** 📖 *"The desk plays songs. It also has a phone, and I want the desk to show who is on the line. I start with a class for one caller."*
+- [ ] **Make a new file in `week-04/Lab`.** Right-click the `Lab` folder in the Explorer → *New File…* → name it `Caller.cs`. Paste this into it
 
   ```csharp
-  void AmendABackBy()
+  public class Caller
   {
-      Console.Write("  Whose back-by is changing: ");
-      string name = Console.ReadLine() ?? "";
-      Console.Write("  New back-by: ");
-      string newTime = Console.ReadLine() ?? "";
+      public string Name;
+      public string Request;
 
-      foreach (SignOut s in outside)
+      public Caller(string name, string request)
       {
-          if (s.Name == name)
-          {
-              s.Expected = newTime;
-              return;
-          }
+          Name = name;
+          Request = request;
       }
-
-      AnsiConsole.MarkupLine($"[{Amber}]  Nobody outside by that name.[/]");
   }
-
   ```
 
-- [ ] 📖 **Nothing to change here — talk the paste through in one sentence:** *"ask who, ask for the new time, walk the board, find her row, write it in"*
-- [ ] 🎯 **Then highlight the line `s.Expected = newTime;` and leave it highlighted.** *"That is the line. A correction comes in over the radio, and we reach into the record and set the field. Some of us would write exactly that"*
-- [ ] 💡 **Why that one line gets the attention, and it is the only reason to dwell:** §3's payoff is that it keeps working untouched after `Expected` stops being a field. Nothing else in this method matters tonight
-
-- [ ] **Then wire it to a key.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`case "w":`** — one hit. Paste this directly above it
+- [ ] 📖 *"A name, what they want to hear, and a constructor that fills in both."*
+- [ ] 📖 **Before the next file:** *"Now something to hold all of the callers. I'm calling it Switchboard. It has a list, and a method that puts a caller in the list."*
+- [ ] **Another new file, `Switchboard.cs`.** Paste this into it
 
   ```csharp
-          case "a":
-              AmendABackBy();
+  public class Switchboard
+  {
+      public List<Caller> Callers = new List<Caller>();
+
+      public void Add(Caller caller)
+      {
+          Callers.Add(caller);
+      }
+  }
+  ```
+
+- [ ] 📖 *"Now the desk needs to make a switchboard, and put two people on it."* **Open `week-04/Lab/Program.cs`. Search for this with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> — one hit:**
+
+  ```text
+  rotation.Add(new Song("Long Way Round"
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+
+  // Two people are already on the line.
+  var switchboard = new Switchboard();
+  switchboard.Add(new Caller("Dorothy", "something with strings"));
+  switchboard.Add(new Caller("Bex", "that one again"));
+  ```
+
+- [ ] 📖 **Highlight `new Switchboard()`:** *"This makes one switchboard. It is an object, and it has its own list inside it. Then I add Dorothy, and then Bex."*
+- [ ] 📖 *"And the desk should draw the callers every time it draws the songs."* Search for this — one hit:
+
+  ```text
+  [{Dim}]{rotation.Count} in rotation
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+      DrawCallers();
+  ```
+
+- [ ] 📖 **Before the last paste:** *"DrawCallers doesn't exist yet. It makes a table with one row for each caller. The DJ wants the newest call at the top, so I turn the list around first."* **Press <kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd> to get to the end of the file, and paste**
+
+  ```csharp
+
+  // The people on the line, with the newest call at the top.
+  void DrawCallers()
+  {
+      List<Caller> callers = switchboard.Callers;
+      callers.Reverse();
+
+      var table = new Table()
+          .Border(TableBorder.Rounded)
+          .BorderColor(Color.FromHex(Dim))
+          .AddColumn($"[{Dim}]CALLER[/]")
+          .AddColumn($"[{Dim}]WANTS[/]");
+      foreach (Caller caller in callers)
+      {
+          table.AddRow(Markup.Escape(caller.Name), Markup.Escape(caller.Request));
+      }
+      AnsiConsole.Write(table);
+  }
+  ```
+
+- [ ] 📖 **Highlight `callers.Reverse();`:** *"Reverse turns a list around. The last one becomes the first one."*
+- [ ] **Run it.** DJ name, then stop and look at the callers
+
+  ```bash
+  dotnet run --project week-04/Lab
+  ```
+
+  ```
+  │ Bex     │ that one again         │
+  │ Dorothy │ something with strings │
+  ```
+
+- [ ] 📖 *"Dorothy called first and Bex called second. Bex is the newest, so Bex is at the top. That is right."*
+- [ ] ⚠️ **Do not announce this. Press `p`.** The rotation is empty, so nothing plays, and the desk draws itself again
+
+  ```
+  │ Dorothy │ something with strings │
+  │ Bex     │ that one again         │
+  ```
+
+- [ ] ⚠️ **Wait. Then press `p` once more.** Bex is back on top. 📖 *"Nobody called. I pressed one key, and the callers changed places. Why?"* Take answers, then `q`
+- [ ] 📖 **Highlight `switchboard.Callers` in `DrawCallers`, then `callers.Reverse();`:** *"This line asks the switchboard for its list, and it gets the real one. The next line turns the real one around. So every time the desk draws the callers, it also changes them."*
+- [ ] 📖 *"Drawing something should not change it. But the list is public, so any line in the program can change it. C# has no way to know that I didn't mean to."*
+
+### Private
+
+- [ ] 📖 **Before you change it:** *"I want the switchboard to be the only class that can touch this list. So I make it private."* **In `Switchboard.cs`, search for this — one hit:**
+
+  ```text
+  public List<Caller> Callers
+  ```
+
+- [ ] **Select from that line down to and including `Callers.Add(caller);`, and paste over them**
+
+  ```csharp
+      private readonly List<Caller> _callers = new List<Caller>();
+
+      public void Add(Caller caller)
+      {
+          _callers.Add(caller);
+  ```
+
+- [ ] 📖 **Highlight `private`:** *"Private means that only the code inside this class can use it. Add is inside the class, so Add still works."*
+- [ ] 📖 **Highlight `_callers`:** *"The underscore is a habit C# programmers have. It tells whoever is reading that this one is private."*
+- [ ] 💡 **If somebody asks about `readonly`:** *"It means this variable always holds this same list. You can still add to the list."*
+- [ ] **Build it**
+
+  ```bash
+  dotnet build week-04/Lab
+  ```
+
+  ```
+  error CS1061: 'Switchboard' does not contain a definition for 'Callers'
+  ```
+
+- [ ] 📖 *"The compiler found the line that was reaching in. That line still has a real job, though. It needs the callers so it can draw them."*
+- [ ] 📖 **Say what comes next:** *"So the switchboard gets two more members. Count says how many callers there are. All hands the callers to whoever asks."* **In `Switchboard.cs`, select the very last line of the file, the final `}`, and paste over it**
+
+  ```csharp
+
+      public int Count => _callers.Count;
+
+      public List<Caller> All()
+      {
+          return _callers;
+      }
+  }
+  ```
+
+- [ ] 📖 **Highlight the `Count` line:** *"This is a property, and nothing is stored in it. Every time somebody asks for Count, it asks the list."*
+- [ ] **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  List<Caller> callers = switchboard.Callers;
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+      List<Caller> callers = switchboard.All();
+  ```
+
+- [ ] 📖 *"And I'll print the count under the table."* Search for this — one hit:
+
+  ```text
+  AnsiConsole.Write(table);
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+      AnsiConsole.MarkupLine($"[{Dim}]{switchboard.Count} on the line.[/]");
+  ```
+
+- [ ] ⚠️ **Do not announce this either. Run it.** DJ name, then `p`, then `p` again, then `q`
+
+  ```bash
+  dotnet run --project week-04/Lab
+  ```
+
+  ```
+  │ Dorothy │ something with strings │
+  │ Bex     │ that one again         │
+  ```
+
+- [ ] ⚠️ **Wait until somebody says it.** The callers still change places. 📖 *"The list is private now, and the desk still turned it around. How did it get the list?"*
+- [ ] 📖 **Highlight `return _callers;` in `Switchboard.cs`:** *"I gave it away. The list is private, and this line hands it to anybody who asks. So the private did nothing."*
+- [ ] 📖 **Before you fix it:** *"I want to hand out a different list with the same callers in it. Then they can turn theirs around, and mine stays the way it was."* Search for this — one hit:
+
+  ```text
+  return _callers;
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+          return new List<Caller>(_callers);
+  ```
+
+- [ ] 📖 **Highlight `new List<Caller>(_callers)`:** *"This makes a new list, and copies the callers into it."*
+- [ ] **Run it.** DJ name, then `p`, then `p` again, then `q`
+
+  ```bash
+  dotnet run --project week-04/Lab
+  ```
+
+  ```
+  │ Bex     │ that one again         │
+  │ Dorothy │ something with strings │
+  ╰─────────┴────────────────────────╯
+  2 on the line.
+  ```
+
+- [ ] 📖 *"Bex stays at the top, however many times I press the key. The desk turned its own copy around."*
+- [ ] **Commit it. Silent**
+
+  ```bash
+  git add . && git commit -m "Week 4: a switchboard that owns its list"
+  ```
+
+- [ ] **Push it to the starters repo — one block copies the files there, commits there, and pushes.** `main -> main` at the end means it reached GitHub
+
+  ```bash
+  mkdir -p ../dotnet-db-starters/demo/week-04 && cp week-04/Lab/Program.cs week-04/Lab/Caller.cs week-04/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-04/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 4 demo: the switchboard" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+- [ ] ⚠️ **An error stops the block where it happened.** If the commit went through and only the push failed, don't run the block again: it stops at *nothing to commit*. Run only the last part, from `git -C ../dotnet-db-starters pull --rebase` on
+
+---
+
+## Lab B · Task 2 — 16 minutes
+
+- [ ] **Lids up. The lab README, at *Task 2 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 2: first copy my three files in. Then write Add, Count and All for the rotation. They are the same three members my switchboard has. Then press g, and read what the desk tells you. Stop at the stop note after Task 2."*
+- [ ] 🎯 **Everybody presses `g`.** Two of its three attacks get in, and that is what §3 is about. Ask *"Which one did your copy stop?"*
+- [ ] 🎯 **Over a shoulder:** if *the whole rotation* says *got in*, `All` is handing out `_songs`. Ask *"Whose list is that?"*
+
+---
+
+## 3 · A property that can say no
+
+### A blank request
+
+- [ ] **Lids down.** 📖 *"Pressing g wrote a blank title onto one of your songs. The same thing can happen to my callers, and it doesn't take a glitch. It takes somebody pressing Enter too early."*
+- [ ] 📖 **Say what you are adding:** *"I'm giving the desk two more keys. c takes a new call. r is for somebody who rings back because they changed their mind."* **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  [p]lay  [a]dd  [g]  [q]uit
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+      Console.Write("[p]lay  [a]dd  [c]all  [r]ings back  [g]  [q]uit: ");
+  ```
+
+- [ ] **Search for this — one hit:**
+
+  ```text
+  case "g":
+  ```
+
+- [ ] **Click at the very start of that line and paste.** The new lines go in above it
+
+  ```csharp
+          case "c":
+              TakeCall();
+              break;
+
+          case "r":
+              RingBack();
               break;
 
   ```
 
-- [ ] **And put it on the desk.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`[o]ut  [w]ho`** — one hit. Make that line read
+- [ ] **Press <kbd>⌘↓</kbd> / <kbd>Ctrl+End</kbd> to get to the end of the file, and paste**
 
   ```csharp
-      Console.Write("[o]ut  [a]mend  [w]ho  [q]uit: ");
+
+  void TakeCall()
+  {
+      Console.Write("  Who is it: ");
+      string name = Console.ReadLine() ?? "";
+      Console.Write("  What do they want: ");
+      string request = Console.ReadLine() ?? "";
+
+      switchboard.Add(new Caller(name, request));
+  }
+
+  // Somebody rings back, because they changed their mind.
+  void RingBack()
+  {
+      Console.Write("  Who is it: ");
+      string name = Console.ReadLine() ?? "";
+      Console.Write("  What do they want now: ");
+      string request = Console.ReadLine() ?? "";
+
+      foreach (Caller caller in switchboard.All())
+      {
+          if (caller.Name == name)
+          {
+              caller.Request = request;
+          }
+      }
+  }
   ```
 
-- [ ] **Run it.** Press `a`, amend **Reyes** to **15:15** — the ordinary case, and it works
+- [ ] 📖 **Highlight the `foreach` in `RingBack`, then the line `caller.Request = request;`:** *"RingBack asks who it is, and what they want now. It looks for a caller with that name. When it finds one, it writes the new request over the old one."*
+- [ ] **Run it.** DJ name, then `r`, `Dorothy`, `the slow one`
 
   ```bash
-  dotnet run --project week-04/Haldane
+  dotnet run --project week-04/Lab
   ```
 
   ```
-  │ 14:20 │ Reyes     │ DIG OUT │ 15:15    │
+  │ Dorothy │ the slow one   │
   ```
 
-- [ ] 💥 **Stay in the program — press `a` again, `Reyes` again, and this time press Enter without typing a time.** *"The duty officer is wearing gloves — it's minus thirty-nine. They hit Enter a beat early"*
+- [ ] 📖 *"Dorothy rang back and changed her mind, and the desk has her new request."*
+- [ ] ⚠️ **Do not announce this. Stay in the program. Press `r`, type `Dorothy`, and at the last question press <kbd>Enter</kbd> without typing anything.** Then `q`
 
   ```
-  │ 14:20 │ Okonkwo   │ MET RUN │ 15:00    │
-  │ 14:20 │ Reyes     │ DIG OUT │          │
-  │ 09:05 │ Lindqvist │ FUEL    │ 10:30    │
-  └───────┴───────────┴─────────┴──────────┘
-  3 people outside.
+  │ Bex     │ that one again │
+  │ Dorothy │                │
   ```
 
-- [ ] 🎞️ **GO TO SLIDE 4** — *Nothing happened* · 🎯 **ask, then shut up:** *"what went wrong?"* — and let it hang. The answer is nothing. *"No exception, no warning, no squiggle"*
-- [ ] 🎯 **The consequence, in station terms, said slowly:** *"the board still says three people are outside. It is perfectly happy. And it has quietly thrown away the only fact that would have told anybody Reyes is late"*
-- [ ] ⚠️ **Do not fix it yet, and do not quit the program.** The desk is still sitting there with a blank in it — leave it on screen while you start §3
+- [ ] ⚠️ **Wait.** Then: 📖 *"I pressed Enter too early, and Dorothy's request is gone. The desk did not crash, and it did not warn me. Now nobody knows what to play for her."*
+- [ ] 📖 **Open `Caller.cs` and highlight `public string Request;`:** *"Request is a public field. Any line in the program can write anything into it, and a blank is as good as a song title. A field has nowhere to put a rule."*
 
----
+### The property
 
-## 3 · A door instead of a hole *(slides 5–7)*
+- [ ] 📖 **Before you change it:** *"I want a caller to turn down a blank request, and keep the one it had. For that I need some code to run whenever somebody sets the request. A property does that."* **In `Caller.cs`, search for this — one hit:**
 
-- [ ] 🎞️ **GO TO SLIDE 5** — *What a public field is* · *"a public field is a hole in the wall of your class. Anything, anywhere, any time, can write anything into it — and there is nowhere to put rules"*
-- [ ] 🎞️ **GO TO SLIDE 6** — *A property is a door* · *"so we put somebody at the door to enforce the rules"*
+  ```text
+  public string Request;
+  ```
 
-- [ ] **In `SignOut.cs`, replace the `public string Expected;` line** with the field and the property
+- [ ] **Select that whole line and paste over it**
 
   ```csharp
-      private string _expected = "unknown";
+      private string _request = "anything";
 
-      public string Expected
+      public string Request
       {
-          get { return _expected; }
+          get { return _request; }
           set
           {
               if (!string.IsNullOrWhiteSpace(value))
               {
-                  _expected = value.Trim();
+                  _request = value.Trim();
               }
           }
       }
   ```
 
-- [ ] 📖 **Three things, and name them in this order** — *"`_expected` is the private one; the underscore is just how people write it. `value` is a keyword — inside a `set` it's whatever was on the right of the equals, and you never declare it. And the `if` is the entire point: that `set` is a method, and the `if` runs inside it on the way in"*
-
-- [ ] 🎞️ **GO TO SLIDE 7** — *The caller never noticed* · 🎯 **point at what did *not* change** — the line on the slide is the one still sitting in `AmendABackBy`: *"that is character for character what I typed before I touched `SignOut.cs`. It still reads like a field and it's still written like a field"*
-
-- [ ] **Run it, and do exactly what broke it.** Press `a`, `Reyes`, then Enter without typing a time
-
-  ```bash
-  dotnet run --project week-04/Haldane
-  ```
-
-  ```
-  │ 14:20 │ Reyes     │ DIG OUT │ 14:45    │
-  ```
-
-- [ ] 🎯 *"The blank never happened. The old time is still there. Nothing crashed, nothing was announced — the bad value simply did not get in"*
-- [ ] 💡 **If somebody asks "shouldn't it throw?"** — *"sometimes yes, and choosing between them is a real design decision. It's week 13's whole subject"*. Then move on
-
-- [ ] **Save it.** Silent
+- [ ] 📖 **Highlight `private string _request`:** *"The request is stored here now, and this one is private."*
+- [ ] 📖 **Highlight the `get` line:** *"When somebody reads Request, the get runs, and it hands back what is stored."*
+- [ ] 📖 **Highlight the word `set`, then `value` inside the `if`:** *"When somebody writes to Request, the set runs. value is whatever they tried to write. I don't declare it, because C# makes it for me."*
+- [ ] 📖 **Highlight the whole `if`:** *"If the value is not blank, store it. If it is blank, do nothing, and the old request stays."*
+- [ ] 📖 **Go back to `Program.cs` and highlight `caller.Request = request;`:** *"I didn't change this line. It looks the same as when Request was a field. Now it runs my code."*
+- [ ] **Run it.** DJ name, then `r`, `Dorothy`, `the slow one`. Then `r`, `Dorothy`, and <kbd>Enter</kbd>
 
   ```bash
-  git add . && git commit -m "A door on Expected, instead of a hole"
+  dotnet run --project week-04/Lab
+  ```
+
+  ```
+  │ Dorothy │ the slow one   │
+  ```
+
+- [ ] 📖 *"I sent it a blank, and Dorothy still wants the slow one."*
+- [ ] **Stay in the program. Press `c`, type `Ray`, and press <kbd>Enter</kbd> at the last question.** Then `q`
+
+  ```
+  │ Ray     │ anything       │
+  ```
+
+- [ ] 📖 *"Ray is new, and Ray didn't say what to play. The constructor sets Request, so the blank was turned down there too. The word anything is what I put in the private field to start with."*
+- [ ] 💡 **If somebody asks whether it should crash instead:** *"Sometimes it should. Choosing between those two is week 13."*
+
+### A property that isn't stored
+
+- [ ] 📖 **Before you paste:** *"When the DJ plays a request, they read out who it's for. I want the caller to make that sentence."* **In `Caller.cs`, search for this — one hit:**
+
+  ```text
+  public Caller(string name, string request)
+  ```
+
+- [ ] **Click at the very start of that line and paste.** The new lines go in above it
+
+  ```csharp
+      public string Dedication => $"{Request}, for {Name}";
+
+  ```
+
+- [ ] 📖 **Highlight the whole line:** *"This property has no private field. It builds the sentence every time somebody asks. There is no set, because there is nothing to store."*
+- [ ] **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  caller.Request = request;
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+              AnsiConsole.MarkupLine($"  [{Coral}]To read out:[/] [{Fg}]{Markup.Escape(caller.Dedication)}[/]");
+  ```
+
+- [ ] **Run it.** DJ name, then `r`, `Dorothy`, `the slow one`. Then `r`, `Dorothy`, `something loud`. Then `q`
+
+  ```bash
+  dotnet run --project week-04/Lab
+  ```
+
+  ```
+  To read out: the slow one, for Dorothy
+  ```
+
+  ```
+  To read out: something loud, for Dorothy
+  ```
+
+- [ ] 📖 *"The request changed, and the sentence changed with it. If I had stored the sentence, I would have to remember to update it every time."*
+- [ ] **Commit it. Silent**
+
+  ```bash
+  git add . && git commit -m "Week 4: a request that refuses a blank"
+  ```
+
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
+
+  ```bash
+  cp week-04/Lab/Program.cs week-04/Lab/Caller.cs week-04/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-04/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 4 demo: a property that refuses" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
   ```
 
 ---
 
-## 4 · Some things should never change *(slide 8)*
+## ☕ Break — 10 minutes
 
-- [ ] 🎯 **Set the trap first.** *"While I'm in here — I noticed a typo in Okonkwo's name last week. I'll just fix it"*
+---
 
-- [ ] **Paste the typo.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`"Lindqvist", "FUEL"`** — one hit, the last of the three seeded rows. Paste this on the line below it
+## Lab C · Tasks 3 and 4 — 25 minutes
 
-  ```csharp
-  outside[2].Name = "Okonkow";
+- [ ] **Lids up. The lab README, at *Task 3 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 3: make Title and Artist refuse a blank, the way my Request does. Task 4: make Seconds refuse a number that can't be right, and work out the length from it. After each one, press g and see what gets stopped. Stop at the stop note after Task 4."*
+- [ ] 🎯 **Circulating:** `CS0102` means the old field is still there next to the new property. Ask *"How many things in this class are called Title?"*
+- [ ] 🎯 **A desk that stops with a stack overflow** has a `set` that writes to the property and not to the private field. Ask *"What runs when you write to Title?"*
+
+---
+
+## 4 · Facts nobody else can change *(slide 2)*
+
+### The wrong person
+
+- [ ] **Lids down.** 📖 *"Bex told me that her full name is Beatrix. I'll fix it."* **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  switchboard.Add(new Caller("Bex"
   ```
 
-- [ ] **Run it.** It compiles, it runs, and **the wrong person is now on the ice**
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+  switchboard.All()[0].Name = "Beatrix";
+  ```
+
+- [ ] ⚠️ **Do not announce this. Run it.** DJ name, then `q`
 
   ```bash
-  dotnet run --project week-04/Haldane
+  dotnet run --project week-04/Lab
   ```
 
   ```
-  │ 09:05 │ Okonkow │ FUEL    │ 10:30    │
+  │ Bex     │ that one again         │
+  │ Beatrix │ something with strings │
   ```
 
-  > The NAME column gets narrower, because the table measures what's in it and `Okonkow` is shorter than `Lindqvist`. Don't mention it; it's last week's lesson still working.
+- [ ] ⚠️ **Wait. Somebody will ask where Dorothy went.** 📖 *"Dorothy is gone. Position zero is the first person who called, and that was Dorothy. I renamed the wrong person, and nothing stopped me."*
+- [ ] 📖 **Before you change it:** *"The desk writes down who called when they call. After that, nothing in this program should change it. So Name doesn't need a rule for what it accepts. It needs to accept nothing."* **In `Caller.cs`, search for this — one hit:**
 
-- [ ] 🎯 **Two things wrong, and the room usually only sees one:** *"I've misspelled it. But look at the row — that's Lindqvist's sign-out. I've just renamed somebody else, and the board took it"*
-- [ ] 🎞️ **GO TO SLIDE 8** — *Some facts are not editable* · *"a sign-out is a record of something that happened. You don't get to edit who it was"*
+  ```text
+  public string Name;
+  ```
 
-- [ ] **In `SignOut.cs`, replace the three remaining field lines** — `Time`, `Name` and `Reason`
+- [ ] **Select that whole line and paste over it**
 
   ```csharp
-      public string Time { get; }
       public string Name { get; }
-      public string Reason { get; }
   ```
 
-- [ ] 📖 *"A `get` and no `set` at all. They can be assigned in the constructor and never again"*
-
-- [ ] **Build it — and it fails, on purpose.** *"And now the typo I wrote ninety seconds ago is a compile error"*
+- [ ] 📖 *"This property has a get and no set. The constructor can fill it in once. After that, nobody can write to it."*
+- [ ] **Build it**
 
   ```bash
-  dotnet build week-04/Haldane
+  dotnet build week-04/Lab
   ```
 
   ```
-  error CS0200: Property or indexer 'SignOut.Name' cannot be assigned to -- it is read only
+  error CS0200: Property or indexer 'Caller.Name' cannot be assigned to -- it is read only
   ```
 
-- [ ] 🎯 **Delete the `outside[2].Name = "Okonkow";` line.** *"The compile error is the fix. Not a code review, not somebody noticing — the compiler simply will not build a program that rewrites who was outside"*
+- [ ] 📖 *"Now my mistake doesn't build. It can't get as far as the desk."*
+- [ ] **In `Program.cs`, search for this — one hit — and delete that whole line:**
 
-- [ ] **Run it.** Clean board, right names
+  ```text
+  .Name = "Beatrix";
+  ```
+
+- [ ] **Run it.** DJ name, then `q`. Dorothy is back
 
   ```bash
-  dotnet run --project week-04/Haldane
+  dotnet run --project week-04/Lab
   ```
 
----
-
-## 5 · Only the station says you came back *(slide 9)*
-
-- [ ] *"Lindqvist is in. Somebody has to tell the board"*
-
-- [ ] **In `SignOut.cs`, add the flag and the method** — under the `Expected` property, above the constructor
-
-  ```csharp
-      public bool IsBack { get; private set; }
+  ```
+  │ Bex     │ that one again         │
+  │ Dorothy │ something with strings │
   ```
 
-- [ ] **And the only way it ever moves** — under the constructor
+### A count that only a call can move
+
+- [ ] 📖 **Before you paste:** *"I want the desk to show how many times each person has rung tonight. That number has to change, so it can't be like Name. But it should only go up when somebody really calls."* **In `Caller.cs`, search for this — one hit:**
+
+  ```text
+  public string Name { get; }
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
 
   ```csharp
-      public void Back()
+      public int CallsTonight { get; private set; }
+  ```
+
+- [ ] 📖 **Highlight `get`, then `private set`:** *"Everybody can read this number. Only the code inside this class can write it."*
+- [ ] 📖 *"Somebody is only in the list because they called. So the constructor starts them at one."* Search for this — one hit:
+
+  ```text
+  Request = request;
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+          CallsTonight = 1;
+  ```
+
+- [ ] 📖 *"The table needs a column for it."* **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  .AddColumn($"[{Dim}]WANTS[/]");
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+          .AddColumn($"[{Dim}]WANTS[/]")
+          .AddColumn($"[{Dim}]CALLS[/]");
+  ```
+
+- [ ] **Search for this — one hit:**
+
+  ```text
+  table.AddRow(
+  ```
+
+- [ ] **Select that whole line and paste over it**
+
+  ```csharp
+          table.AddRow(Markup.Escape(caller.Name), Markup.Escape(caller.Request), $"{caller.CallsTonight}");
+  ```
+
+- [ ] 📖 *"When somebody rings back, their number should go up by one. So in RingBack, I'll add one to it."* Search for this — one hit:
+
+  ```text
+  caller.Request = request;
+  ```
+
+- [ ] **Click at the end of that line, press <kbd>Enter</kbd>, and paste**
+
+  ```csharp
+              caller.CallsTonight++;
+  ```
+
+- [ ] **Build it**
+
+  ```bash
+  dotnet build week-04/Lab
+  ```
+
+  ```
+  error CS0272: The property or indexer 'Caller.CallsTonight' cannot be used in this context because the set accessor is inaccessible
+  ```
+
+- [ ] ⚠️ **Ask, and wait:** *"Why won't it let me?"* Then: 📖 *"RingBack is in Program.cs. That is outside the class, so it can read the number and it can't write it. If I want the number to go up, I have to ask the caller to do it."*
+- [ ] 📖 *"So I give the caller a method."* **In `Caller.cs`, select the very last line of the file, the final `}`, and paste over it**
+
+  ```csharp
+
+      public void Calls()
       {
-          IsBack = true;
+          CallsTonight++;
       }
-  ```
-
-- [ ] 🎞️ **GO TO SLIDE 9** — *`private set`* · 🎯 **the sentence of the night:** *"public on the property, private on the setter. Anybody can read it. **Nobody** outside this class can write it — so there is no line you can write, anywhere in this program, that claims somebody came back who didn't"*
-
-- [ ] **Now the action it exists for.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`void LookSomebodyUp`** — one hit. Paste this directly above it
-
-  ```csharp
-  void MarkSomebodyBack()
-  {
-      Console.Write("  Who's back: ");
-      string name = Console.ReadLine() ?? "";
-
-      foreach (SignOut s in outside)
-      {
-          if (s.Name == name && !s.IsBack)
-          {
-              s.Back();
-              return;
-          }
-      }
-
-      AnsiConsole.MarkupLine($"[{Amber}]  Nobody outside by that name.[/]");
   }
-
   ```
 
-- [ ] **Wire it to a key.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`case "w":`** — one hit. Paste this directly above it
+- [ ] **In `Program.cs`, search for this — one hit:**
+
+  ```text
+  caller.CallsTonight++;
+  ```
+
+- [ ] **Select that whole line and paste over it**
 
   ```csharp
-          case "b":
-              MarkSomebodyBack();
-              break;
-
+              caller.Calls();
   ```
 
-- [ ] **And on the desk.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`[o]ut  [a]mend`** — one hit. Make that line read
-
-  ```csharp
-      Console.Write("[o]ut  [a]mend  [b]ack  [w]ho  [q]uit: ");
-  ```
-
-- [ ] 🎯 **Say what just became impossible:** *"there is now exactly one way anybody comes back — somebody at this desk presses `b`. No line anywhere else in the program can claim it"*
-
-- [ ] **A STATUS column, so the board shows it.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`]EXPECTED[/]");`** — one hit. Make it read
-
-  ```csharp
-          .AddColumn($"[{Dim}]EXPECTED[/]")
-          .AddColumn($"[{Dim}]STATUS[/]");
-  ```
-
-- [ ] **And a cell to fill it.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`Escape(s.Expected)}[/]");`** — one hit. Make it read
-
-  ```csharp
-              $"[{Dim}]{Markup.Escape(s.Expected)}[/]",
-              s.IsBack ? $"[{Dim}]back[/]" : $"[{Cold}]OUT[/]");
-  ```
-
-- [ ] **Replace the count** — `outside.Count` is now the wrong question. <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for **`{outside.Count} people outside`** — one hit. Replace **that whole line** with
-
-  ```csharp
-      int stillOut = 0;
-      foreach (SignOut s in outside)
-      {
-          if (!s.IsBack) { stillOut++; }
-      }
-
-      AnsiConsole.MarkupLine($"[{Dim}]{stillOut} people outside.[/]");
-  ```
-
-- [ ] **Run it. Press `b` and bring Lindqvist in.** *"Two people outside. And the only reason that number is true is that nothing can lie about it"*
+- [ ] **Run it.** DJ name, then `r`, `Dorothy`, `the slow one`, then `q`
 
   ```bash
-  dotnet run --project week-04/Haldane
+  dotnet run --project week-04/Lab
   ```
 
   ```
-  │ 09:05 │ Lindqvist │ FUEL    │ 10:30    │ back   │
-  │ 14:20 │ Reyes     │ DIG OUT │ 14:45    │ OUT    │
-  │ 14:20 │ Okonkwo   │ MET RUN │ 15:00    │ OUT    │
-  └───────┴───────────┴─────────┴──────────┴────────┘
-  2 people outside.
+  │ Bex     │ that one again │ 1     │
+  │ Dorothy │ the slow one   │ 2     │
   ```
 
-- [ ] 🎯 **Scroll `SignOut.cs` to the top and leave it there.** *"One private field. Everything else is a door, or it is locked. That class started tonight as four holes"*
-
-- [ ] **Save it.** Silent
+- [ ] 📖 *"Dorothy has rung twice. Calls is the only method that adds to that number, so no other line can say she rang forty times."*
+- [ ] 🎞️ **GO TO SLIDE 2** — *Which one do I write?* · *"There are four to choose from. Start with one question. Who is allowed to change this? If it's anybody, and any value is fine, write the first one. That one is new, and C# makes the private field for you. If some values are wrong, write the set with a rule. If it never changes, leave out the set. If only this class can change it, write private set, and a method that does it."*
+- [ ] **Commit it. Silent**
 
   ```bash
-  git add . && git commit -m "Nothing outside can say somebody came back"
+  git add . && git commit -m "Week 4: only a call can move the count"
+  ```
+
+- [ ] **Push it to the starters repo — one block, as in §2.** Silent. `main -> main` at the end means it reached GitHub
+
+  ```bash
+  cp week-04/Lab/Program.cs week-04/Lab/Caller.cs week-04/Lab/Switchboard.cs ../dotnet-db-starters/demo/week-04/ && git -C ../dotnet-db-starters add demo && git -C ../dotnet-db-starters commit -m "week 4 demo: a count only a call can move" && git -C ../dotnet-db-starters pull --rebase && git -C ../dotnet-db-starters push
+  ```
+
+- [ ] **Send your own repository to GitHub. Silent**
+
+  ```bash
+  git push
   ```
 
 ---
 
-## 6 · Your own topic *(slides 10–12)*
+## Lab D · Task 5 — 12 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 10** — *The list is nobody's business* · *"same idea, one field to a whole list. The class holds the collection, the collection is private, and `All()` hands out a **copy**"*
-- [ ] 🎯 **The line that earns the beat:** *"return the real list and the `private` never meant anything — whoever asked can empty it, and your `Count` will agree with them"*
-- [ ] 💡 **`Lighthouse` is an example topic, not a third world** — the same one `lecture-notes.md` uses. It is on the slide because §6 is about *their* project, not the station and not the lab. Answer it if asked; don't introduce it otherwise
-
-- [ ] 🎞️ **GO TO SLIDE 11** — *Your project starts tonight* · *"tonight your homework stops being something I asked you to make and starts being something you decided to make. A topic you pick, in a repo that's yours, public, with your name on it"*
-- [ ] *"And every week from here extends that same program. Behavior next week, then interfaces, tests, a save file, queries, a database. In week 16 you present it"*
-
-- [ ] 🎞️ **GO TO SLIDE 12** — *Finish this sentence* · 🎯 **ask the room to do it out loud, with their own idea:** *"each one of my ___ has many ___"*
-- [ ] **Take two or three answers.** Anything that can't finish the sentence gets sent back tonight, not in week 12
-- [ ] ⚠️ **Sell the odd ones.** *"the strangest project in this room is the one I want to see most. I've read enough lists of products"*
-- [ ] 💡 **The one fixed rule, and it is one class:** *"there's one class in your project whose shape I dictate — `Registry`, with five members. It's how the checks find your code without me knowing a thing about your topic. Everything else is yours"*
+- [ ] **Lids up. The lab README, at *Task 5 in full*.** It starts by pulling your files and copying them in
+- [ ] 📖 *"Task 5: make the play count a number that only playing the song can move. It is the same pair my caller has, a private set and one method. Then try to break your desk."*
+- [ ] 📖 **For anyone who's finished:** *"Tell me your topic idea. I'd rather hear it now, while it's easy to change."*
 
 ---
 
-## 7 · Branch, pull request, merge *(slide 13)*
+## ☕ Break — 10 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 13** — *Nothing goes straight to `main` again* · *"we have been committing straight onto main since week 1. From tonight, every feature arrives on a branch and comes in through a pull request"*
-- [ ] 🎯 **Point at the terminal.** *"I've been on a branch all night, and you may not have even noticed. I made it right after the board lost Reyes's time"*
+---
 
+## 5 · Your own topic *(slides 3–4)*
+
+- [ ] **Lids down.** 📖 *"From tonight, your homework is your own program. You pick what it keeps a list of. I asked you to bring two or three ideas, so let's hear some."*
+- [ ] 🎞️ **GO TO SLIDE 3** — *Finish this sentence* · *"Your topic has to be able to fill in both blanks. Each one of my lighthouses has many visits. Each one of my albums has many tracks. In week 12 the second blank becomes a second table, so it has to be there."*
+- [ ] ⚠️ **Go around the room and have people finish the sentence out loud.** Take as many as you have time for. An idea that can't fill in the second blank changes tonight, not in week 12
+- [ ] 📖 **Sell the odd ones:** *"Pick something you would like to look at a list of. I have read enough lists of products. The strange topics are the ones I want to see most."*
+- [ ] 🎞️ **GO TO SLIDE 4** — *One program, all semester* · *"This is the same program every week. Next week it can find things. Then it gets tests, a file, and a database. At the end of the semester you present it."*
+- [ ] 📖 **The one class you dictate:** *"One class in your project has to be called Registry, and it has five members with names I chose. My checks have never seen your topic. Registry is how they find your code. Everything else in the project is up to you."*
+
+---
+
+## 6 · A repository, a branch, a pull request *(slide 5)*
+
+> **This is the homework's Parts 2, 3 and 5, done once in front of them.** They do the first two themselves in the next lab block. Your topic is lighthouses, the same example the notes use.
+
+### A new repository
+
+- [ ] **In the browser, on GitHub: New repository.** Name it `lighthouse-log`, choose **Public**, and leave everything else off. Then **Create repository**
+- [ ] 📖 *"Your coursework repository is private. This one is public, because it is work you can show to people. I leave the README and the gitignore off, because I want it empty."*
+- [ ] **In VS Code: File → New Window. Then File → Open Folder, make a new folder called `lighthouse-log` next to `dotnet-db-coursework`, and open it**
+- [ ] 📖 *"This is a second window, with a second repository. My coursework window stays open. Each window has its own terminal, and that terminal is already in the right place."*
+- [ ] 📖 **Open the terminal in the new window. Before you run it:** *"In the labs, the project comes in ready made. This time I make it. dotnet new console makes a program, and the name after the o is the folder it goes in. It has to be called Project, with a capital P. My checks look for that name."*
+
+  ```bash
+  dotnet new console -o Project
+  ```
+
+- [ ] **Run it**
+
+  ```bash
+  dotnet run --project Project
+  ```
+
+  ```
+  Hello, World!
+  ```
+
+- [ ] 📖 *"That is a whole program, and it is what everybody starts with."*
+- [ ] **Make a new file at the top of the folder, not inside `Project`. Name it `.gitignore`, and paste these four lines**
+
+  ```text
+  bin/
+  obj/
+  *.user
+  .DS_Store
+  ```
+
+- [ ] 📖 *"The same four lines as in your coursework repository. They go in before the first commit."*
+- [ ] **Copy the checks in**
+
+  ```bash
+  cp -r ../dotnet-db-starters/project/week-04/Project.Checks .
+  ```
+
+- [ ] **Run them**
+
+  ```bash
+  dotnet test Project.Checks
+  ```
+
+- [ ] 📖 *"Zero out of five. Nothing is wrong. There is no Registry yet, so there is nothing for them to check."*
+- [ ] 📖 **Now the first commit:** *"I put this on GitHub before I write any code. If my login has a problem, I want to find out now."*
+
+  ```bash
+  git init
+  ```
+
+  ```bash
+  git add .
+  ```
+
+  ```bash
+  git commit -m "The project, empty"
+  ```
+
+- [ ] **Back in the browser, on the empty repository's page, copy the line that starts with `git remote add origin`. Paste it into the terminal and run it.** It prints nothing
 - [ ] **Push it**
 
   ```bash
-  git push -u origin board-that-defends-itself
+  git push -u origin main
   ```
 
-- [ ] 📖 **Read GitHub's answer out loud** — the push prints a URL for opening a pull request. *"It just told me what to do next"*
-- [ ] **Open the pull request page in the browser** — the URL the push just printed. Title it *"The board defends itself"*
-- [ ] 🎯 **Scroll down, past the description box, to the changed files — that is the diff.** *"Every line this branch added or took away, against `main`. This is the part that actually earns its keep. Nobody else is reviewing this — I'm reading my own work before it's permanent, and that catches more than you'd think"*
-- [ ] **Then click `Create pull request`**
-- [ ] **Merge it with the plain `Merge pull request` button**
+- [ ] **Refresh the page on GitHub.** 📖 *"There it is. There's no bin folder and no obj folder, because the gitignore was there first."*
 
-- [ ] **Come back down**
+### A branch
+
+- [ ] 📖 **Before you run it:** *"main is the version that works. From tonight, we don't work on main. We work on a branch, which is a separate line of commits. When the work is finished, it goes into main."*
+
+  ```bash
+  git checkout -b the-registry
+  ```
+
+- [ ] 📖 **Point at the branch name in the bottom left corner of VS Code:** *"It said main, and now it says the-registry. Every commit I make goes on this branch."*
+- [ ] **Make a new file inside `Project`, named `Registry.cs`.** Paste this into it
+
+  ```csharp
+  public class Registry
+  {
+      public static string Topic => "Lighthouses of the Outer Banks";
+  }
+  ```
+
+- [ ] 📖 *"This is the class my checks look for. Tonight I write one member of it. Your homework has the other four."*
+- [ ] **Open `Project/Program.cs`. Select everything in it with <kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd>, and paste over it**
+
+  ```csharp
+  Console.WriteLine(Registry.Topic);
+  ```
+
+- [ ] **Run it**
+
+  ```bash
+  dotnet run --project Project
+  ```
+
+  ```
+  Lighthouses of the Outer Banks
+  ```
+
+- [ ] **Then the checks**
+
+  ```bash
+  dotnet test Project.Checks
+  ```
+
+- [ ] 📖 *"One out of five. That is a good place to commit."*
+
+  ```bash
+  git add .
+  ```
+
+  ```bash
+  git commit -m "The registry, and a topic"
+  ```
+
+- [ ] **Push the branch**
+
+  ```bash
+  git push -u origin the-registry
+  ```
+
+### A pull request
+
+- [ ] 🎞️ **GO TO SLIDE 5** — *How work gets into main* · *"I commit on a branch, and I push the branch. Then I open a pull request, which asks for the branch to go into main. I read what changed, and I merge it. The last step is git pull, on my own computer."*
+- [ ] **In the browser, refresh the repository page and click `Compare & pull request`.** The title is already filled in from the commit
+- [ ] 📖 **Scroll down to the changed files:** *"This is called the diff. Green lines are being added, and red lines are being taken away. I read all of it before I go on. Nobody else is checking this one, so this is my chance to catch a mistake."*
+- [ ] **Scroll back up and click `Create pull request`**
+- [ ] ⚠️ **Point at the green button before you press it:** *"It says Merge pull request. There's an arrow next to it with two other choices, called squash and rebase. Leave those alone in this course. They don't leave a merge commit, and the merge commit is what I look for when I grade."*
+- [ ] **Click `Merge pull request`, then `Confirm merge`**
+- [ ] 📖 **Back in VS Code:** *"It's merged. So I go back to main."* **Keep the Explorer in view, with `Project` open**
 
   ```bash
   git checkout main
   ```
 
+- [ ] ⚠️ **Do not announce this. Look at the Explorer and wait.** `Registry.cs` is gone. 📖 *"I just merged that file. Where is it?"*
+- [ ] 📖 *"The merge happened on GitHub. My computer doesn't know about it yet, so my main is still the old one. I have to go and get it."*
+
   ```bash
   git pull
   ```
 
-- [ ] 🎯 *"That last one is the step everybody forgets. The merge happened on GitHub. My laptop had no idea until I asked"*
+- [ ] 📖 **Point at `Registry.cs` in the Explorer:** *"Now it's back. If you forget the pull, next week you start from an old main."*
+- [ ] **✓ CHECKPOINT:** somebody can say why the file disappeared, and what brought it back
 
 ---
 
-## 8 · Hand off *(slide 14)*
+## Lab E · Start your project — 30 minutes
 
-- [ ] 🎞️ **GO TO SLIDE 14** — *Lab: the rotation that fights back*. Leave it up for the whole lab
-- [ ] *"KDXR. Two files, five checks, one of them green when you start"*
-- [ ] 🎯 **Define done on their machine, not yours:** *"at 03:14 the automation glitches and starts writing nonsense into your rotation. Press `g` and watch it happen. You're done when you press `g` and nothing gets through"*
-- [ ] ⚠️ **Say the homework out loud now, because it needs a topic:** *"the homework is your own project, and step one is picking it. If you've got an idea, tell me during the lab — I'd rather talk you out of a bad one tonight"*
+- [ ] **Lids up. Put `week-04/homework.md` up in the browser, at *Part 1*.** This block is the homework's Parts 1, 2 and 3
+- [ ] 📖 *"This is the homework, and you start it here so I can help with the setup. Part 1 is your topic. Part 2 is the repository. Part 3 is the branch. Nobody leaves without a repository on GitHub."*
+- [ ] 🎯 **Go to every student and hear the sentence.** *"Each one of my what has many what?"*
+- [ ] 🎯 **Look at three things on each screen:** the project is called `Project`, the new folder is **not** inside `dotnet-db-coursework`, and the repository on GitHub says *Public*
+- [ ] 📖 **For anyone who has pushed and made the branch:** *"Go on to Part 4. It's the same four ideas as the lab, on your own record."*
 
 ---
 
-## 9 · Wrap *(slide 15)*
+## 7 · Wrap *(slide 6)*
 
-- [ ] 🎞️ **GO TO SLIDE 15** — *Tonight, in one picture*
-- [ ] 📖 **Three beats, and stop:** **a field** — anything can say anything · **a property** — somebody at the door decides what gets in · **`private set`** — the record is the authority on itself
-- [ ] *"One URL in Canvas this week: your project repo, which is new, and public. The lab stays in your coursework repo, and I don't collect it"*
-- [ ] 💡 **Next week:** *"`static` — the word some of us add to make the red squiggle go away. Next week you find out what it actually costs you"*
+- [ ] 🎞️ **GO TO SLIDE 6** — *Tonight, three things* · *"Three things. A field lets anybody write anything. A property lets the class decide. And new work goes on a branch, and gets into main through a pull request."*
+- [ ] 📖 **Say what the homework is:** *"Finish your record and your registry, five checks. Then open a pull request, read it, and merge it the way I did."*
+- [ ] ⚠️ **Repeat the two that cost points:** *"The project is called Project. And use the plain Merge pull request button."*
+- [ ] **Homework: one URL in Canvas, and it's the new one** — the public project repo. The coursework repo isn't submitted any more
+- [ ] 🎯 **The forward line, and make it specific:** *"Next week is the word static. We find out what it does, and what goes wrong when it's on the wrong thing."*
