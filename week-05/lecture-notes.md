@@ -4,86 +4,77 @@
 
 Every variable you have written is a **name**. Tonight is about what is on the other end of it — and there are only three answers:
 
-- **one thing, yours**
-- **one thing, and somebody else is holding it too**
+- **an object of its own**
+- **an object that something else is holding too**
 - **nothing at all**
 
-Your intro course gave you the syntax for all three and never once made you look at the difference. It costs a wrong number on a board, a person marked safe who isn't, and a crash at three in the morning — and none of the three is a compiler error.
+Your intro course gave you the syntax for all three and never made you look at the difference. Tonight each one puts a wrong number on the desk or stops the program — and only one of the three gets so much as a warning from the compiler.
+
+The code in these notes is the desk's **rotation**, the part your instructor finishes in class. The lab does the same things to the **switchboard**, and the homework does them to your own project.
 
 ---
 
 ## The word you have been typing to make the error go away
 
-Here is a class. Every member of it is last week's work, applied to a person instead of a sign-out:
+Here are the two members of `Song` that count plays. Both are last week's work:
 
 ```csharp
-// Haldane/CrewMember.cs
-public class CrewMember
+// inside the Song class, in week-05/Lab/Song.cs — unchanged from week 4
+public int PlaysTonight { get; private set; }
+
+public void Play()
 {
-    public string Name { get; }
-
-    public int TripsToday { get; private set; }
-
-    public CrewMember(string name)
-    {
-        Name = name;
-    }
-
-    public void GoesOut()
-    {
-        TripsToday++;
-    }
+    PlaysTonight++;
 }
 ```
 
-Three of the six go out once each, and the board is right:
+Play two carts, and the rotation table is right:
 
 ```
-│ Okonkwo   │ OUT  │ 1 │
-│ Reyes     │ OUT  │ 1 │
-│ Lindqvist │ OUT  │ 1 │
+│ Nightjar       │ 3:47   │ 1     │
+│ Slack Water    │ 4:12   │ 1     │
+│ Long Way Round │ 5:31   │ 0     │
 ```
 
-Now the duty officer asks for one more number: how many trips has the station logged today? The line that reads best is this one, in `Program.cs`:
+Now the desk wants one more number: how many carts went out tonight, all of them together? `Song` already keeps a count, so the line that reads best is this one:
 
 ```csharp
-AnsiConsole.MarkupLine($"[{Dim}]{CrewMember.TripsToday} trips logged today.[/]");
+// inside Rotation, in week-05/Lab/Rotation.cs — the body of TotalPlays()
+return Song.PlaysTonight;
 ```
 
 And it does not compile:
 
 ```
-error CS0120: An object reference is required for the non-static field,
-method, or property 'CrewMember.TripsToday'
+error CS0120: An object reference is required for the non-static field, method, or property 'Song.PlaysTonight'
 ```
 
-**Most of us have met this error, and the fix is always the same one.** Put `static` on the thing it is complaining about:
+**Many of us have met this error, and fixed it the same way every time.** Put `static` on the thing it is complaining about:
 
 ```csharp
-// inside CrewMember, replacing the line above
-public static int TripsToday { get; private set; }
+// inside Song, replacing the PlaysTonight line above
+public static int PlaysTonight { get; private set; }
 ```
 
-Which produces a second error, on the board's own column:
+Which produces a second error, on the line in `Program.cs` that draws each row:
 
 ```
-error CS0176: Member 'CrewMember.TripsToday' cannot be accessed with an
-instance reference; qualify it with a type name instead
+error CS0176: Member 'Song.PlaysTonight' cannot be accessed with an instance reference; qualify it with a type name instead
 ```
 
-So you do what *that* one says too — the column reads `CrewMember.TripsToday` instead of `s.Who.TripsToday` — and it builds. **Zero errors. Zero warnings.**
+So you do what *that* one says too — the row reads `Song.PlaysTonight` instead of `song.PlaysTonight` — and it builds. **Zero errors. Zero warnings.**
 
 ```
-│ Okonkwo   │ OUT  │ 3 │
-│ Reyes     │ OUT  │ 3 │
-│ Lindqvist │ OUT  │ 3 │
-3 people outside.
-3 trips logged today.
+│ Nightjar       │ 3:47   │ 2     │
+│ Slack Water    │ 4:12   │ 2     │
+│ Long Way Round │ 5:31   │ 2     │
+╰────────────────┴────────┴───────╯
+2 plays tonight.
 ```
 
-Every one of them went out **once**.
+Nightjar played once. Slack Water played once. Long Way Round has not been on the air.
 
-The bottom line is right — three trips were logged today. The three above it are lies, and they came out of the same field. Two compiler messages walked you here and you did exactly what both of them asked.
+The bottom line is right — two carts went out tonight. The three rows above it are wrong, and they came out of the same property. The compiler gave two messages and you did exactly what both of them asked.
 
 ---
 
@@ -91,64 +82,74 @@ The bottom line is right — three trips were logged today. The three above it a
 
 `static` is not a fix, and it is not a way to quiet the compiler down. It says one thing:
 
-> **This member belongs to the class, not to any one thing made from it.**
+> **This member belongs to the class, not to any one object made from it.**
 > One copy. Made once. Alive as long as the program runs.
 
 ```csharp
-public int TripsToday { get; private set; }
-//  one per crew member. Three CrewMembers, three counters.
+public int PlaysTonight { get; private set; }
+//  one per song. Three Songs, three counts.
 
-public static int TripsToday { get; private set; }
-//  one per PROGRAM. Three CrewMembers, one counter between them.
+public static int PlaysTonight { get; private set; }
+//  one per PROGRAM. Three Songs, one count between them.
 ```
 
-That is the whole difference, and it is the whole bug. With the word on, `GoesOut()` still runs on one crew member — but the number it moves is the one everybody is reading.
+That is the whole difference, and it is the whole bug. With the word on, `Play()` still runs on one song — but the number it moves is the one every row is reading.
 
 > [!IMPORTANT]
 > **`CS0120` is not the compiler recommending `static`. It is the compiler asking *which one did you mean*?**
 >
-> `CrewMember.TripsToday` names the class. There are six crew members and the class does not know which of them you had in mind — so it asks. **Nearly always the answer is to name one**, not to abolish the lot of them.
+> `Song.PlaysTonight` names the class. There are three songs, and the class does not know which of them you had in mind — so it asks. **Nearly always the answer is to name one.**
 
-### Where the day's total actually goes
+### Where the total actually goes
 
-The duty officer's question was a real one. It just is not a fact about **a** crew member — it is a fact about the **crew**. So it gets worked out from the crew:
+The desk's question was a real one. The total is not a fact about **a** song — it is a fact about the **rotation**. So the rotation works it out, by asking every song for its own count:
 
 ```csharp
-// in Program.cs, where the board is drawn
-int tripsToday = 0;
-foreach (CrewMember c in crew)
+// inside Rotation, in week-05/Lab/Rotation.cs
+public int TotalPlays()
 {
-    tripsToday += c.TripsToday;
+    int total = 0;
+
+    foreach (Song song in _songs)
+    {
+        total += song.PlaysTonight;
+    }
+
+    return total;
 }
 ```
 
-`3` — the same three it said before. That number was never wrong. What `static` broke was the three that were supposed to be about people.
+`song.PlaysTonight`, with a lower-case `s`, is the answer to the compiler's question: *this* one, the one the loop is on.
+
+The total says `2`, the same as it said with `static` on. That number was never the wrong one. What `static` broke was the three rows that were supposed to be about one cart each.
 
 > [!NOTE]
-> That is a whole loop of doing-it-by-hand, and in **week 9** it becomes `crew.Sum(c => c.TripsToday)` — one line. Write the loop now; you will appreciate the one line more for having written it.
+> That is a whole loop to add up three numbers, and in **week 9** it becomes one line. Write the loop now.
 
 ---
 
 ## When `static` is right
 
-Two things you have used all term are `static`, and both are correct.
+Two things on your screen are `static`, and both are correct.
 
-**`Conditions`, from week 1:**
+**`Broadcast`, which the desk has had since week 1:**
 
 ```csharp
-// Haldane/Conditions.cs — unchanged since week 1
-public static class Conditions
+// week-05/Lab/Broadcast.cs — the top of the class, unchanged
+public static class Broadcast
 {
-    public static bool IsSafeToGoOut(double celsius, bool blizzard)
+    public static string CallSign()
     {
-        return celsius > -50 && !blizzard;
+        return "KDXR";
     }
+
+    // ...the rest of the class...
 }
 ```
 
-There is nothing to have one of. `Conditions` holds no facts — it is a **rule**. You have never written `new Conditions()` and you never will.
+The station has one call sign. `Broadcast` holds no facts about any one thing — it is a set of rules. You have never written `new Broadcast()` and you never will.
 
-**And `Console`, which is on your screen every single day:**
+**And `Console`:**
 
 ```csharp
 Console.WriteLine("...");
@@ -156,180 +157,156 @@ int.TryParse(typed, out int n);
 Math.Round(4.55, 1);
 ```
 
-Several hundred `Console.WriteLine` calls this term, and not one `new Console()`. **There is one console.** That is the entire reason it is static, and it is why you call it by the type's name.
+Hundreds of `Console.WriteLine` calls this term, and not one `new Console()`. **There is one console.** That is the entire reason it is static, and it is why you call it by the type's name.
 
 > [!IMPORTANT]
-> **The test, and it is the sentence to take home:**
+> **The test:**
 >
-> **Is there exactly one of these, ever, in the whole program? → `static`.**
-> **Is it a fact about one particular thing? → never `static`.**
+> **Is there exactly one of these in the whole program? → `static`.**
+> **Is it a fact about one particular object? → never `static`.**
 
-A count of how many trips *Reyes* has made is a fact about Reyes. A rule for whether it is safe to go outside is not about anybody.
+How many times *Nightjar* has played is a fact about Nightjar. The station's call sign is not about any one cart.
 
 ---
 
 ## A class that holds another class
 
-The board used to store a person's **name**:
+A caller on the switchboard can ask for a song. The caller could keep the song's **title**, which is a `string` — but a string cannot tell you how long the song is or how many times it has played. So the caller keeps the **song**:
 
 ```csharp
-public string Name { get; }
-```
+// inside the Caller class, in week-05/Lab/Caller.cs — the lab's Task 5
+public Song? Favorite { get; private set; }
 
-A name is a `string`, and a string cannot carry a trip count. So the board stops holding a name and starts holding the person:
-
-```csharp
-// Haldane/SignOut.cs
-public class SignOut
+public void Asks(Song song)
 {
-    public string Time { get; }
-    public CrewMember Who { get; }        // ← a whole object, not a word
-    public string Reason { get; }
-
-    // ...Expected and IsBack, unchanged from last week...
-
-    public SignOut(string time, CrewMember who, string reason, string expected)
-    {
-        Time = time;
-        Who = who;
-        Reason = reason;
-        Expected = expected;
-
-        Who.GoesOut();
-    }
+    Favorite = song;
 }
 ```
 
-That is **composition** — an object made partly of another object — and the board now reads through it: `s.Who.Name`, `s.Who.TripsToday`.
+That is **composition** — an object that holds another object — and the desk reads through it: `caller.Favorite.Title`, `caller.Favorite.Length`.
 
-The last line of the constructor is the interesting one. **Signing somebody out *is* the trip**, so there is no way to put a row on the board without the count moving, and no way to move the count without a row. That is last week's `private set` doing real work instead of decoration.
+`Asks` keeps the song it was **handed**. It does not build a new `Song` with the same title. The song it was handed is the actual cart in the rotation, so the caller and the rotation are now both holding the same object. The section after next is about what that means.
+
+The `?` on `Song?` is there because a caller who has just called has not asked for anything yet. [Nothing at all](#nothing-at-all) covers it.
 
 > [!NOTE]
-> Hold on to this shape. In **week 12** *"a sign-out belongs to a crew member"* stops being a field on an object and becomes a relationship between two tables — and it is the same sentence either way.
+> Hold on to this shape. In **week 12** *"a request belongs to a caller"* stops being a property on an object and becomes a relationship between two tables.
 
-### So where is `SignIn`?
+### One verb is usually enough
 
-There isn't one, and the reason is this week's subject rather than an oversight.
+`Song` has `Play()`. It has no `Unplay()`. `Caller` has `Calls()`, and no way to take a call back.
 
-**`SignOut` is not a verb — it is a thing.** One line on the board: a record that somebody went outside, at a time, for a reason. You do not un-write a record. When they come back you do not make a second one; you **finish** the one that is already there, which is what `Back()` does:
+That is deliberate. A play count goes up when a cart goes out, and nothing that happens later changes how many times it went out. **If your record counts something, the count moves when the thing happens**, and there is rarely an opposite to write.
 
-```csharp
-// inside SignOut
-public bool IsBack { get; private set; }
-
-public void Back()
-{
-    IsBack = true;
-}
-```
-
-And `CrewMember` needs no `ComesBack()` either. Their trip was counted **on the way out**, and coming back does not change how many times they went.
-
-> [!IMPORTANT]
-> **Two objects, two different facts, and each owns the one it can answer for.** The crew member's tally moves when they *leave*; the sign-out's status moves when they *return*. Neither can move the other's — which is `private set` from last week doing the work, one week on and across two classes.
+Where there is a real second event — a thing that gets closed, returned, or finished — that is a second fact with a verb of its own, not the first one run backwards.
 
 ---
 
 ## Two names, one object
 
-End of watch. The duty officer takes a copy of the board and walks it, marking people off as they are accounted for. It is a copy, so nothing on the real board can get hurt:
+When the shift ends, the desk lists the carts that never went out. The rotation works that out by starting with every cart and crossing off the ones that have played:
 
 ```csharp
-// EndOfWatch() — one more function on a desk that already has one per action.
-// It crosses names off as people are accounted for, which is WHY it needs a
-// copy: removing a sign-out from the real board would not mean somebody came
-// home, it would mean the row never existed.
-List<SignOut> muster = new List<SignOut>(outside);
-
-foreach (SignOut s in outside)
+// inside Rotation, in week-05/Lab/Rotation.cs
+public List<Song> Unplayed()
 {
-    if (s.IsBack) { muster.Remove(s); }
+    // A copy, because the loop below crosses carts off. Removing from the
+    // real list would take the cart out of rotation.
+    List<Song> left = new List<Song>(_songs);
+
+    foreach (Song song in _songs)
+    {
+        if (song.PlaysTonight > 0)
+        {
+            left.Remove(song);
+        }
+    }
+
+    return left;
 }
 ```
 
-Cross a name off and the board does not notice — **that is a real copy**, and it is the half most people never get shown. This code is correct and it stays correct; what follows is done from the **debugger**, on a program that is already right.
-
-Stop on that line and mark up the copy from the Debug Console, the way a duty
-officer ticks names off scratch paper:
+Play one cart and sign off:
 
 ```
-muster[0].Back()
-muster[1].Back()
-muster[2].Back()
+1 plays tonight.
+Left unplayed:
+  Slack Water
+  Long Way Round
 ```
 
-```
-Muster - still to account for:
+Nightjar was crossed off `left`, and the rotation still has all three carts. **That is a real copy**, and this code is correct.
+
+Now stop the program in the debugger just after the copy is made, before anything has played, and call `Play()` on the three carts in the copy from the Debug Console:
+
+```text
+left[0].Play()
+left[1].Play()
+left[2].Play()
 ```
 
-Okonkwo is on the ice. Reyes is on the ice. Lindqvist is on the ice — **nobody walked through the door.** `Back()` is meant to record somebody reporting in, and not one of them did; the duty officer only read down a list. The board has just cleared all three, and the next person to read it has no reason to go looking.
+Let it run on:
+
+```
+3 plays tonight.
+Left unplayed: nothing.
+```
+
+Nothing went on the air. The only list that was touched was the copy — and the real carts' counts changed.
 
 > [!TIP]
-> **Don't take this on trust — the debugger will tell you.** Put a breakpoint on the `s.Back();` inside the muster loop, press <kbd>F5</kbd>, and press `q` to close the desk so the muster runs. Then add two **Watch** expressions:
+> **Don't take this on trust — the debugger will tell you.** Put a breakpoint on the `List<Song> left` line, press <kbd>F5</kbd>, and click `Step Over` once so the copy exists. Then add two **Watch** expressions:
 >
-> ```
-> outside == muster           false
-> outside[0] == muster[0]     true
+> ```text
+> _songs == left           false
+> _songs[0] == left[0]     true
 > ```
 >
-> Two different lists. The same sign-out sitting in both of them. Neither `List<T>` nor your record overloads `==`, so that is plain object identity — and it is exactly the question a `Console.WriteLine` cannot answer.
+> Two different lists. The same song in both of them. Neither `List<T>` nor `Song` changes what `==` means, so that is a plain *is this the same object* question — and it is one a `Console.WriteLine` cannot answer.
 
 ### A copy of the list is not a copy of what is in it
 
-`new List<SignOut>(outside)` **is** a real copy. A second list, its own length — empty it and the board is untouched. That is exactly what it was for last week.
+`new List<Song>(_songs)` **is** a real copy. It is a second list with its own length — remove from it, empty it, and the rotation is untouched.
 
-What it copied is the **list**. What is *in* it is the same three sign-outs.
+What it copied is the **list**. What is *in* it is the same three songs.
 
 ```
-outside  ──►  [ • , • , • ]
-                │   │   │
-                ▼   ▼   ▼
-              the three SignOut objects
-                ▲   ▲   ▲
-                │   │   │
-muster   ──►  [ • , • , • ]
+_songs  ──►  [ • , • , • ]
+               │   │   │
+               ▼   ▼   ▼
+             the three Song objects
+               ▲   ▲   ▲
+               │   │   │
+left    ──►  [ • , • , • ]
 ```
 
-`muster[1]` and `outside[1]` are two names for one record. Write through either name and there is only one thing there to write to.
+`left[1]` and `_songs[1]` are two names for one song. Change it through either name and there is only one object there to change.
 
 > [!IMPORTANT]
-> **A variable of a class type does not hold the object. It holds a way to reach it.** Assigning one to another — or copying a list of them — copies the *way to reach it*, not the thing at the end.
+> **A variable of a class type does not hold the object. It holds a way to reach it.** Assigning one to another — or copying a list of them — copies the *way to reach it*, not the object at the end.
 >
-> This is why `All()` returning a copy protected the registry last week and protects nothing inside it tonight. **Both are true at once**, and neither is a bug: a copy of the list is a copy of the list.
+> This is why `All()` returning a copy protects your list and protects nothing inside it. **Both are true at once**, and neither is a bug.
 
-The muster's job was to *read*. So it reads:
-
-```csharp
-// in Program.cs, under the board — it reads, it never writes
-AnsiConsole.MarkupLine($"[{Amber}]Muster - still to account for:[/]");
-foreach (SignOut s in muster)
-{
-    if (!s.IsBack)
-    {
-        AnsiConsole.MarkupLine($"[{Fg}]  {s.Who.Name}[/] "
-            + $"[{Dim}]- {s.Reason}, due {s.Expected}[/]");
-    }
-}
-```
+The same fact is useful as often as it is dangerous. `Find`, below, hands back the song the list is holding, and that is the only reason `PlayByTitle` moves the real count.
 
 > [!TIP]
-> **The rule that comes out of this, and it is worth more than the syntax: don't change what you were handed.** If a method gives you a list of things, reading them is always safe and writing to them is somebody else's data.
+> **The rule that comes out of this: don't change what you were handed unless changing it is your job.** If a method gives you a list of objects, reading them is always safe. Changing them changes somebody else's data.
 
 ---
 
 ## Nothing at all
 
-Somebody is heading out and the duty officer types their name. The station has to find them first:
+The desk can play a cart by its name. The rotation has to find it first:
 
 ```csharp
-// a local function, at the very bottom of Program.cs
-CrewMember? Find(string wanted)
+// inside Rotation, in week-05/Lab/Rotation.cs
+public Song? Find(string title)
 {
-    foreach (CrewMember c in crew)
+    foreach (Song song in _songs)
     {
-        if (c.Name == wanted)
+        if (song.Title == title)
         {
-            return c;
+            return song;
         }
     }
 
@@ -337,63 +314,67 @@ CrewMember? Find(string wanted)
 }
 ```
 
-Two things to notice, and they are the section.
+Two things to notice.
 
-**`CrewMember?`, with a question mark.** Every method you have written so far promises that something comes back. This one walks the crew, and if nobody is called that, the honest answer is *nothing at all*. The `?` is you telling the compiler so.
+**`Song?`, with a question mark.** Every method you have written so far promises that something comes back. This one walks the carts, and if none has that title, the honest answer is *nothing*. `null` is how C# says nothing, and the `?` is you telling the compiler that this method might say it.
 
-**`return null;` goes after the loop, not inside it.** Inside, the method gives up on the first crew member whose name doesn't match. That is the single most common bug in this shape and it looks completely reasonable on the page.
+**`return null;` goes after the loop, not inside it.** Inside, the method gives up on the first cart whose title doesn't match. That is the most common bug in this shape, and it looks reasonable on the page.
 
 ### `null` is an answer, not a failure
 
 ```csharp
-// inside SignSomebodyOut(), the desk action behind `o`
-CrewMember? who = Find(name.Trim());
+// inside Rotation — PlayByTitle, as first written
+public bool PlayByTitle(string title)
+{
+    Song? song = Find(title);
 
-outside.Add(new SignOut("14:57", who, reason.Trim(), expected.Trim()));
+    song.Play();
+    return true;
+}
 ```
 
-Type `Reyes` and it works. Type `Reyez` — gloves, minus thirty-nine, one letter — and:
+Type `Nightjar` at the desk and it works. Type `Nightjr`, one letter short, and:
 
 ```
-Unhandled exception. System.NullReferenceException: Object reference not set
-to an instance of an object.
-   at SignOut..ctor(String time, CrewMember who, String reason, String expected)
+Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+   at Rotation.PlayByTitle(String title) in week-05/Lab/Rotation.cs:line 75
 ```
 
-`Find` did nothing wrong. It looked, nobody on station is called Reyez, and it said so. **The bug is handing that nothing to the board** — which puts it on a row and then asks it to go outside, because that is what `SignOut`'s constructor does.
+`Find` did nothing wrong. It looked, no cart is called Nightjr, and it said so. **The bug is using that nothing as if it were a song.** `song.Play()` asks for a method on an object that isn't there.
 
 ### The warning that was already there
 
 That program built. It built with **one warning**:
 
 ```
-warning CS8604: Possible null reference argument for parameter 'who' in
-'SignOut.SignOut(string time, CrewMember who, string reason, string expected)'.
+week-05/Lab/Rotation.cs(75,9): warning CS8602: Dereference of a possibly null reference.
 
     1 Warning(s)
     0 Error(s)
 ```
 
-Week 2 said the compiler talks to you long before it stops you. This is the same thing again, and this time it is talking about a crash that has not happened yet — at build time, in the quietest voice it has.
+Line 75 is `song.Play();` — the same line the crash named. The compiler told you about the crash before it happened, at build time, as a warning.
 
 > [!IMPORTANT]
-> **This is what the `?` is for, and it is a deal.** Write `CrewMember?` and you have told the compiler *this might be nothing*. From then on it warns you every time you use it without checking. Write `CrewMember` with no question mark and you have promised there is always one — and it will warn you if you ever try to put `null` in it.
+> **This is what the `?` is for, and it is a deal.** Write `Song?` and you have told the compiler *this might be nothing*. From then on it warns you every time you use it without checking. Write `Song` with no question mark and you have promised there is always one — and it will warn you if you ever try to put `null` in it.
 >
-> **You have been reading `string?` since week 2** on `Console.ReadLine()`, for exactly this reason: reading a line that isn't there gives you nothing, and the `?` has been saying so all along.
+> **You have been reading `string?` since week 2** on `Console.ReadLine()`, for exactly this reason: reading a line that isn't there gives you nothing.
 
 ### Asking before you use it
 
 ```csharp
-// inside SignSomebodyOut(), where the bare version was
-CrewMember? who = Find(name.Trim());
+// inside Rotation — PlayByTitle, finished
+public bool PlayByTitle(string title)
+{
+    Song? song = Find(title);
 
-if (who == null)
-{
-    AnsiConsole.MarkupLine("Nobody on station by that name. Nothing logged.");
-}
-else
-{
-    outside.Add(new SignOut("14:57", who, reason.Trim(), expected.Trim()));
+    if (song == null)
+    {
+        return false;
+    }
+
+    song.Play();
+    return true;
 }
 ```
 
@@ -402,22 +383,24 @@ else
     0 Error(s)
 ```
 
-Inside that `else`, the compiler *knows* `who` cannot be null — because you asked. That is the whole deal: say it might be nothing, check, and the nagging stops.
+Below that `if`, the compiler *knows* `song` cannot be null — because you asked, and returned when it was. Say it might be nothing, check, and the warning goes away.
 
-Two shorthands you have already met, now that you know what they are for:
+The method hands back `bool` so whoever called it can tell *played* from *no cart by that name*. The desk prints one line for each.
+
+Two shorthands you have already met:
 
 ```csharp
 string name = Console.ReadLine() ?? "";       // week 1: "or use this instead"
-string title = caller.Favorite?.Title ?? "-";
+string title = caller.Favorite?.Title ?? "-"; // week-05/Lab/Program.cs, the ASKED FOR column
 ```
 
 - **`??`** — *if the left side is null, use the right side instead.*
 - **`?.`** — *if the left side is null, stop here and the whole thing is null.* `caller.Favorite?.Title` asks for the title only if there is a song to ask.
 
 > [!WARNING]
-> **`?.` is not a fix; it is a decision.** It says *"nothing here is fine, carry on"*. Where nothing is **not** fine — a missing person, a record that has to exist — an `if` that says so out loud is the better answer, and a `?.` there just moves the problem somewhere harder to find.
+> **`?.` is not a fix; it is a decision.** It says *"nothing here is fine, carry on"*. Where nothing is **not** fine — a record that has to exist — an `if` that deals with it is the better answer, and a `?.` there just moves the problem somewhere harder to find.
 >
-> Whether some of these should **throw** instead is a real design decision, and it is **week 13's** whole subject.
+> Whether some of these should **throw** instead is a real design decision, and it is **week 13's** subject.
 
 ---
 
@@ -476,45 +459,47 @@ Three things worth saying about eight lines:
 
 ## The debugger, and what it is actually for
 
-Most of you have set a breakpoint before. Tonight it does a job some of us have never used it for: not finding a bug — **watching an object come into existence.**
+Some of you have set a breakpoint before. Tonight it does a different job: not finding a bug — **watching an object get made.**
 
 **The drill:**
 
 1. Click the **gutter** — the narrow strip left of the line numbers — beside a line. A red dot appears.
 2. Press <kbd>F5</kbd>. If it asks which debugger, choose **`.NET 5+ and .NET Core`**.
-3. **A project list appears — type the week to filter it.** Every entry is the project name followed by its **full path**, and you have a `Lab` in every week, so they look the same until you narrow them: type `week-05` and only this week's are left.
-   - ⚠️ **Not there at all?** VS Code learned what was in this folder when you opened it, and that week arrived later. Command Palette → **`Developer: Reload Window`**.
+3. **A project list appears — type the week to filter it.** Every entry is the project name followed by its **full path**, and you have a `Lab` in every week, so they look the same until you narrow them: type `week-05` and only this week's are left. Choose `Lab`.
+   - ⚠️ **Not there at all?** VS Code learned what was in this folder when you opened it, and that week arrived later. Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`**.
 4. It stops **on** the line, and that line **has not run yet**.
 5. Expand `this` in the **Variables** pane, top of the **Run and Debug** view.
 6. A small **debug toolbar** appears while it is stopped: `Step Over` runs one line, `Continue` runs to the next breakpoint, `Stop` ends it. The keys do the same — <kbd>F10</kbd>, <kbd>F5</kbd>, <kbd>Shift</kbd>+<kbd>F5</kbd>.
 
-Put the breakpoint on `Name = name;` inside `CrewMember`'s constructor and you get this:
+Put the breakpoint on `Title = title;` inside `Song`'s constructor and `this` looks like this:
 
+```text
+Title         "(untitled)"
+Artist        "(unknown)"
+Seconds       0
+PlaysTonight  0
 ```
-this.Name        null
-this.TripsToday  0
-```
 
-**A crew member with no name.** The object exists — it has fields, it has an address — and not one of its facts is true yet. `new` made the box; the constructor fills it. Step once and `Name` becomes `"Lindqvist"`.
+**A song with nothing true in it yet.** The object exists, with its starting values. `new` made it; the constructor fills it in. Step once and `Title` becomes `"Nightjar"`.
 
-Continue, and it stops on the same line again — with `Name` back to `null`. That is not the same object reset. It is a **different object**, with its own fields.
+Continue, and it stops on the same line again — with `Title` back to `"(untitled)"`. That is not the same object with its values wiped. It is a **different object**, with its own title and its own play count.
 
-Then move the breakpoint to `TripsToday++` inside `GoesOut()` and continue three times. Every time, `this` is a different crew member, and the line moves that one's counter and nobody else's.
+Then do it on your own code. Put a breakpoint on `CallsTonight++;` inside `Caller.Calls()` and continue through all five stops. Each time, `this` is one particular caller, and the line moves that caller's count and nobody else's.
 
 > [!IMPORTANT]
-> **That is `static` versus instance, visible.** One line of code, `TripsToday++`, and which number it moves depends entirely on which object `this` is pointing at. Put `static` back on and there is only ever one number to move.
+> **That is `static` versus instance, visible.** One line of code, `CallsTonight++`, and which number it moves depends on which object `this` is. Put `static` back on and there is only ever one number to move.
 
 > [!NOTE]
-> **Two things happen the first time you do this, and both are worth understanding rather than clicking past.**
+> **Two things happen the first time you do this.**
 >
 > **VS Code writes you a `.vscode` folder** — `launch.json` (what to debug) and `tasks.json` (build it first). You didn't write those and you should keep them; it's how the editor remembers.
 >
-> **And it asked you which project**, because this folder holds a whole semester — a program for every week you have done. ⭐ **Your own project repo holds two — your program and my checks**, so the list is there too but it is two lines rather than a semester, and `Project` is the one to pick. **The list is the price of keeping sixteen weeks in one folder, not something the debugger normally does.**
+> **And it asked you which project**, because this folder holds a whole semester — a program for every week you have done. ⭐ **Your own project repo holds two — your program and the checks**, so the list is there too but it is two lines, and `Project` is the one to pick.
 >
-> When the config ends up aimed at the wrong week, **delete the `.vscode` folder and press <kbd>F5</kbd> again** — `launch.json` names the week in **two** places (`program` and `cwd`) — and `tasks.json` names it three times more, in its `build`, `publish` and `watch` arguments. Changing only one gives you the right program running in the wrong folder, which you will not notice until something reads a file. Editing it by hand works too, if you change both. Press <kbd>F5</kbd> again to have it rewritten.
+> When the config ends up aimed at the wrong week, **delete the `.vscode` folder and press <kbd>F5</kbd> again.** `launch.json` names the week in two places and `tasks.json` in three more, and changing only some of them gives you the right program running in the wrong folder.
 
 > [!TIP]
-> **From now on, when a value is not what you think it is, this is faster than adding a `Console.WriteLine`** — and unlike a print, it shows you everything on the object rather than the one thing you thought to ask for. Weeks 10 and 11 assume you have it.
+> **From now on, when a value is not what you think it is, this is faster than adding a `Console.WriteLine`** — and unlike a print, it shows you everything on the object rather than the one thing you thought to ask for. Later weeks assume you have it.
 
 ---
 
@@ -522,16 +507,16 @@ Then move the breakpoint to `TripsToday++` inside `GoesOut()` and continue three
 
 | What you see | What it means |
 |---|---|
-| `CS0120: An object reference is required for the non-static field...` | You named the class where you needed a thing — `CrewMember.TripsToday` instead of `reyes.TripsToday`. It is asking **which one**. Answer it by naming one; adding `static` answers a different question. |
-| `CS0176: ... cannot be accessed with an instance reference` | The opposite: the member is `static`, so it belongs to the class and there is no "which one". If it is a fact about one thing, the `static` is what's wrong, not the line reading it. |
+| `CS0120: An object reference is required for the non-static field...` | You named the class where you needed one object — `Song.PlaysTonight` instead of `song.PlaysTonight`. It is asking **which one**. Answer it by naming one; adding `static` answers a different question. |
+| `CS0176: ... cannot be accessed with an instance reference` | The opposite: the member is `static`, so it belongs to the class and there is no "which one". If it is a fact about one object, the `static` is what's wrong, not the line reading it. |
 | Every object reports the same number | A `static` field behind an instance property. One copy for the whole program — take the word off and give each object its own. |
 | `NullReferenceException: Object reference not set to an instance of an object` | You used something that turned out to be nothing. Look for the last thing that could have handed you a `null` — usually a `Find`-shaped method — and check it before you use it. |
 | `CS8602: Dereference of a possibly null reference` | The same crash, before it happens. Something is declared with a `?` and you used it without asking. This is a warning and not an error, so it will build and it will still crash. |
-| `CS8604: Possible null reference argument` | The same thing, one step further out — you handed something that might be nothing to a method or a constructor, which is what the demo's board did. |
+| `CS8604: Possible null reference argument` | The same thing, one step further out — you handed something that might be nothing to a method or a constructor. |
 | `CS8600: Converting null literal or possible null value to non-nullable type` | You put a possibly-null value into a variable that promised not to be null. Either add the `?` to the variable's type, or deal with the null with `??`. |
-| `CS8603: Possible null return` | Your method's return type has no `?` but one path returns `null`. If nothing-at-all is a legitimate answer, the type wants the question mark: `CrewMember?`. |
+| `CS8603: Possible null reference return` | Your method's return type has no `?` but one path returns `null`. If nothing is a legitimate answer, the type wants the question mark: `Song?`. |
 | `Find` always hands back the first record, or crashes on an empty list | `return null;` is inside the loop instead of after it, or the method reaches into the list (`_items[0]`) rather than walking it. |
-| A change made through a "copy" shows up on the original | It copied the list, not the things in the list. Both names point at the same objects — read them, don't rewrite them. |
-| <kbd>F5</kbd>'s project list does not contain the week you are working in | The editor worked out which projects exist **when you opened the folder**, and that week's project did not exist yet — a `dotnet new`, or a folder you copied in since. Command Palette → **`Developer: Reload Window`**. |
-| Breakpoints are gray / hollow and never stop | The language server is asleep rather than the breakpoint being wrong. Command Palette → **`Developer: Reload Window`**, then <kbd>F5</kbd> again. `.NET: Restart Language Server` does **not** fix this. |
+| A change made through a "copy" shows up on the original | It copied the list, not the objects in the list. Both names point at the same objects — read them, don't change them. |
+| <kbd>F5</kbd>'s project list does not contain the week you are working in | The editor worked out which projects exist **when you opened the folder**, and that week's project did not exist yet. Command Palette → **`Developer: Reload Window`**. |
+| Breakpoints are gray / hollow and never stop | Command Palette → **`Developer: Reload Window`**, then <kbd>F5</kbd> again. `.NET: Restart Language Server` does **not** fix this. |
 | <kbd>F5</kbd> asks a question you did not expect | With several projects in one folder it asks which one to launch. That is normal — pick the week you are working in. |

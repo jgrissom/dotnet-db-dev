@@ -1,53 +1,55 @@
 # Week 5 Lab — The Switchboard 📻
 
-It's 3 AM at **KDXR 88.1, "The Owl."** Last week the desk learned to protect a cart — one playable thing, one song or jingle or ad, short for the *cartridge* of looped tape it used to arrive on. Tonight it has to tell three **people** apart.
+It's 3 AM at **KDXR 88.1, "The Owl."** The switchboard is the panel the calls come in on. It has one line for each person who called tonight, and it says how many times they called. Dorothy has called three times. Bex called once. Teodoro called once.
 
-The switchboard is the panel the calls come in on — one line per person who has rung tonight, and how many times. Dorothy has rung three times, the way she does. Bex once, for the one artist she ever asks for. Teodoro once, at 03:20, for Junie.
+The switchboard says all three of them called **five** times.
 
-The board says all three of them have called **five** times.
+Tonight you give every caller a count of their own. Then you teach the switchboard to find a caller by name, and to know what to do when there's nobody by that name.
 
-**Time:** ~50 minutes in class — **target tonight: all five green, and a switchboard that can count.**
+**"The desk" is the program you work on in these labs.** It's what the DJ runs in the terminal during a shift. When a step says *run the desk*, it means run that program. **A cart** is one song on the desk, and **the rotation** is the list of carts loaded for the night.
 
-> [!NOTE]
-> **Missed a week?** You're not behind. `Broadcast.cs`, `Song.cs` and `Rotation.cs` all ship **already finished**, and everything tonight happens in two new files.
-
-## Setup
-
-Three steps, all from the **one VS Code window you keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
-
-**1. Confirm your coursework window is open.** If VS Code is already showing `dotnet-db-coursework` from last week — done, skip to step 2. Otherwise: **File → Open Folder → `dotnet-db-coursework` → Open.**
+**In class this lab comes in six blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five checks green.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
-> **No `dotnet-db-coursework` folder at all?** Then you're starting from scratch, which is fine — [week 1's setup guide](../../week-01/setup-guide.md) makes it and connects it to GitHub. Do that first; nothing tonight depends on having been here last week.
+> **Missed week 4, or didn't finish the lab?** You're not behind. Tonight's folder comes with everything it needs, and all of tonight's work is in two files.
 
-**2. Update your starters clone — from the terminal you already have.** `` Ctrl+` `` (it opens standing at the top of your repo), then:
+## The tasks
+
+**Run the checks after every task, before you start the next one.** Each task turns exactly one more check green, so the number tells you where you are.
+
+**Commit every time a check goes green.** It's three clicks in the Source Control view, and each task gives you the message to paste. Nobody collects this lab. It's practice for the homework, where [your commits are graded](../homework.md#commit-as-you-go).
+
+| # | Check | What to do |
+|---|-------|------------|
+| 1 | `TheDeskStillAnswers` | Copy the week in, and look at the switchboard. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 2 | `EveryCallerKeepsTheirOwnCount` | [Take the `static` off](../lecture-notes.md#what-static-actually-says), and give every caller a count of their own. **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `TheSwitchboardFindsARegular` | [`Find` hands back the caller, or nothing](../lecture-notes.md#nothing-at-all). **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `TheDeskTakesACallFromAnybody` | [`Take` works for a caller who's on the board, and for one who isn't](../lecture-notes.md#null-is-an-answer-not-a-failure). **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `AndRemembersWhatTheyAskedFor` | [A caller keeps the song they asked for](../lecture-notes.md#a-class-that-holds-another-class). **[Task 5 in full ↓](#task-5-in-full)** |
+
+### Task 1 in full
+
+**Check:** `Check1_TheDeskStillAnswers`
+
+Nothing to write in this one. You copy the week in, commit it, and look at the switchboard.
+
+#### Part 1: copy the week in
+
+**1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Missing one? [Make the coursework folder](../../week-01/setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../../week-01/setup-guide.md#then-clone-the-starters), then come back.
+
+**2. Get this week from the starters repo.** `` Ctrl+` `` opens the terminal at the top of your repo, which is where every command runs.
 
 ```bash
-cd ../dotnet-db-starters
-git pull
-cd ../dotnet-db-coursework
+git -C ../dotnet-db-starters pull
 ```
 
-One hop sideways into the clone, pull, hop back.
-
-> [!NOTE]
-> **`cd: no such file or directory`?** You haven't cloned it. From the same terminal:
-> ```bash
-> cd ..
-> git clone https://github.com/jgrissom/dotnet-db-starters.git
-> cd dotnet-db-coursework
-> ```
-> Now the two folders sit side by side, and the pull above will work every week after.
-
-**3. Copy this week in — one command, from the same terminal.**
-
-You haven't moved: step 2 left you standing at the top of your repo, which is exactly where this runs.
+**3. Copy this week in — one command, from the same terminal:**
 
 ```bash
 cp -r ../dotnet-db-starters/week-05 .
 ```
 
-The `.` on the end means **right here** — the top of your repo. Nothing to find, nothing to drag. Same line on Mac and Windows.
+The `.` on the end means **right here** — the top of your repo. Same line on Mac and Windows.
 
 > [!CAUTION]
 > **Run it once.** If a `week-05` folder is already there, this replaces what's inside it — **your own work included, without asking**.
@@ -55,13 +57,13 @@ The `.` on the end means **right here** — the top of your repo. Nothing to fin
 <details>
 <summary><b>Command didn't work, or you need a do-over?</b> Your file manager does the same job — and it asks first.</summary>
 
-1. Open `dotnet-db-starters`. It holds nothing but week folders — find **`week-05`**.
+1. Open `dotnet-db-starters`, and find the folder **`week-05`**.
 2. **Copy** it (⌘C / Ctrl+C) — **not a drag**, which *moves* it out of the clone.
 3. Open `dotnet-db-coursework` → **Paste**.
 
 </details>
 
-It appears in your VS Code Explorer immediately — the folder is there and you can open the files:
+It appears in your VS Code Explorer immediately:
 
 ```
 dotnet-db-coursework/      ← your VS Code window, all semester
@@ -70,74 +72,60 @@ dotnet-db-coursework/      ← your VS Code window, all semester
 ├─ week-03/
 ├─ week-04/
 └─ week-05/                ← the folder you just copied in
-   ├─ Lab/                 ← the switchboard — tonight's work happens in here
+   ├─ Lab/                 ← the desk — tonight's work happens in here
    └─ Lab.Checks/          ← the lab's checks — read-only, never edit
 ```
 
-> [!TIP]
-> **Reload the window now, before you start.** Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`**.
->
-> **Here's why, because it's worth knowing rather than just doing.** VS Code worked out what was in this folder **when you opened it** — and `week-05` wasn't there then; you copied it in a minute ago. Reloading is how it finds out.
->
-> It saves you two things: red squiggles on code that's perfectly fine, and — in Task 2 — a debugger that can't find this week's project. **Anything that appears in a folder after VS Code opened it, VS Code learns about late.** That's true of any project you ever work on, not just this one.
+**4. Save it with the buttons, before you change anything.** Open the Source Control view. Then:
 
-> [!IMPORTANT]
-> **Two folders, not four — same as last week.** Your homework lives in your **project repo**, in its own window. [`homework.md`](../homework.md) picks up there, and this lab is the worked example for it.
+- Hold the mouse over the word **Changes** and click the **+**. That stages every file.
+- Click in the message box and paste this:
 
-**Then run the checks** — from the terminal, naming the week:
+  ```text
+  week 5: starter
+  ```
+
+- Click **✓ Commit**, then **Sync Changes**.
+
+> [!NOTE]
+> **The view is empty, or Sync has nowhere to go?** Your repository from week 1's homework isn't set up — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) does that. **The buttons are the same commands you already know**, so the terminal does the same job whenever they misbehave:
+>
+> ```bash
+> git add .
+> git commit -m "week 5: starter"
+> ```
+>
+> ```bash
+> git push
+> ```
+
+**5. Reload the window.** Open the Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>), type `reload`, and choose **`Developer: Reload Window`**.
+
+VS Code looked for the projects in this folder when you opened it, and `week-05` wasn't here yet. Reloading makes it look again. You use the debugger later tonight, and it can only run projects VS Code knows about.
+
+**6. Run the checks:**
 
 ```bash
 dotnet test week-05/Lab.Checks
 ```
 
-**1 / 5 passing.** Check 1 is weeks 1–4, shipped finished and still on the air. The other four are tonight.
-
-**Commit that before you change anything** — it's the week exactly as you were handed it, and it makes every later commit obviously *your* work. Source Control view: stage (**+**), paste, **✓ Commit**, **Sync**.
-
-```
-week 5: starter
-```
-
-> [!NOTE]
-> **Nobody grades these commits.** The lab is never collected — this is practice with the safety on. [The homework counts its own](../homework.md#commit-as-you-go), separately.
+**1 / 5.** Check 1 is the first four weeks, which came in finished. The other four are tonight.
 
 > [!CAUTION]
-> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-05/Lab.Checks` and `dotnet run --project week-05/Lab`, with the week in front. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
+> **Every command names its week.** It's `dotnet test week-05/Lab.Checks` and `dotnet run --project week-05/Lab`, with the week in front. Forget the week and you'll get `MSB1003`. Add the week and go again.
 
-## Where tonight's work happens
+> [!NOTE]
+> **In class, stop here.** Part 2 comes after the next part of the demo. Working at home? Carry straight on.
 
-**Six files, and you should open the first two before you start** — they're the two you write in.
+#### Part 2: look at the switchboard
 
-| File | What it is |
-|---|---|
-| `Lab/Caller.cs` | **One person who rang.** It ships with the bug the demo spent twenty minutes on. Tasks 2 and 5 are in here. |
-| `Lab/Switchboard.cs` | **Who has rung tonight.** Same shape as last week's `Rotation` — a class that owns a private list. The three members you wrote last week ship finished; Tasks 3 and 4 add the two new ones. |
-| `Lab/Program.cs` | The shift. **You don't change this** — but you run it after every task, because it's where you find out what you actually did. |
-| `Lab/Song.cs`, `Lab/Rotation.cs`, `Lab/Broadcast.cs` | Weeks 1–4, finished. Don't touch them; check 1 goes red if you do. |
-
-## The tasks
-
-**Commit every time a check goes green.** Three clicks in the Source Control view, and each task below hands you the message to paste.
-
-| # | Check | What to do |
-|---|-------|------------|
-| 1 | *(check 1 is already green)* | Work a shift and look at the switchboard. No code. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `EveryCallerKeepsTheirOwnCount` | Take the `static` off, and give every caller a count of their own. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `TheSwitchboardFindsARegular` | `Find` hands back the caller — or **nothing**, when nobody has rung by that name. **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `TheDeskTakesACallFromAnybody` | `Take` copes with both: a regular, and somebody who has never rung. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `AndRemembersWhatTheyAskedFor` | What they asked for — and `null` until they've asked for anything. **[Task 5 in full ↓](#task-5-in-full)** |
-
----
-
-### Task 1 in full
-
-Nothing to write. Work a shift and look at it.
+**7. Run the desk:**
 
 ```bash
 dotnet run --project week-05/Lab
 ```
 
-Type a DJ name, then press `c` to redraw the switchboard, then `q`.
+Type your name when it asks `DJ on duty:`. The desk draws two tables. The one at the top is the switchboard:
 
 ```
 ╭─────────┬───────┬───────────╮
@@ -150,46 +138,113 @@ Type a DJ name, then press `c` to redraw the switchboard, then `q`.
 3 on the switchboard.
 ```
 
-**Five each.** `Program.cs` seeds the night before the shift starts and you can read the calls for yourself: Dorothy three times, Bex once, Teodoro once. That's five calls between three people, and every row is reporting all of them.
+The table under it is the rotation. That one is your instructor's tonight. Type `q` to end the shift.
 
-Now open `Lab/Caller.cs` and read the top of it. The count is behind a `static` field — one number for the whole program, [exactly like the crew tally on the demo's board](../lecture-notes.md#the-word-you-have-been-typing-to-make-the-error-go-away).
+**8. Open `week-05/Lab/Program.cs` and find the five lines that end in `.Calls();`.** They're the calls that came in before your shift. Dorothy has three, Bex has one and Teodoro has one. That's five calls from three people, and every row is showing all five.
 
----
+**9. Open `week-05/Lab/Caller.cs` and find the line `private static int _calls;`.** This is the count, and it has the word `static` on it. There is one `_calls` for the whole program, and [all three callers add to it](../lecture-notes.md#the-word-you-have-been-typing-to-make-the-error-go-away).
+
+**That's all of Task 1. Don't write any code yet.** This table is for reference: it shows which files the later tasks use.
+
+| File | When you use it |
+|---|---|
+| `week-05/Lab/Caller.cs` | **Tasks 2 and 5.** One person who called |
+| `week-05/Lab/Switchboard.cs` | **Tasks 3 and 4.** The class that holds the callers. `Add`, `Count` and `All` come finished. They're the same three members you wrote for the rotation in week 4 |
+| `week-05/Lab/Rotation.cs` | **Never edit it.** Your instructor finishes it during the demo, and Tasks 2, 3 and 5 each start by copying in the new version |
+| `week-05/Lab/Program.cs` | **Never edit it.** It's what a person sees |
+| `week-05/Lab/Song.cs`, `week-05/Lab/Broadcast.cs` | **Never edit them.** They're finished |
+| `week-05/Lab.Checks/` | **Never edit it.** You run it at the end of every task |
+
+> [!NOTE]
+> **In class, stop here.** Task 2 comes after the next part of the demo. Working at home? Carry straight on.
 
 ### Task 2 in full
 
 **Check:** `Check2_EveryCallerKeepsTheirOwnCount`
 
-Open `Lab/Caller.cs`. Three members ship there — the field, the property that reads it, and the method that moves it:
+This task has two parts. First you copy in the file your instructor just finished. Then you give every caller a count of their own.
+
+#### Part 1: copy in your instructor's file
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's `Rotation.cs` over yours:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-05/Rotation.cs week-05/Lab/
+```
+
+> [!CAUTION]
+> **This replaces your `Rotation.cs`.** That's fine, because you haven't changed it. If you ever do change it, a later copy erases your changes without asking.
+
+**3. Rebuild the desk so it uses the new file:**
+
+```bash
+dotnet build week-05/Lab --no-incremental
+```
+
+**4. Run the desk.** Type your name, then `p` to play a cart, then `q`:
+
+```bash
+dotnet run --project week-05/Lab
+```
+
+```
+│ Nightjar       │ 3:47   │ 1     │
+│ Slack Water    │ 4:12   │ 0     │
+│ Long Way Round │ 5:31   │ 0     │
+╰────────────────┴────────┴───────╯
+1 plays tonight.
+```
+
+Each cart has its own count, and the total under the table is right. *(Working at home, your copy is the finished file, so a list of carts left unplayed comes after the total.)* The switchboard still says 5, 5 and 5. You fix that now.
+
+#### Part 2: a count for each caller
+
+**5. Open `week-05/Lab/Caller.cs` and find the comment `TODO — Task 2`.** Three things are under it:
 
 ```csharp
-private static int _calls;
+    private static int _calls;
 
-public int CallsTonight => _calls;
+    public int CallsTonight => _calls;
+
+    public void Calls()
+    {
+        _calls++;
+    }
+```
+
+**6. Delete the line `private static int _calls;`.**
+
+**7. Change `CallsTonight` so it keeps a number of its own.** Take off `=> _calls;` and put `{ get; private set; }` there instead. Everybody can read it, and only this class can change it.
+
+**8. Change the one line inside `Calls()`.** It says `_calls++;`, and there is no `_calls` any more. Make it `CallsTonight++;`.
+
+⚠️ **Keep the names `CallsTonight` and `Calls` the way they are.** `Program.cs` and the checks use them.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+`week-05/Lab/Song.cs` has the same pair with different names, `PlaysTonight` and `Play()`. Here it is with the caller's names:
+
+```csharp
+public int CallsTonight { get; private set; }
 
 public void Calls()
 {
-    _calls++;
+    CallsTonight++;
 }
 ```
 
-**Each one needs something different, and only one of them actually goes:**
+</details>
 
-- **`_calls` — delete it.** An instance property brings a field of its own, one per object, so a `_calls` left behind is just the bug with a property in front of it.
-- **`CallsTonight` — rewrite it.** Right now it reads the shared number. It needs to hold its own: readable by anybody, writable by nobody outside the class.
-- **`Calls()` — keep it, and change one line.** The signature is already right; you are not writing a new method. Its body is the only thing left pointing at a field that no longer exists, so it adds one to the property instead.
+[The notes explain what `static` says](../lecture-notes.md#what-static-actually-says).
 
-> [!IMPORTANT]
-> **You already have this shape — go and read it before you write anything.**
->
-> `Lab/Song.cs` ships finished in this week's folder, and it holds `PlaysTonight` and `Play()` — the same property-and-method pair you need here, with different names on it.
->
-> Open it, read those two members, then come back. Leave the file itself alone.
-
-> [!WARNING]
-> **The property keeps its name and the method keeps its name** — `CallsTonight` and `Calls()` are what the shift and the checks read by. What changes is where the number lives: [the word is the difference](../lecture-notes.md#what-static-actually-says), not the punctuation.
-
-**Run the shift** — DJ name, then `c`, then `q`:
+**9. Save the file, then run the desk.** Type your name, then `q`:
 
 ```bash
 dotnet run --project week-05/Lab
@@ -206,45 +261,124 @@ dotnet run --project week-05/Lab
 3 on the switchboard.
 ```
 
-**Three people, three numbers.** Same five calls, same seed data, one word deleted.
+**Three people, and three different counts.**
 
-**Then the checks:**
+**10. Run the checks:**
 
 ```bash
 dotnet test week-05/Lab.Checks
 ```
 
-**2 / 5.**
+**2 / 5.** Checks 1 and 2 are green.
 
-> [!TIP]
-> **Two minutes with the debugger, and it's worth them.** Click the gutter beside `CallsTonight++` in `Calls()` — the narrow strip left of the line numbers — and press <kbd>F5</kbd>. Choose **`.NET 5+ and .NET Core`** if it asks which debugger.
->
-> ⚠️ **Then a project list appears, and it is genuinely hard to read — type `week-05` to filter it.** Every entry is the project name followed by its **full path**, which runs off the end of the box, and by now there is one for every week you have done — a `Lab` in each, a `Homework` in weeks 1–3, and the `.Checks` projects beside them. They look identical until you narrow them. **Typing `week-05` cuts it to two — `Lab` and `Lab.Checks`. You want `Lab`.**
-> *(No `week-05` in the list at all? You skipped the window reload in Setup — do that now and try again.)*
->
-> **Look at your Explorer afterwards: a `.vscode` folder has appeared.** VS Code wrote it — `launch.json` says what to debug, `tasks.json` says to build it first. **It names one project**, which is why it had to ask you: this folder holds every project you have copied in since week 1, and the list counts the `.Checks` ones too.
->
-> ⭐ **That is worth knowing because your own repo is far smaller.** Your **project repo** holds **two** — your program and my checks — so you get the same list there, but it is two lines instead of a semester and **`Project` is the one you want**. The scrolling version is the price of keeping a whole semester in one folder.
->
-> **And when it's pointed at the wrong week:** delete the `.vscode` folder and press <kbd>F5</kbd> again — `launch.json` names the week **twice** (`program` and `cwd`) and `tasks.json` **three times** more, so editing it by hand is five chances to get it wrong.
->
-> **A small debug toolbar appears while it is stopped** — `Continue` runs to the next breakpoint, `Step Over` runs one line, `Stop` ends it. The keys do the same, if you prefer: <kbd>F5</kbd>, <kbd>F10</kbd>, <kbd>Shift</kbd>+<kbd>F5</kbd>.
->
-> Now expand `this` in the **Variables** pane each time it stops. `this` is a different caller every time, and the line moves that one's number and nobody else's. [The full drill is in the notes.](../lecture-notes.md#the-debugger-and-what-it-is-actually-for) Take the breakpoint off and click `Stop` when you're done.
+**11. Commit it**, with the same three clicks as in Task 1:
 
-**Green? Commit it:**
-
-```
+```text
 week 5 lab: every caller keeps their own count
 ```
 
----
+> [!NOTE]
+> **In class, stop here.** The debugger comes after the next part of the demo. Finished early? Try item 1 of [⭐ Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
+
+### The debugger, on your own caller
+
+There's no check for this one, and nothing to write. You watch your Task 2 code run, one caller at a time.
+
+**1. Set a breakpoint.** Open `week-05/Lab/Caller.cs` and find the line `CallsTonight++;` inside `Calls()`. Click in the narrow strip just left of its line number. A red dot appears.
+
+**2. Press <kbd>F5</kbd>.** If it asks which debugger, choose **`.NET 5+ and .NET Core`**.
+
+**3. A list of projects appears. Type `week-05`, then choose `Lab`.** Every line in that list ends in a long path that runs off the box, so they look alike until you type. *(No `week-05` in the list? Do Task 1's step 5, the reload, and press <kbd>F5</kbd> again.)*
+
+**4. The program stops on the red dot, before that line runs.** *(If the desk waits at `DJ on duty:` instead, type a name there and press <kbd>Enter</kbd>.)* In the **Run and Debug** view, find the **Variables** pane and open `this`:
+
+```text
+Name          "Dorothy"
+CallsTonight  0
+```
+
+**5. Click `Step Over` on the debug toolbar.** That runs one line. Dorothy's `CallsTonight` becomes `1`.
+
+**6. Click `Continue`.** It stops on the same line again. Read `this` at every stop, and keep clicking `Continue`:
+
+| Stop | `this` is | `CallsTonight`, before the line runs |
+|---|---|---|
+| 1 | Dorothy | 0 |
+| 2 | Dorothy | 1 |
+| 3 | Dorothy | 2 |
+| 4 | Bex | 0 |
+| 5 | Teodoro | 0 |
+
+**It's one line of code, and it changes a different caller's count each time `this` is a different caller.** With `static` on, there was one count, and it wasn't inside any of them.
+
+**7. Click the red dot to take the breakpoint off, then click `Stop`** on the debug toolbar if it's still showing.
+
+> [!TIP]
+> **A `.vscode` folder has appeared in your Explorer.** VS Code made it. It remembers which project <kbd>F5</kbd> runs. If <kbd>F5</kbd> ever runs the wrong week, delete that folder and press <kbd>F5</kbd> again.
+>
+> **The keys do the same as the toolbar:** `Continue` is <kbd>F5</kbd>, `Step Over` is <kbd>F10</kbd>, `Stop` is <kbd>Shift</kbd>+<kbd>F5</kbd>.
+
+[The notes have the whole routine](../lecture-notes.md#the-debugger-and-what-it-is-actually-for), for the next time you need it.
+
+> [!NOTE]
+> **In class, stop here.** Task 3 comes after the next part of the demo. Working at home? Carry straight on.
 
 ### Task 3 in full
 
 **Check:** `Check3_TheSwitchboardFindsARegular`
 
-Open `Lab/Switchboard.cs`. `Add`, `Count` and `All` ship finished — they're last week's, unchanged. `Find` is yours:
+`Find` takes a name and hands back the caller with that name. When nobody has that name, it hands back nothing.
+
+#### Part 1: copy in your instructor's file
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's `Rotation.cs` over yours:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-05/Rotation.cs week-05/Lab/
+```
+
+**3. Rebuild the desk so it uses the new file:**
+
+```bash
+dotnet build week-05/Lab --no-incremental
+```
+
+(Working at home, you copied the finished file at Task 2. Copying it again changes nothing.)
+
+**4. Run the desk.** Type your name. Type `n`, then `Nightjar`. Type `n` again, then `Nightjr`, spelled wrong. Then `q`:
+
+```bash
+dotnet run --project week-05/Lab
+```
+
+```
+  On air: Nightjar (asked for by name)
+```
+
+```
+  No cart by that name. Nothing played.
+```
+
+**5. Open `week-05/Lab/Rotation.cs` and read its `Find`.** Yours does the same thing for callers. Don't change this file.
+
+#### Part 2: write `Find`
+
+**6. Open `week-05/Lab/Switchboard.cs` and find the comment `TODO — Task 3`.** Under it is `Find`. Right now all it does is `return null;`. **Leave that line where it is.** `null` means *nothing*, and it's the right answer when nobody matches.
+
+**7. Above `return null;`, write a loop that goes through the callers:** `foreach (Caller caller in _callers)`.
+
+**8. Inside the loop, ask whether this is the one.** The question is `caller.Name == name`. When it's true, hand that caller back with `return caller;`.
+
+⚠️ **`return null;` has to stay after the loop.** Inside the loop, it gives up on the first caller who doesn't match.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
 ```csharp
 public Caller? Find(string name)
@@ -261,37 +395,33 @@ public Caller? Find(string name)
 }
 ```
 
-[Two things in there are the week](../lecture-notes.md#nothing-at-all), and neither is the loop:
+</details>
 
-- **`Caller?`, with a question mark.** Every method you've written so far promises something comes back. This one is allowed to come back empty-handed, and the `?` is you saying so.
-- **`return null;` goes *after* the loop.** Move it inside and the method gives up on the first caller whose name doesn't match — which looks perfectly reasonable and finds exactly one person.
+[The notes explain the question mark in `Caller?`](../lecture-notes.md#nothing-at-all).
 
-It also hands back **the caller it found**, never a new one with the same name. [A copy is a dead end](../lecture-notes.md#two-names-one-object): every call taken through it lands on a record nobody is looking at.
+**There's nothing new to see on the desk yet.** You've written `Find`, and no line in the program uses it. Task 4 does.
 
-> [!NOTE]
-> **The shift won't look any different yet — you've written `Find`, and nothing calls it.** Writing a method and wiring it in are two separate acts, and that's Task 4's job. Task 4 opens by showing you what *not wired in* actually costs, so leave the running to it.
-
-**Just the checks this time:**
+**9. Save the file, then run the checks:**
 
 ```bash
 dotnet test week-05/Lab.Checks
 ```
 
-**3 / 5.**
+**3 / 5.** Checks 1, 2 and 3 are green.
 
-**Green? Commit it:**
+**10. Commit it:**
 
-```
+```text
 week 5 lab: the switchboard finds a regular
 ```
-
----
 
 ### Task 4 in full
 
 **Check:** `Check4_TheDeskTakesACallFromAnybody`
 
-**Watch it fail first.** Run the shift, press `r`, type `Dorothy`, then `q`:
+`Take` is what the desk uses when somebody calls. It has to work for a caller who is already on the board, and for somebody new.
+
+**1. See what's wrong first.** Run the desk. Type your name, then `r`, then `Dorothy`, then `q`:
 
 ```bash
 dotnet run --project week-05/Lab
@@ -299,10 +429,9 @@ dotnet run --project week-05/Lab
 
 ```
   Line 1: Dorothy asks for Nightjar
+```
 
-╭─────────┬───────┬───────────╮
-│ CALLER  │ CALLS │ ASKED FOR │
-├─────────┼───────┼───────────┤
+```
 │ Dorothy │ 3     │ -         │
 │ Bex     │ 1     │ -         │
 │ Teodoro │ 1     │ -         │
@@ -310,34 +439,50 @@ dotnet run --project week-05/Lab
 3 on the switchboard.
 ```
 
-**The desk says Dorothy asked for Nightjar. The board says she didn't.** Her count hasn't moved, `ASKED FOR` is still `-`, and there are still three people on the switchboard. The request went somewhere and it wasn't here.
+Dorothy just called, and her count is still 3.
 
-Still in `Lab/Switchboard.cs`. `Take` is the one door for *"somebody is on the line"*, and it has to work for both kinds of callers.
+**2. In `week-05/Lab/Switchboard.cs`, find the comment `TODO — Task 4`.** Under it, `Take` says `return new Caller(name);`. It makes a new caller every time, and never puts them on the board. That's why Dorothy's count didn't move.
 
-It ships as `return new Caller(name);` — a brand-new stranger every single time. That stranger is never put on the board, so `Asks` writes the song onto an object nobody is holding, and it is rubbish the moment the method returns. **That is what you just watched.**
+**3. Replace that one line with these five steps, in this order:**
 
-Write it so that:
+- **Look for the caller first**, and keep the answer: `Caller? caller = Find(name);`
+- **Ask whether there was one:** `if (caller == null)`. The next two steps go inside that `if`.
+- **Make the new caller**, and put them in the same variable: `caller = new Caller(name);`
+- **Put them on the board:** `Add(caller);`
+- **After the `if`, count the call:** `caller.Calls();`. Then hand the caller back: `return caller;`
 
-- it **asks `Find` first**. A caller who comes back is the one to use — don't make a second Dorothy.
-- when `Find` [hands back `null`](../lecture-notes.md#null-is-an-answer-not-a-failure) this really is somebody new: make a `Caller`, and **`Add` them to the board** — otherwise they vanish the moment the method returns.
-- **the call gets counted either way.** Both roads end in the same place, so `Calls()` goes after the `if` rather than inside one branch of it.
-- the caller comes back out, so the desk can take their request.
+⚠️ **Count the call after the `if`, not inside it.** Inside, only new callers get counted.
 
-> [!TIP]
-> **The whole method is a `Find`, an `if`, a `Calls()` and a `return`** — and [the worked version of that shape is in the notes](../lecture-notes.md#taking-one-off-the-books), doing the opposite job.
->
-> **Still stuck? Write what you can, then run the checks and *read* check 4.** It walks the two roads through `Take` one at a time — the regular who is already on the board, then the stranger who isn't — and names the one that's wrong. **It says something different depending on how far you've got**, so run it again after each change.
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
 
-**Run the shift.** Press `r`, type `Dorothy`, then `r` again and type `Ray`, then `q`:
+```csharp
+public Caller Take(string name)
+{
+    Caller? caller = Find(name);
+
+    if (caller == null)
+    {
+        caller = new Caller(name);
+        Add(caller);
+    }
+
+    caller.Calls();
+    return caller;
+}
+```
+
+</details>
+
+[The notes explain why the `if` comes first](../lecture-notes.md#null-is-an-answer-not-a-failure).
+
+**4. Save the file, then run the desk.** Type your name. Type `r`, then `Dorothy`. Type `r` again, then `Ray`. Then `q`:
 
 ```bash
 dotnet run --project week-05/Lab
 ```
 
 ```
-╭─────────┬───────┬───────────╮
-│ CALLER  │ CALLS │ ASKED FOR │
-├─────────┼───────┼───────────┤
 │ Dorothy │ 4     │ -         │
 │ Bex     │ 1     │ -         │
 │ Teodoro │ 1     │ -         │
@@ -346,51 +491,99 @@ dotnet run --project week-05/Lab
 4 on the switchboard.
 ```
 
-**Dorothy went to 4 and Ray appeared on 1.** One method, two completely different nights, and the `if` is the only thing telling them apart.
+**Dorothy went from 3 to 4, and Ray is on the board with 1.**
 
-**Then the checks:**
+**5. Run the checks:**
 
 ```bash
 dotnet test week-05/Lab.Checks
 ```
 
-**4 / 5.**
+**4 / 5.** Only check 5 is left. *(Still 3? Read what check 4 says. It names the kind of caller that went wrong.)*
 
-**Green? Commit it:**
+**6. Commit it:**
 
-```
+```text
 week 5 lab: the desk takes a call from anybody
 ```
 
----
+> [!NOTE]
+> **In class, stop here.** Task 5 comes after the next part of the demo. Finished early? Try item 2 of [⭐ Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
 
 ### Task 5 in full
 
 **Check:** `Check5_AndRemembersWhatTheyAskedFor`
 
-Back to `Lab/Caller.cs`, and the ASKED FOR column that has said `-` all night.
+The ASKED FOR column has said `-` all night. In this task, a caller keeps the song they asked for.
 
-Two members, and they ship as `public Song? Favorite => null;` and an empty `Asks`:
+#### Part 1: copy in your instructor's file
 
-- **`Favorite` — replace the `=> null`.** That arrow doesn't store anything; it *computes* an answer every time somebody reads it, and the answer is always `null`. There is nothing there to assign to, so if you write `Asks` and leave this alone the project won't build. It has to **hold** a song instead — [the same shape you gave `CallsTonight` in Task 2](#task-2-in-full), with `Song?` in front of it: readable by anybody, writable by nobody outside the class. [A caller that holds a song](../lecture-notes.md#a-class-that-holds-another-class) is the same shape as a sign-out that holds a crew member, and a caller who has just rung hasn't asked for anything yet — [`null` is the honest answer](../lecture-notes.md#null-is-an-answer-not-a-failure) rather than a made-up song.
-- **`Asks(Song song)` — fill in the body, one line.** Keep the song you were **handed**, not a new one built from it: the song you were handed is the actual cart in the rotation, so its play count is the real one.
+**1. Get the newest files from the starters repo:**
 
-> [!WARNING]
-> **Do not count the call in `Asks`.** `Take` already counted it when it put them on the line — count it again here and every regular goes up by two for one phone call. The check asserts that it doesn't. **One rule, one place.**
+```bash
+git -C ../dotnet-db-starters pull
+```
 
-> [!TIP]
-> **Stuck on this one? Write what you can, then run the checks and *read* check 5.** It checks the shape before the behavior — that `Favorite` is a property, that nothing outside the class can write it, that a caller who has just rung starts at `null` — and then what `Asks` did with the song. **It says something different depending on how far you've got**, so run it again after each change.
+**2. Copy your instructor's `Rotation.cs` over yours:**
 
-**Run the shift.** `r` / `Dorothy`, then `r` / `Ray`, then `q`:
+```bash
+cp ../dotnet-db-starters/demo/week-05/Rotation.cs week-05/Lab/
+```
+
+**3. Rebuild the desk so it uses the new file:**
+
+```bash
+dotnet build week-05/Lab --no-incremental
+```
+
+**4. Run the desk.** Type your name, then `p`, then `q`. Read the last lines:
 
 ```bash
 dotnet run --project week-05/Lab
 ```
 
 ```
-╭─────────┬───────┬─────────────╮
-│ CALLER  │ CALLS │ ASKED FOR   │
-├─────────┼───────┼─────────────┤
+1 plays tonight.
+Left unplayed:
+  Slack Water
+  Long Way Round
+```
+
+That list comes from `Unplayed`, at the bottom of `Rotation.cs`.
+
+#### Part 2: remember the song
+
+**5. Open `week-05/Lab/Caller.cs` and find `public Song? Favorite => null;`.** It's under the first `TODO — Task 5` comment. It can't keep a song. Every time somebody reads it, it answers `null`.
+
+**6. Change it so it keeps one.** Take off `=> null;` and put `{ get; private set; }` there instead, the same as `CallsTonight`. Leave the type as `Song?`. A caller who hasn't asked for anything yet has no song, and `null` is the right answer for them.
+
+**7. Under the second `TODO — Task 5` comment, fill in `Asks`.** It needs one line: `Favorite = song;`.
+
+⚠️ **Don't count the call in `Asks`.** `Take` already counted it. Counting it here too would add two for every call.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+public Song? Favorite { get; private set; }
+
+public void Asks(Song song)
+{
+    Favorite = song;
+}
+```
+
+</details>
+
+[The notes explain why the caller keeps the song, and not only its title](../lecture-notes.md#a-class-that-holds-another-class).
+
+**8. Save the file, then run the desk.** Type your name. Type `r`, then `Dorothy`. Type `r` again, then `Ray`. Then `q`:
+
+```bash
+dotnet run --project week-05/Lab
+```
+
+```
 │ Dorothy │ 4     │ Nightjar    │
 │ Bex     │ 1     │ -           │
 │ Teodoro │ 1     │ -           │
@@ -399,87 +592,76 @@ dotnet run --project week-05/Lab
 4 on the switchboard.
 ```
 
-Bex and Teodoro still read `-`, and that's right — they rang before the shift started and nobody wrote down what they wanted. **The dash is a `null` you can see**, and `Program.cs` draws it with `caller.Favorite?.Title ?? "-"`, which is [both shorthands in one line](../lecture-notes.md#asking-before-you-use-it).
+Bex and Teodoro still have a `-`. They called before your shift, and nobody wrote down what they wanted. `Program.cs` prints that dash when `Favorite` is `null`, and [the notes show the line that does it](../lecture-notes.md#asking-before-you-use-it).
 
-> [!NOTE]
-> **One slot, and it holds the most recent request.** Ring the same person twice and the second song replaces the first — the desk remembers what they last asked for, not everything they've ever asked for. A caller holding **one** song is this week's shape, [the same shape as a sign-out holding a crew member](../lecture-notes.md#a-class-that-holds-another-class). **In week 12 each caller gets a request history of their own** — a real one-to-many, in a database, seeded with the people you've known since week 3.
-
-**Then the checks:**
+**9. Run the checks:**
 
 ```bash
 dotnet test week-05/Lab.Checks
 ```
 
-**5 / 5.**
+**5 / 5.** 🎉 A caller keeps one song, the last one they asked for. In week 12, every caller gets a list of all their requests.
 
-**Then clock out — commit the shift**, the same way you did after Tasks 2, 3 and 4:
+**10. Commit it:**
 
-```
+```text
 week 5 lab: and remembers what they asked for
 ```
 
-**That's five commits, and you didn't set out to make any of them** — you saved every time you got somewhere solid.
+> [!NOTE]
+> **In class:** if your lab is done, [start the homework](../homework.md#part-1--catch-up-then-branch) while your instructor is in the room. Do Part 1 before you leave. [Now try to break it](#now-try-to-break-it) and [⭐ Done early?](#-done-early) are there if you want more.
 
 ---
 
 ## Now try to break it
 
-The shift is yours. Spend the last few minutes actually attacking it:
+Your switchboard works. Spend a few minutes trying to break it:
 
 ```bash
 dotnet run --project week-05/Lab
 ```
 
-
-- Ring in as `Dorothy` five more times. Does the board grow a second Dorothy?
-- Ring in as `dorothy`, lower case. What happens, and is that right? (There's no wrong answer — decide what a desk should do.)
-- Press `r` and type **nothing** at the caller prompt.
-- Ring in as `[hold music]` — square brackets and all.
-- Press `p` a few times, then `r` from Bex, then look at what Bex asked for.
+- Call as `Dorothy` five more times, with `r`. Do you ever get a second Dorothy?
+- Call as `dorothy`, all lower case. What happens? Is that what a desk should do?
+- Press `r`, and then only <kbd>Enter</kbd> when it asks for the caller.
+- Call as `[hold music]`, with the square brackets.
+- Press `n`, and type a cart's name in lower case.
+- Call as Bex twice. Which song does the switchboard keep?
 
 > [!TIP]
-> **Found something odd?** That's the best possible outcome and it's worth a minute. Is it a `Find` that gives up early, a `Take` that counts in the wrong place, or a genuine design question about what a switchboard *should* do?
+> **Found something odd?** Decide whether it's a mistake in your code, or a question about what the desk *should* do. Both are worth finding.
 
 ## ⭐ Done early?
 
-1. **`Regular`.** Add a computed property — no field behind it, same shape as `Length` last week — that says whether a caller has rung three times or more, and put a ★ on their row.
-2. **The desk stops making strangers.** `Take` currently signs up anybody. Make it refuse a blank name, so the "somebody who didn't say" rows stop landing on the board.
-3. **Busiest of the night.** Give `Switchboard` a `Caller? Busiest()` — and think hard about what it hands back when nobody has rung at all. That question mark is doing real work.
-4. ⭐ **The one that pays off later:** give `Switchboard` a `TotalCalls` that loops every caller adding up their count — [the same shape as the demo's day-total](../lecture-notes.md#where-the-days-total-actually-goes), and a fact about the *board* rather than about any one caller. In **week 9** that entire loop becomes one line.
+1. **`Regular`.** Add a property to `Caller` that says whether a caller has called three times or more. It works its answer out when somebody asks, like `Length` in `Song.cs`.
+2. **No blank names.** `Take` puts anybody on the board. Make it refuse a blank name, and decide what it hands back when it does.
+3. **Busiest of the night.** Give `Switchboard` a `Caller? Busiest()`. What should it hand back when nobody has called at all?
+4. **The total.** Give `Switchboard` a `TotalCalls` that adds up every caller's count. It's [the same loop as your instructor's `TotalPlays`](../lecture-notes.md#where-the-total-actually-goes). In **week 9** that whole loop becomes one line.
+5. **`static`, used correctly.** [The notes name two that are right](../lecture-notes.md#when-static-is-right). Find a third one in `week-05/Lab`, and say why it's right. Then read [two names, one object](../lecture-notes.md#two-names-one-object), and say what `Switchboard.All()` protects and what it doesn't.
 
 ## 🆘 Stuck?
 
 | What you see | What it means |
 |---|---|
 | `MSB1003: Specify which project` | You're at the top of your repo and didn't name the week. `dotnet test week-05/Lab.Checks`. |
-| `CS0176: ... cannot be accessed with an instance reference` | Something is still `static` and you're reading it off a caller. [The word is the whole difference.](../lecture-notes.md#what-static-actually-says) |
-| Not sure whether `static` is just bad, then | It isn't — [there are two on your screen right now that are right](../lecture-notes.md#when-static-is-right), and the test that decides it is one sentence. |
-| `CS0120: An object reference is required` | The opposite — you named the class where you needed one caller. It's asking **which one**. |
-| Every caller shows the same number | The `static` field is still there behind `CallsTonight`. Delete it; an instance property brings its own. |
-| `CS0103: The name '_calls' does not exist` | You deleted the field but something still reads it. `CallsTonight` and `Calls()` should both name the property now. |
-| `CS0200: ... cannot be assigned to -- it is read only` | `Favorite` is still the shipped `=> null`. An `=>` property **computes** its value on every read, so there is nothing to store into and `Asks` cannot assign to it. Give it the shape that *holds* one — the same shape as `CallsTonight`. **This is a build error, so it takes all five checks down with it.** |
-| `CS8603: Possible null return` | Your `Find` returns `null` but its type has no `?`. It's `Caller?`, not `Caller`. |
-| `CS8602: Dereference of a possibly null reference` | You used something that might be nothing without asking first. [Ask, then use it](../lecture-notes.md#asking-before-you-use-it) — and it is [a warning, not an error](../lecture-notes.md#the-warning-that-was-already-there), so it builds and still crashes. |
-| `CS8604: Possible null reference argument` | The same thing, one step further out — you handed something that might be nothing to a method or a constructor. [Ask, then use it](../lecture-notes.md#asking-before-you-use-it). |
-| `NullReferenceException` when you press `r` | `Take` handed back nothing. It returns `Caller`, not `Caller?` — there is always a caller by the time it's done, because it makes one when it has to. |
+| The desk doesn't show what your instructor's file should do | The copy landed but the old build is still running. `dotnet build week-05/Lab --no-incremental`, then run it again. |
+| `cp: ... demo/week-05/Rotation.cs: No such file or directory` | The file isn't in your starters clone yet. Run the `git -C ../dotnet-db-starters pull` line again. In class, your instructor may still be pushing it. |
+| `CS0176: ... cannot be accessed with an instance reference` | The word `static` is still on it, so [it belongs to the class and not to one caller](../lecture-notes.md#what-static-actually-says). Take the word off. |
+| `CS0120: An object reference is required` | You named the class where you needed one caller: `Caller.CallsTonight`. It's asking **which one**. |
+| Every caller shows the same number | `CallsTonight` is still reading the `static` field. Do Task 2's steps 6 and 7. |
+| `CS0103: The name '_calls' does not exist` | The field is gone, and a line still uses it. Look at `CallsTonight` and at the line inside `Calls()`. |
+| `CS0200: ... cannot be assigned to -- it is read only` | `Favorite` still says `=> null`, so it has nowhere to keep a song. Do Task 5's step 6. **Nothing builds until you do, so all five checks fail.** |
+| `CS8603: Possible null reference return` | Your `Find` returns `null` but its type has no `?`. It's `Caller?`, not `Caller`. |
+| `CS8602: Dereference of a possibly null reference` | You used something that might be nothing. [Ask first, then use it](../lecture-notes.md#asking-before-you-use-it). It's [a warning, so the program still runs](../lecture-notes.md#the-warning-that-was-already-there), and then it can crash. |
+| `CS8604: Possible null reference argument` | You handed something that might be nothing to a method. [Ask first, then use it](../lecture-notes.md#asking-before-you-use-it). |
+| `NullReferenceException` when you press `r` | `Take` handed back nothing. When `Find` answers `null`, `Take` has to make a new caller. |
 | `Find` only ever turns up the first caller | `return null;` is inside the loop. It goes after it. |
-| The board grows a second Dorothy every time she rings | `Take` isn't asking `Find` first, or it's adding a caller and returning a different one. Make it once, `Add` that one, return that same one. |
-| Dorothy goes up by two for one call | `Asks` is calling `Calls()` as well as `Take`. One rule, one place. |
-| ASKED FOR stays `-` after a request | `Asks` isn't storing the song, or `Favorite` is still the shipped `=> null`. |
+| You get a second Dorothy when she calls | `Take` isn't asking `Find` first, or `Add` is outside the `if`. |
+| Dorothy goes up by two for one call | `Asks` is counting the call too. Only `Take` counts it. |
+| ASKED FOR stays `-` after a request | `Asks` is still empty. It needs `Favorite = song;`. |
 | Breakpoints never stop | Command Palette → **`Developer: Reload Window`**, then <kbd>F5</kbd>. `.NET: Restart Language Server` does not fix it. |
-| <kbd>F5</kbd>'s project list has no `week-05` in it | The editor learned which projects exist when you opened the folder, and this week's did not exist yet. **`Developer: Reload Window`.** |
-| Red squiggles on code you just copied in | Same cause, same fix. The compiler is the witness — if `dotnet build week-05/Lab` is clean, the editor is just behind. |
-| `dotnet test` passes but the board still looks wrong | Run the program, not just the checks. The checks never look at `Program.cs`, and half of tonight is only visible on the switchboard. |
-| Not sure what `static` was even doing | [What `static` actually says](../lecture-notes.md#what-static-actually-says) — one copy for the whole program, and why that broke the board. |
-| Not sure why `null` is allowed here at all | [Nothing at all](../lecture-notes.md#nothing-at-all) — the `?`, and the deal it makes with the compiler. |
-| Not sure what the debugger is showing you | [The debugger, and what it is actually for](../lecture-notes.md#the-debugger-and-what-it-is-actually-for). |
-
-> [!NOTE]
-> **Source Control view empty, or Sync has nowhere to go?** Your repo setup from week 1's homework isn't done — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) sets the repo up. **The buttons are only a second view of the commands you already know**, so the terminal does the same job whenever they misbehave:
->
-> ```bash
-> git add .
-> git commit -m "week 5 lab: every caller keeps their own count"
-> ```
+| <kbd>F5</kbd>'s project list has no `week-05` in it, or there are red squiggles on code you copied in | VS Code hasn't seen the new folder yet. **`Developer: Reload Window`.** If `dotnet build week-05/Lab` works, your code is fine. |
+| `dotnet test` passes but the board still looks wrong | Run the desk again and read the switchboard. If you copied `Rotation.cs` in and didn't rebuild, do that step first. |
+| Not sure when to take an item off a list | [Taking one off the books](../lecture-notes.md#taking-one-off-the-books) shows the homework's `Remove`. |
 
 **Prev:** [Week 4 Lab — The Rotation That Fights Back](../../week-04/lab/) · **Next:** [Week 5 Homework — Find One, or Find Nothing](../homework.md)

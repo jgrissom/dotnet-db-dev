@@ -25,178 +25,102 @@ style: |
 
 <!-- _paginate: false -->
 
+
 # Week 5 — How Many Are There?
+
+**What does a variable actually hold?**
+
+- what `static` really says — and when it is the right word
+- the debugger: watching an object get made
+- a search that can come back with **nothing**
+- a copy of a list is not a copy of what is in it
+- **your lab:** a switchboard that can tell three callers apart
 
 .NET Database Development · Week 5 of 16
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · the error everybody has met' -->
-
-## An object reference is required
-
-```
-error CS0120: An object reference is required
-for the non-static field, method, or property
-'CrewMember.TripsToday'
-```
-
-Who has made this one go away by typing `static`?
-
----
-
-<!-- _footer: '🖥️ Demo §2 · what that cost' -->
-
-## Three people. One number.
-
-```
-│ Okonkwo   │ OUT  │ 3 │
-│ Reyes     │ OUT  │ 3 │
-│ Lindqvist │ OUT  │ 3 │
-```
-
-Each of them went out **once**.
-
-Nothing crashed. Nothing warned. It builds clean.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · one word, one meaning' -->
+<!-- _footer: '🖥️ Demo §3 · what static says' -->
 
 ## What `static` actually says
 
-**This member belongs to the class,**
-
-**not to any one thing.**
-
-One copy. Made once.
-
-Alive as long as the program runs.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · one each, or one between them' -->
-
-## One copy, or one each
+**This member belongs to the class, not to any one object.**
 
 ```csharp
-public int TripsToday { get; private set; }
-//  one per crew member — three objects, three counters
+public int PlaysTonight { get; private set; }
+//  one per song — three songs, three counts
 
-public static int TripsToday { get; private set; }
-//  one per PROGRAM — three objects, one counter
+public static int PlaysTonight { get; private set; }
+//  one per PROGRAM — three songs, one count
 ```
 
-The word is the whole difference.
+`CS0120` was asking a question: **which one do you mean?**
 
 ---
 
-<!-- _footer: '🖥️ Demo §5 · where it is right' -->
+<!-- _footer: '🖥️ Demo §3 · what static says' -->
 
 ## When `static` is right
 
-`Conditions.IsSafeToGoOut(-39.0, false)`
+`Broadcast.CallSign()` — the station has one call sign
 
-`Console.WriteLine(...)` · `int.TryParse(...)`
+`Console.WriteLine(...)` — there is one console
 
 You have never written `new Console()`.
 
-> **Is there exactly one of these, ever? → `static`.**
-> **Is it a fact about one thing? → never `static`.**
+> **Is there exactly one in the whole program? → `static`.**
+> **Is it a fact about one object? → never `static`.**
 
 ---
 
-<!-- _footer: '🖥️ Demo §6 · the copy that was not one' -->
+<!-- _footer: '🖥️ Demo §5 · a search that can come back with nothing' -->
 
-## Two names, one object
-
-```
-outside == muster           false
-outside[0] == muster[0]     true
-```
-
-Mark up the copy, and the original changes.
-
-```
-Muster - still to account for:
-```
-
-**All three of them are still out there.**
-
----
-
-<!-- _footer: '🖥️ Demo §6 · what a copy copies' -->
-
-## A copy of the list is not a copy of the records
-
-A new list. **The same records in it.**
-
-`muster[1]` and `outside[1]` are two names
-
-for one sign-out.
-
-Last week that protected the board.
-
-Tonight it is the thing to watch for.
-
----
-
-<!-- _footer: '🖥️ Demo §7 · a name for nothing' -->
-
-## `CrewMember` and `CrewMember?`
+## `Song` and `Song?`
 
 ```csharp
-CrewMember  who    // there is one
-CrewMember? who    // there might not be
+Song  song    // there is always one
+Song? song    // there might be nothing: null
 ```
 
-`Find` looked, and nobody was called that.
+```csharp
+if (song == null)
+{
+    return false;     // I decide what happens
+}
 
-**`null` is the honest answer, not a failure.**
+song.Play();          // safe from here down
+```
+
+The compiler warned at **build** time. The crash came later.
 
 ---
 
-<!-- _footer: '🖥️ Demo §7 · it told you first' -->
+<!-- _footer: '🖥️ Demo §6 · two names, one object' -->
 
-## The warning that was already there
+## A copy of the list is not a copy of the carts
 
 ```
-warning CS8604: Possible null reference
-argument for parameter 'who'.
+_songs == left           false
+_songs[0] == left[0]     true
 ```
 
-It said so at **build** time.
+A second list. **The same three carts in it.**
 
-The crash came later, at −39, in gloves.
+- remove a cart from the copy → only the copy changes
+- change a cart through the copy → **the real cart changes**
 
 ---
 
-<!-- _footer: '🖥️ Demo §8 · hand off' -->
-
-## Lab: the switchboard
-
-Two files. Five checks. **1 / 5 out of the box.**
-
-Dorothy, Bex and Teodoro have rung tonight.
-
-The board says they have called **6** times each.
-
-Between them, they have called six times.
-
-**⏱️ 50 minutes · target tonight: 1–5 green.**
-
----
-
-<!-- _footer: '🖥️ Demo §9 · one picture' -->
+<!-- _footer: '🖥️ Demo §7 · wrap' -->
 
 ## Tonight, in one picture
 
-**`static`** — one copy, for the whole program.
+**`static`** — one copy, for the whole program
 
-**Instance** — one each, and `this` says which.
+**no `static`** — one each, and `this` says which
 
-**A reference** — a name for an object, and two
+**two names, one object** — a copy of a list holds the same objects
 
-names can be for the same one.
+**`null`** — nothing at all. Put `?` on the type, and ask before you use it
 
-**`null`** — a name for nothing at all.
+Week 6: one list, one loop, four kinds of things.
