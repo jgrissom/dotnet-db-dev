@@ -238,6 +238,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
   ```
 
 - [ ] 📖 **Highlight the `Count` line:** *"This is a property, and nothing is stored in it. Every time somebody asks for Count, it asks the list."*
+- [ ] 📖 **Highlight the arrow, `=>`:** *"The arrow means: hand back what's on the right. Here, that's how many callers are in the list."*
 - [ ] **In `Program.cs`, search for this — one hit:**
 
   ```text
@@ -484,6 +485,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
   ```
 
 - [ ] 📖 **Highlight the whole line:** *"This property has no private field. It builds the sentence every time somebody asks. There is no set, because there is nothing to store."*
+- [ ] 📖 **Highlight the arrow, `=>`:** *"This is the same arrow as in Count. It's a short way to write a get with a return in it."*
 - [ ] **In `Program.cs`, search for this — one hit:**
 
   ```text
