@@ -50,9 +50,16 @@ section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 ;">
 <h1 id="week-4--oop-with-a-reason">Week 4 — OOP With a Reason</h1>
-<p>.NET Database Development · Week 4 of 16</p>
+<p><strong>Who is allowed to change this?</strong></p>
+<ul>
+<li>A list only its own class can change</li>
+<li>A property that can say no</li>
+<li>A number everybody can read, and one class can move</li>
+<li><strong>Your lab:</strong> the same three, on the songs in the rotation</li>
+<li><strong>Your project:</strong> a topic you pick, a repository, and a pull request</li>
+</ul>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §1 · the class nobody complained about" data-theme="gaia" data-style="section pre {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §4 · a count that only a call can move" data-theme="gaia" data-style="section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -69,7 +76,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="2" style="--class:invert;--paginate:true;--footer:🖥️ Demo §1 · the class nobody complained about;--theme:gaia;--style:section pre {
+" lang="C" class="invert" data-marpit-pagination="2" style="--class:invert;--paginate:true;--footer:🖥️ Demo §4 · a count that only a call can move;--theme:gaia;--style:section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -86,20 +93,38 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="whats-wrong-with-this-class">What's wrong with this class?</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">SignOut</span>
-{
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Time;
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Name;
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Reason;
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Expected;
-}
-</code></pre>
-<p>It has been on that board all term.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §1 · the class nobody complained about</footer>
+;" data-marpit-pagination-total="6">
+<h2 id="which-one-do-i-write">Which one do I write?</h2>
+<table>
+<thead>
+<tr>
+<th>Who can change it?</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anybody, to any value</td>
+<td><code>{ get; set; }</code></td>
+</tr>
+<tr>
+<td>anybody, but not to a bad value</td>
+<td>a <code>set</code> with an <code>if</code></td>
+</tr>
+<tr>
+<td>nobody, once it is made</td>
+<td><code>{ get; }</code></td>
+</tr>
+<tr>
+<td>only this class</td>
+<td><code>{ get; private set; }</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never a public field.</strong> It has nowhere to put a rule.</p>
+<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §4 · a count that only a call can move</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §2 · the correction" data-theme="gaia" data-style="section pre {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §5 · your own topic" data-theme="gaia" data-style="section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -116,7 +141,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="3" style="--class:invert;--paginate:true;--footer:🖥️ Demo §2 · the correction;--theme:gaia;--style:section pre {
+" lang="C" class="invert" data-marpit-pagination="3" style="--class:invert;--paginate:true;--footer:🖥️ Demo §5 · your own topic;--theme:gaia;--style:section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -133,416 +158,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="a-correction-at-%E2%88%9239">A correction, at −39</h2>
-<p>Reyes radios in. She'll be another half hour.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-comment">// inside AmendABackBy()</span>
-s.Expected = newTime;
-</code></pre>
-<p>The duty officer is wearing gloves.</p>
-<p>They hit Enter a beat early.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §2 · the correction</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §2 · what it costs" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="4" style="--class:invert;--paginate:true;--footer:🖥️ Demo §2 · what it costs;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="nothing-happened">Nothing happened</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>│ 14:20 │ Reyes     │ DIG OUT │          │
-└───────┴───────────┴─────────┴──────────┘
-3 people outside.
-</code></pre>
-<p>No exception. No warning. No squiggle.</p>
-<p><strong>The board has lost the one fact that says she's late.</strong></p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §2 · what it costs</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §3 · a hole in the wall" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="5" style="--class:invert;--paginate:true;--footer:🖥️ Demo §3 · a hole in the wall;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="what-a-public-field-is">What a public field is</h2>
-<p>A hole in the wall of your class.</p>
-<p>Anything, anywhere, at any time, can write</p>
-<p>anything at all into it —</p>
-<p>and there is <strong>nowhere to put rules</strong>.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §3 · a hole in the wall</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §3 · a door with somebody at it" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="6" style="--class:invert;--paginate:true;--footer:🖥️ Demo §3 · a door with somebody at it;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="a-property-is-a-door">A property is a door</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-keyword">private</span> <span class="hljs-built_in">string</span> _expected = <span class="hljs-string">&quot;unknown&quot;</span>;
-
-<span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Expected
-{
-    <span class="hljs-keyword">get</span> { <span class="hljs-keyword">return</span> _expected; }
-    <span class="hljs-keyword">set</span>
-    {
-        <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(<span class="hljs-keyword">value</span>))
-        {
-            _expected = <span class="hljs-keyword">value</span>.Trim();
-        }
-    }
-}
-</code></pre>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §3 · a door with somebody at it</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §3 · the line outside did not change" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="7" style="--class:invert;--paginate:true;--footer:🖥️ Demo §3 · the line outside did not change;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="the-caller-never-noticed">The caller never noticed</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-comment">// inside AmendABackBy()</span>
-s.Expected = newTime;
-</code></pre>
-<p><strong>The same line as before.</strong></p>
-<p>Reads like a field. Written like a field.</p>
-<p>Now a method runs on the way in.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §3 · the line outside did not change</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §4 · some things never change" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="8" style="--class:invert;--paginate:true;--footer:🖥️ Demo §4 · some things never change;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="some-facts-are-not-editable">Some facts are not editable</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Name { <span class="hljs-keyword">get</span>; }
-</code></pre>
-<p>No setter at all. Set once, in the constructor.</p>
-<p>A sign-out is a record of something that happened.</p>
-<p><strong>You do not get to edit who it was.</strong></p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §4 · some things never change</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §5 · the record is the authority" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="9" style="--class:invert;--paginate:true;--footer:🖥️ Demo §5 · the record is the authority;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="private-set"><code>private set</code></h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> IsBack { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; }
-
-<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Back</span>()</span>
-{
-    IsBack = <span class="hljs-literal">true</span>;
-}
-</code></pre>
-<p>Read it anywhere. Write it <strong>nowhere else</strong>.</p>
-<p>There is no line you can write that claims</p>
-<p>somebody came back who didn't.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §5 · the record is the authority</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §6 · the class that holds the list" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="10" style="--class:invert;--paginate:true;--footer:🖥️ Demo §6 · the class that holds the list;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="the-list-is-nobodys-business">The list is nobody's business</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> List&lt;Lighthouse&gt; _items
-    = <span class="hljs-keyword">new</span> List&lt;Lighthouse&gt;();
-
-<span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Count =&gt; _items.Count;
-
-<span class="hljs-function"><span class="hljs-keyword">public</span> List&lt;Lighthouse&gt; <span class="hljs-title">All</span>()</span>
-{
-    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;Lighthouse&gt;(_items);  <span class="hljs-comment">// a COPY</span>
-}
-</code></pre>
-<p>Return <code>_items</code> and the <code>private</code> meant nothing.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §6 · the class that holds the list</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §6 · your own topic" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="11" style="--class:invert;--paginate:true;--footer:🖥️ Demo §6 · your own topic;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="your-project-starts-tonight">Your project starts tonight</h2>
-<p>Your topic. Your records. Your repo — <strong>public</strong>.</p>
-<p>Every week from here extends <strong>this same program</strong>:</p>
-<p>behavior · interfaces · tests · a file</p>
-<p>queries · a database · CRUD · a second table</p>
-<p><strong>Week 16 you present it.</strong></p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §6 · your own topic</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §6 · the sentence that picks your topic" data-theme="gaia" data-style="section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="12" style="--class:invert;--paginate:true;--footer:🖥️ Demo §6 · the sentence that picks your topic;--theme:gaia;--style:section pre {
-  background: #151b23;
-  border-radius: 8px;
-}
-section pre code {
-  background: transparent;
-  color: #e6edf3;
-}
-section pre .hljs-keyword { color: #ff7b72; }
-section pre .hljs-string { color: #a5d6ff; }
-section pre .hljs-title, section pre .hljs-title.function_ { color: #d2a8ff; }
-section pre .hljs-comment { color: #9198a1; font-style: italic; }
-section pre .hljs-attr, section pre .hljs-attribute { color: #79c0ff; }
-section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
-section pre .hljs-built_in { color: #ffa657; }
-section pre .hljs-name { color: #7ee787; }
-section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
+;" data-marpit-pagination-total="6">
 <h2 id="finish-this-sentence">Finish this sentence</h2>
 <blockquote>
 <h3 id="each-one-of-my-___-has-many-___">&quot;Each one of my ___ has many ___.&quot;</h3>
@@ -550,10 +166,10 @@ section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
 <p>Lighthouses have many <strong>visits</strong>.</p>
 <p>Albums have many <strong>tracks</strong>.</p>
 <p>Claw machines have many <strong>attempts</strong>.</p>
-<p><img class="emoji" draggable="false" alt="⚠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/26a0.svg" data-marp-twemoji=""/> <strong>Can't finish it? Pick another topic — tonight.</strong></p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §6 · the sentence that picks your topic</footer>
+<p><img class="emoji" draggable="false" alt="⚠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/26a0.svg" data-marp-twemoji=""/> <strong>Can't finish it? Pick another topic tonight.</strong></p>
+<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §5 · your own topic</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §7 · branch, pull request, merge" data-theme="gaia" data-style="section pre {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §5 · your own topic" data-theme="gaia" data-style="section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -570,7 +186,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="13" style="--class:invert;--paginate:true;--footer:🖥️ Demo §7 · branch, pull request, merge;--theme:gaia;--style:section pre {
+" lang="C" class="invert" data-marpit-pagination="4" style="--class:invert;--paginate:true;--footer:🖥️ Demo §5 · your own topic;--theme:gaia;--style:section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -587,17 +203,17 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="nothing-goes-straight-to-main-again">Nothing goes straight to <code>main</code> again</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">git checkout <span class="hljs-attr">-b</span> the-registry
-git push <span class="hljs-attr">-u</span> origin the-registry
-</code></pre>
-<p>Then: open the pull request, read your own diff,</p>
-<p>and press <strong>Merge pull request</strong>.</p>
-<p><img class="emoji" draggable="false" alt="⚠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/26a0.svg" data-marp-twemoji=""/> Not <em>Squash</em>. Not <em>Rebase</em>. The plain one.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §7 · branch, pull request, merge</footer>
+;" data-marpit-pagination-total="6">
+<h2 id="one-program-all-semester">One program, all semester</h2>
+<p><strong>Next:</strong> find one, take one out · interfaces · tests</p>
+<p><strong>Then:</strong> a file · questions · a database</p>
+<p><strong>After that:</strong> a second table · what to do when things go wrong</p>
+<p><strong>The last week:</strong> you present it.</p>
+<br />
+<p>Your topic. Your repository. <strong>Public.</strong></p>
+<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §5 · your own topic</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §8 · hand off" data-theme="gaia" data-style="section pre {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §6 · a pull request" data-theme="gaia" data-style="section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -614,7 +230,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="14" style="--class:invert;--paginate:true;--footer:🖥️ Demo §8 · hand off;--theme:gaia;--style:section pre {
+" lang="C" class="invert" data-marpit-pagination="5" style="--class:invert;--paginate:true;--footer:🖥️ Demo §6 · a pull request;--theme:gaia;--style:section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -631,16 +247,20 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="lab-the-rotation-that-fights-back">Lab: the rotation that fights back</h2>
-<p>Two files. Five checks. <strong>1 / 5 out of the box.</strong></p>
-<p>At 03:14 the automation glitches and starts</p>
-<p>writing nonsense into your rotation.</p>
-<p>Every task you finish, one more attack bounces.</p>
-<p><strong><img class="emoji" draggable="false" alt="⏱️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/23f1.svg" data-marp-twemoji=""/> 50 minutes · target tonight: 1–5 green.</strong></p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §8 · hand off</footer>
+;" data-marpit-pagination-total="6">
+<h2 id="how-work-gets-into-main">How work gets into <code>main</code></h2>
+<ol>
+<li><strong>Branch</strong>, and commit your work there</li>
+<li><strong>Push</strong> the branch</li>
+<li><strong>Open a pull request</strong>, and read what changed</li>
+<li><strong>Merge pull request</strong> (the plain button)</li>
+<li><code>git checkout main</code>, then <strong><code>git pull</code></strong></li>
+</ol>
+<br />
+<p>Steps 3 and 4 happen on GitHub. Step 5 brings it back to you.</p>
+<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §6 · a pull request</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §9 · one picture" data-theme="gaia" data-style="section pre {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-class="invert" data-paginate="true" data-footer="🖥️ Demo §7 · wrap" data-theme="gaia" data-style="section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -657,7 +277,7 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-" lang="C" class="invert" data-marpit-pagination="15" style="--class:invert;--paginate:true;--footer:🖥️ Demo §9 · one picture;--theme:gaia;--style:section pre {
+" lang="C" class="invert" data-marpit-pagination="6" style="--class:invert;--paginate:true;--footer:🖥️ Demo §7 · wrap;--theme:gaia;--style:section pre {
   background: #151b23;
   border-radius: 8px;
 }
@@ -674,13 +294,14 @@ section pre .hljs-number, section pre .hljs-literal { color: #79c0ff; }
 section pre .hljs-built_in { color: #ffa657; }
 section pre .hljs-name { color: #7ee787; }
 section footer { color: #9fb2c1; font-size: 0.6em; opacity: 0.85; }
-;" data-marpit-pagination-total="15">
-<h2 id="tonight-in-one-picture">Tonight, in one picture</h2>
-<p><strong>A field</strong> — anything can say anything.</p>
-<p><strong>A property</strong> — somebody at the door decides what gets in.</p>
-<p><strong><code>private set</code></strong> — the record is the authority on itself.</p>
-<p>And a repo of your own, with your name on it.</p>
-<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §9 · one picture</footer>
+;" data-marpit-pagination-total="6">
+<h2 id="tonight-three-things">Tonight, three things</h2>
+<p><strong>A field</strong> lets anybody write anything.</p>
+<p><strong>A property</strong> lets the class decide.</p>
+<p><strong>New work</strong> goes on a branch, and gets into <code>main</code> through a pull request.</p>
+<br />
+<p><strong>Homework:</strong> your record, your registry, and your first merge.</p>
+<footer><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Demo §7 · wrap</footer>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignObject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.5.1/lib/bespoke.js.LICENSE.txt */
