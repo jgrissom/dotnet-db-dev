@@ -1,53 +1,60 @@
 # Week 7 Lab — The Update 📻
 
-It's 4 AM at **KDXR 88.1, "The Owl,"** and something happened while everybody slept: the scheduler software took a vendor update overnight. The release notes say it *improved* four things.
+It's 4 AM at **KDXR 88.1, "The Owl."** The desk's software updated itself overnight. The release notes say it improved four things.
 
-It broke four things. The clock can't spell its own seconds, Pham's Bakery is about to get airtime nobody paid for, the switchboard hands the desk a stranger wearing Dorothy's name, and the station reads ad copy on air that doesn't match its own log. **The checks caught all four before the morning show did** — which is what checks are for, and as of tonight you know what they are.
+It broke four things. The clock leaves out a zero. Pham's Bakery gets ads it didn't pay for. Dorothy's calls don't get counted. And the desk says one thing about an ad after it plays something else.
 
-Your job is what the demo did to the duty board: for each broken rule, **write your own test first, watch it go red against the real bug, then fix the line and watch everything go green.**
+Tonight you fix all four. For each one you **write a test first, run it and watch it fail, then fix the code and watch it pass.**
 
-**Time:** ~50 minutes in class — **target tonight: all five of my checks green, and a fact of yours per bug.**
+**"The desk" is the program you work on in these labs.** It's what the DJ runs in the terminal during a shift. When a step says *run the desk*, it means run that program.
 
-> [!NOTE]
-> **Missed a week?** You're not behind. Every file ships finished except the four the update touched, and each of those needs exactly one repair you'll be guided to. Nothing tonight depends on remembering last week's code — only on reading this week's.
-
-## Setup
-
-Four steps, all from the **one VS Code window you keep all semester** — open on `dotnet-db-coursework`, the top of your repo.
-
-**1. Confirm your coursework window is open.** If VS Code is already showing `dotnet-db-coursework` from last week — done, skip to step 2. Otherwise: **File → Open Folder → `dotnet-db-coursework` → Open.**
+**In class this lab comes in five blocks**, one after each part of the demo. Each block ends at a note that says *In class, stop here*. **In-class target: all five checks green, and a test of your own for each bug.** Working at home? Ignore the stop notes and carry straight on.
 
 > [!NOTE]
-> **No `dotnet-db-coursework` folder at all?** Then you're starting from scratch, which is fine — [week 1's setup guide](../../week-01/setup-guide.md) makes it and connects it to GitHub. Do that first; nothing tonight depends on having been here last week.
+> **Missed week 6, or didn't finish the lab?** You're not behind. Tonight's folder comes with everything it needs, including a finished hour.
 
-**2. Update your starters clone — from the terminal you already have.** `` Ctrl+` `` (it opens standing at the top of your repo), then:
+## The tasks
+
+**You run two test projects tonight, and they answer different questions:**
+
+| Command | Whose tests | What it tells you |
+|---|---|---|
+| `dotnet test week-07/Lab.Tests` | **Yours.** You add one in each task | Does the rule you wrote down hold? |
+| `dotnet test week-07/Lab.Checks` | The lab's checks. You never edit them | Is the desk fixed? It goes from 1 to 5 |
+
+**Commit every time a check goes green.** It's three clicks in the Source Control view, and each task gives you the message to paste. Nobody collects this lab. It's practice for the homework, where [your commits are graded](../homework.md#commit-as-you-go).
+
+| # | Check | What to do |
+|---|-------|------------|
+| 1 | `TheDeskStillAnswers` | Copy the week in, look for the damage, and read two tests. Nothing to write. **[Task 1 in full ↓](#task-1-in-full)** |
+| 2 | `TheClockPadsItsSeconds` | The clock leaves out a zero. **[Task 2 in full ↓](#task-2-in-full)** |
+| 3 | `ABuyNeverGoesBelowZero` | The bakery gets free ads. **[Task 3 in full ↓](#task-3-in-full)** |
+| 4 | `TakeHandsBackTheCallerOnTheBoard` | Dorothy's calls don't get counted. **[Task 4 in full ↓](#task-4-in-full)** |
+| 5 | `TheDeskPrintsWhatActuallyAired` | The desk is one ad behind. **[Task 5 in full ↓](#task-5-in-full)** |
+
+### Task 1 in full
+
+**Check:** `Check1_TheDeskStillAnswers`
+
+Nothing to write in this one. You copy the week in, commit it, look for the damage, and read two tests.
+
+#### Part 1: copy the week in
+
+**1. Check that you have both folders.** `dotnet-db-coursework` is open in VS Code, and `dotnet-db-starters` sits next to it on your machine. Missing one? [Make the coursework folder](../../week-01/setup-guide.md#then-make-the-folder-that-repo-will-hold), or [clone the starters](../../week-01/setup-guide.md#then-clone-the-starters), then come back.
+
+**2. Get this week from the starters repo.** `` Ctrl+` `` opens the terminal at the top of your repo, which is where every command runs.
 
 ```bash
-cd ../dotnet-db-starters
-git pull
-cd ../dotnet-db-coursework
+git -C ../dotnet-db-starters pull
 ```
 
-One hop sideways into the clone, pull, hop back.
-
-> [!NOTE]
-> **`cd: no such file or directory`?** You haven't cloned it. From the same terminal:
-> ```bash
-> cd ..
-> git clone https://github.com/jgrissom/dotnet-db-starters.git
-> cd dotnet-db-coursework
-> ```
-> Now the two folders sit side by side, and the pull above will work every week after.
-
-**3. Copy this week in — one command, from the same terminal.**
-
-You haven't moved: step 2 left you standing at the top of your repo, which is exactly where this runs.
+**3. Copy this week in — one command, from the same terminal:**
 
 ```bash
 cp -r ../dotnet-db-starters/week-07 .
 ```
 
-The `.` on the end means **right here** — the top of your repo. Nothing to find, nothing to drag. Same line on Mac and Windows.
+The `.` on the end means **right here** — the top of your repo. Same line on Mac and Windows.
 
 > [!CAUTION]
 > **Run it once.** If a `week-07` folder is already there, this replaces what's inside it — **your own work included, without asking**.
@@ -55,105 +62,70 @@ The `.` on the end means **right here** — the top of your repo. Nothing to fin
 <details>
 <summary><b>Command didn't work, or you need a do-over?</b> Your file manager does the same job — and it asks first.</summary>
 
-1. Open `dotnet-db-starters`. It holds nothing but week folders — find **`week-07`**.
+1. Open `dotnet-db-starters`, and find the folder **`week-07`**.
 2. **Copy** it (⌘C / Ctrl+C) — **not a drag**, which *moves* it out of the clone.
 3. Open `dotnet-db-coursework` → **Paste**.
 
 </details>
 
-It appears in your VS Code Explorer immediately — and this week the folder holds **three** projects, not two:
+It appears in your VS Code Explorer immediately. **This week it holds three projects:**
 
 ```
 dotnet-db-coursework/      ← your VS Code window, all semester
 ├─ week-01/
 ├─ …
+├─ week-06/
 └─ week-07/                ← the folder you just copied in
-   ├─ Lab/                 ← the desk — four of its files took the update
-   ├─ Lab.Tests/           ← YOURS. The tests you write tonight live here
-   └─ Lab.Checks/          ← my checks — read-only, and finally readable
+   ├─ Lab/                 ← the desk — four of its files have a bug
+   ├─ Lab.Tests/           ← YOURS — the tests you write tonight go in here
+   └─ Lab.Checks/          ← the lab's checks — read-only, never edit
 ```
 
-**4. Reload the window — and this week it matters more than usual.** Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>) → **`Developer: Reload Window`**.
+**4. Save it with the buttons, before you change anything.** Open the Source Control view. Then:
 
-VS Code worked out what was in this folder **when you opened it**, and `week-07` wasn't there then. This week that missing folder includes **a whole new project** — `Lab.Tests` — so until you reload, `Assert` and `[Fact]` come up as red squiggles in a file that is perfectly fine.
+- Hold the mouse over the word **Changes** and click the **+**. That stages every file.
+- Click in the message box and paste this:
 
-> [!CAUTION]
-> **`.NET: Restart Language Server` does not fix this. Only a window reload does.** If the squiggles are there but `dotnet test` runs, believe `dotnet test`.
+  ```text
+  week 7: starter
+  ```
 
-> [!IMPORTANT]
-> **Your homework lives in your project repo, in its own window** — [`homework.md`](../homework.md) picks up there, and this lab is the worked example for it: tonight you practice writing tests on my bugs, and the homework has you write them on your own registry.
+- Click **✓ Commit**, then **Sync Changes**.
 
-**Then run my checks** — from the terminal, naming the week:
+> [!NOTE]
+> **The view is empty, or Sync has nowhere to go?** Your repository from week 1's homework isn't set up — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) does that. **The buttons are the same commands you already know**, so the terminal does the same job whenever they misbehave:
+>
+> ```bash
+> git add .
+> git commit -m "week 7: starter"
+> ```
+>
+> ```bash
+> git push
+> ```
+
+**5. Reload the window.** Open the Command Palette (<kbd>⇧⌘P</kbd> / <kbd>Ctrl⇧P</kbd>), type `reload`, and choose **`Developer: Reload Window`**.
+
+VS Code looked for the projects in this folder when you opened it, and `week-07` wasn't here yet. Until you reload, you may see red squiggles under `[Fact]` and `Assert` in a file that's fine.
+
+**6. Run the checks:**
 
 ```bash
 dotnet test week-07/Lab.Checks
 ```
 
-**1 / 5 passing.** Check 1 is everything the update *didn't* touch, still holding. **The four red ones are the four bugs** — read their names; they're tonight's map.
-
-**Commit that before you change anything** — it's the week exactly as you were handed it, and it makes every later commit obviously *your* work. Source Control view: stage (**+**), paste, **✓ Commit**, **Sync**.
-
-```
-week 7: starter
-```
-
-> [!NOTE]
-> **Nobody grades these commits.** The lab is never collected — this is practice with the safety on. [The homework counts its own](../homework.md#commit-as-you-go), separately.
+**1 / 5.** Check 1 is everything the update didn't touch. The four red ones are the four bugs.
 
 > [!CAUTION]
-> **Every command names its week.** Your terminal always stands at the top of your repo — so it's `dotnet test week-07/Lab.Checks`, `dotnet test week-07/Lab.Tests` and `dotnet run --project week-07/Lab`, with the week in front. Forget the week and you'll get `MSB1003` — it just means the command couldn't see a project from the top; add the week and go again.
+> **Every command names its week.** It's `dotnet test week-07/Lab.Tests` and `dotnet run --project week-07/Lab`, with the week in front. Forget the week and you'll get `MSB1003`. Add the week and go again.
 
-## Where tonight's work happens
-
-**Two suites, one desk — keep the difference straight all night:**
-
-| Command | Whose | What it answers |
-|---|---|---|
-| `dotnet test week-07/Lab.Tests` | **yours** | *did the rule I wrote down hold?* — grows from 1 fact to 5 tonight |
-| `dotnet test week-07/Lab.Checks` | mine | *is the station fixed?* — climbs 1 → 5 as you repair it |
-| `dotnet run --project week-07/Lab` | the desk | what any of it looks like on the air |
-
-| File | What it is |
-|---|---|
-| `Lab.Tests/DeskTests.cs` | **Yours.** One worked fact ships written — [read it first](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer); your four go under it, one per task. |
-| `Lab.Checks/DeskChecks.cs` | My five. **Read-only, as always — but read it.** [You can read every line of it now](../lecture-notes.md#the-bill-for-testable-shape), and tonight it's worth doing: each check is the professional-strength version of the fact you're about to write. |
-| `Lab/Broadcast.cs` | The update touched one line. **Task 2.** |
-| `Lab/Ad.cs` | The update deleted a guard. **Task 3.** |
-| `Lab/Switchboard.cs` | The update "improved" `Take`. **Task 4.** |
-| `Lab/Hour.cs` | The update reordered two lines in `Run()`. **Task 5.** |
-| everything else in `Lab/` | Weeks 1–6, finished, untouched by the update. Check 1 goes red if it changes. |
-
-💡 **The update signed its work.** Every line it touched has a `[scheduler update]` comment sitting on it — <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `scheduler update` in the task's file and you're standing on the bug. Finding the line was never the job tonight; **proving it's wrong before you touch it is.**
-
-## The tasks
-
-**The rhythm is the same all four times, and the order is the lesson:** write your fact → run *your* tests and watch it go **red** → fix the line → run the desk → run your tests (green) → run my checks (the count climbs). **Commit every time a check goes green** — each task hands you the message to paste.
-
-| # | Check | What to do |
-|---|-------|------------|
-| 1 | *(check 1 is already green)* | Work a shift, read the damage, read the worked fact. No code. **[Task 1 in full ↓](#task-1-in-full)** |
-| 2 | `TheClockPadsItsSeconds` | The bug you only see if you get lucky. **[Task 2 in full ↓](#task-2-in-full)** |
-| 3 | `ABuyNeverGoesBelowZero` | The station airs one ad too many. **[Task 3 in full ↓](#task-3-in-full)** |
-| 4 | `TakeHandsBackTheCallerOnTheBoard` | Dorothy's calls land on a ghost. **[Task 4 in full ↓](#task-4-in-full)** |
-| 5 | `TheDeskPrintsWhatActuallyAired` | The station lies about what went out. **[Task 5 in full ↓](#task-5-in-full)** |
-
----
-
-### Task 1 in full
-
-Nothing to write. Find out what a night of damage looks like — and how little of it you can see.
-
-**Work a shift.** Type a DJ name and look at the hour:
+**7. Run the desk.** Type your name when it asks `DJ on duty:`, and read the hour:
 
 ```bash
 dotnet run --project week-07/Lab
 ```
 
 ```
-── 04:00 - the hour ───────────────────────────────────────────
-╭─────────┬──────────────────────────────────────────────┬────────╮
-│ KIND    │ CUE                                          │ LENGTH │
-├─────────┼──────────────────────────────────────────────┼────────┤
 │ IDENT   │ KDXR 88.1, The Owl                           │ 0:12   │
 │ SONG    │ Nightjar - The Lamplighters                  │ 3:47   │
 │ AD      │ Pham's Bakery - "open at five" (3 left)      │ 0:30   │
@@ -164,88 +136,108 @@ dotnet run --project week-07/Lab
 6 items - 14:57 on the clock.
 ```
 
-**Four bugs are live in this program right now, and that board shows none of them.** Every length happens to have two-digit seconds; every count reads clean. Now press `a` — five times, watching the AD line each time. The fourth and fifth presses print these two:
+**There are four bugs in this program, and this screen shows none of them.**
+
+**8. Type `a` five times.** Each `a` puts the whole hour on the air. Watch the ad's line. The fifth time, it says this:
 
 ```
-  ON AIR  AD - Pham's Bakery - "open at five" (0 left)
   ON AIR  AD - Pham's Bakery - "open at five" (-1 left)
 ```
 
-There's one — the station now owes Pham's Bakery a negative spot. The other three are hiding better. **Press `q`.**
+That's one of the four. The bakery can't have minus one ads left. Type `q` to end the shift.
 
 > [!NOTE]
-> **In class, stop here.** The rest of Task 1 comes after the next part of the demo. Working at home? Carry straight on.
+> **In class, stop here.** Part 2 comes after the next part of the demo. Working at home? Carry straight on.
 
-#### The worked fact, and my checks
+#### Part 2: read two tests
 
-**Now open `week-07/Lab.Tests/DeskTests.cs` and read the worked fact** — [the anatomy is in the notes](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer): `[Fact]` on top, then set the scene, do the thing, check the answer. Run it:
+**9. Open `week-07/Lab.Tests/DeskTests.cs` and read the test in it.** It came with the folder. It's a method with `[Fact]` on it, and one line that checks an answer. [The notes explain each part](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer).
+
+**10. Run it:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
-**1 passed** — `TheStationKnowsItsOwnName`, the fact that ships written. Yours will sit under it.
+**1 passed.** Its name is `TheStationKnowsItsOwnName`. Yours go under it, in the same file.
 
-**And open `week-07/Lab.Checks/DeskChecks.cs` — really.** You have been forbidden to edit this species of file since week 1, and you still are. But tonight is the night it stops being a black box: scroll it, pick check 3, and read it top to bottom. [It is a class, some facts, and some asserts](../lecture-notes.md#the-bill-for-testable-shape) — every line is syntax you know.
+**11. Open `week-07/Lab.Checks/DeskChecks.cs`, and find `Check3_ABuyNeverGoesBelowZero`.** You still can't edit this file. [You can read it now](../lecture-notes.md#the-bill-for-testable-shape). It's a class, with methods that have `[Fact]` on them.
 
-**What check 3 does, in plain words.** It makes two assertions. Each one gets the same three moves as the worked fact: set the scene, do the thing, check the answer. Both have to pass for check 3 to go green.
+Check 3 checks two things, and both have to be right:
 
-1. **A three-spot buy, aired once.** It makes an `Ad` for Pham's Bakery with 3 spots, plays it once, and asserts that `Remaining` is 2.
-2. **A one-spot buy, aired three times.** It makes an `Ad` with 1 spot, plays it three times, and asserts that `Remaining` is 0, not below zero.
+- **An ad with 3 plays, played once.** There should be 2 left.
+- **An ad with 1 play, played three times.** There should be 0 left, and not a number below zero.
 
-Each `Assert.True` has a second argument: the long string after the condition. That's the message you read when the check fails, the same messages you've been reading since week 1.
+Each `Assert.True` in it has a second part, a long string. That's the message you read when the check fails.
+
+**That's all of Task 1. Don't write any code yet.** This table is for reference: it shows which files the later tasks use.
+
+| File | When you use it |
+|---|---|
+| `week-07/Lab.Tests/DeskTests.cs` | **Tasks 2 to 5.** Every test you write tonight goes in this file |
+| `week-07/Lab/Broadcast.cs` | **Task 2.** One line is wrong |
+| `week-07/Lab/Ad.cs` | **Task 3.** One line is missing |
+| `week-07/Lab/Switchboard.cs` | **Task 4.** One method is wrong |
+| `week-07/Lab/Hour.cs` | **Task 5.** Two lines are in the wrong order |
+| `week-07/Lab/Drawing.cs` | **Never edit it.** Your instructor fixes it during the demo, and Tasks 2 and 3 each start by copying in the new version |
+| Everything else in `week-07/Lab/` | **Never edit it.** It's finished, and the update didn't touch it |
+| `week-07/Lab.Checks/` | **Never edit it.** You run it at the end of every task |
 
 > [!NOTE]
 > **In class, stop here.** Task 2 comes after the next part of the demo. Working at home? Carry straight on.
-
----
 
 ### Task 2 in full
 
 **Check:** `Check2_TheClockPadsItsSeconds`
 
-**First, look for the damage.** Run the shift, type a DJ name, and read the LENGTH column:
+This task has two parts. First you copy in the files your instructor just finished. Then you write a test for the clock, and fix it.
+
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's two files into your lab.** One is the drawing, and the other is its test:
+
+```bash
+cp ../dotnet-db-starters/demo/week-07/Drawing.cs week-07/Lab/
+cp ../dotnet-db-starters/demo/week-07/DrawingTests.cs week-07/Lab.Tests/
+```
+
+**3. Rebuild so it uses the new files:**
+
+```bash
+dotnet build week-07/Lab.Tests --no-incremental
+```
+
+**4. Run your test project:**
+
+```bash
+dotnet test week-07/Lab.Tests
+```
+
+**2 passed.** Yours has your instructor's test in it now. Keep `week-07/Lab.Tests/DrawingTests.cs` open while you write your own.
+
+#### Part 2: test the clock, then fix it
+
+**5. See the bug.** Run the desk and type your name. Then type `r`, then `Dorothy`, then `2`. Then type `h` to see the hour again, and read the last line. Then type `q`:
 
 ```bash
 dotnet run --project week-07/Lab
-```
-
-```
-│ IDENT   │ KDXR 88.1, The Owl                           │ 0:12   │
-│ SONG    │ Nightjar - The Lamplighters                  │ 3:47   │
-│ AD      │ Pham's Bakery - "open at five" (3 left)      │ 0:30   │
-│ SONG    │ Slack Water - Marguerite Vance               │ 4:12   │
-│ WEATHER │ clear, four below, wind out of the northwest │ 0:45   │
-│ SONG    │ Long Way Round - The Ferrymen                │ 5:31   │
-╰─────────┴──────────────────────────────────────────────┴────────╯
-6 items - 14:57 on the clock.
-```
-
-**Nothing is wrong with it.** Every length there happens to land on two-digit seconds, so the broken clock has nothing to show.
-
-**Now take one request.** Still in the shift: press `r`, caller `Dorothy`, song **`2`** — then press `h` and read the clock at the bottom:
-
-```
-  Line 1: Dorothy asks for Slack Water
 ```
 
 ```
 7 items - 19:9 on the clock.
 ```
 
-**There it is.** `19:9`. Every LENGTH on the board above it reads `m:ss` — two digits after the colon. This one has one, and a length the DJ has to squint at is a length that gets read wrong on air. Press `q`.
+**It should say `19:09`.** Every other time on the screen has two digits after the colon.
 
-⚠️ **Notice what it took to see it.** Slack Water is 4:12, and adding it happened to push the total onto a seconds value under ten. **Request song `1` or `3` instead and the clock looks perfect** — the bug is still there, and the screen says nothing. You found this one by being lucky. **A test does not need luck; it asks the same question every single time.**
+You only see this bug when the seconds are under ten. Ask for song 1 or 3 instead, and the clock looks right. The bug is still there. A test can ask about the same time on every run.
 
-Every LENGTH cell and that total go through one method — **`Broadcast.Clock`**, which turns a number of seconds into `m:ss`. That is the thing to pin down.
-
-**Write the fact — in `Lab.Tests/DeskTests.cs`, under the `TODO — Task 2` comment.** Yours to write, and here is the spec:
-
-- [`Assert.Equal`](../lecture-notes.md#the-assert-family), expected first. `Broadcast.Clock` is `static`, so [the scene costs nothing](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer) — one assert per value you feed it.
-- **Feed it at least one value whose seconds are under ten** — `605` is ten minutes, five seconds. ⚠️ **A test that only asks about `893` stays green with the bug in**, because `:53` already has two digits. [Choosing the value that hurts is the skill](../lecture-notes.md#what-a-test-cannot-see).
-- Name it after the rule it proves. Mine's called `TheClockPadsItsSeconds`; yours doesn't have to be.
-
-**It's the worked fact's shape.** Put this under the `TODO — Task 2` comment:
+**6. Write the test.** One method makes every time on this desk: `Broadcast.Clock`. You give it a number of seconds, and it gives you the text. In `week-07/Lab.Tests/DeskTests.cs`, put this under the `TODO — Task 2` comment:
 
 ```csharp
     [Fact]
@@ -255,46 +247,56 @@ Every LENGTH cell and that total go through one method — **`Broadcast.Clock`**
     }
 ```
 
-Fill in the two question marks: the number of seconds to feed it (pick one whose seconds are under ten, like `605`), and what the clock **should** say for that number. It won't build until both are filled in.
+**7. Fill in the two question marks.** It won't build until you do.
 
-**Run yours, and expect red:**
+- **The second one is a number of seconds.** Use `605`. That's ten minutes and five seconds, so the seconds are under ten.
+- **The first one is what the clock should say for that number.** [What you expect goes first](../lecture-notes.md#the-assert-family).
+
+⚠️ **The number matters.** A test that asks about `893` passes with the bug still in, because 893 is `14:53` and that already has two digits. [Picking the right value is the hard part](../lecture-notes.md#what-a-test-cannot-see).
+
+**8. Run your tests. This one should fail:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
 ```
-  Assert.Equal() Failure: Strings differ
+   Assert.Equal() Failure: Strings differ
 Expected: "10:05"
 Actual:   "10:5"
 ```
 
-**Red, for the right reason** — [read the failure like a sentence](../lecture-notes.md#reading-a-failure): which rule, expected versus actual. If yours is green, it's asking an easy question — feed it `605`.
+**That's what you want.** The test can see the bug. [Read it one line at a time](../lecture-notes.md#reading-a-failure): what you expected, then what the code said. If yours passed, check that you used `605`.
 
-**Before you fix it, watch it happen in the debugger.** You don't need the debugger to write or run tests. `dotnet test` is all a test ever needs. The debugger is just another tool, and it's a good one for seeing *why* a test passes or fails. This takes about three minutes, and nothing here changes any code.
+**9. See it happen in the debugger.** You don't need the debugger to write or run a test. It's a good way to see *why* one fails. It takes about three minutes, and it doesn't change any code.
 
-1. Open `Lab/Broadcast.cs` and <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `public static string Clock` — one hit.
-2. Click in the margin just left of the line number on `return $"{seconds / 60}:{seconds % 60}";`. A red dot appears. That's a breakpoint: the program will stop there.
-3. Open `Lab.Tests/DeskTests.cs`. Just above `public class DeskTests`, click **Debug All Tests**. (If you see **Debug Test** above your own test method, that works too.) You don't need to change anything in `.vscode` or pick a project. **Debug All Tests** starts its own run.
-4. The debugger stops on your red dot. In the **Variables** pane on the left, `seconds` is `605`.
-5. Open the **Debug Console**, the tab next to Terminal at the bottom (<kbd>⇧⌘Y</kbd> / <kbd>Ctrl+Shift+Y</kbd>). Type the method's own expression and press Enter:
+1. Open `week-07/Lab/Broadcast.cs` and find `public static string Clock`.
+2. Click just left of the line number on `return $"{seconds / 60}:{seconds % 60}";`. A red dot appears. The program will stop there.
+3. Go back to `DeskTests.cs`. Just above `public class DeskTests`, click **Debug All Tests**. If you see **Debug Test** above your own test, that works too.
+4. The debugger stops at your red dot. In the **Variables** pane on the left, `seconds` is `605`.
+5. Open the **Debug Console**, next to the Terminal tab at the bottom (<kbd>⇧⌘Y</kbd> / <kbd>Ctrl⇧Y</kbd>). Type this and press Enter:
 
    ```
    $"{seconds / 60}:{seconds % 60}"
    ```
 
-   It answers `"10:5"`. That's the bug, reproduced right here: `seconds % 60` is `5`, and nothing tells it to use two digits.
-6. Now try the fix before you type it into the code. Add `:00` after `seconds % 60` and press Enter:
+   It answers `"10:5"`. That's the bug.
+6. Now try the fix, before you put it in the code. Type this and press Enter:
 
    ```
    $"{seconds / 60}:{seconds % 60:00}"
    ```
 
-   It answers `"10:05"`. The `:00` means *at least two digits, pad with a zero*.
-7. Press **Continue** (<kbd>F5</kbd>). The debugger stops again, this time on your `Assert.Equal`, highlighting the exact line where your test failed.
-8. Press **Stop** (<kbd>⇧F5</kbd> / <kbd>Shift+F5</kbd>), then click the red dot to remove it.
+   It answers `"10:05"`. The `:00` means *use at least two digits, and put a zero in front if you need one*.
+7. Press **Stop** (<kbd>⇧F5</kbd> / <kbd>Shift+F5</kbd>). Then click the red dot to remove it.
 
-**Now the fix.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `scheduler update` in `Lab/Broadcast.cs` — there is the line, and the update deleted a format spec from it. Make `Clock` read:
+**10. Fix the code.** Open `week-07/Lab/Broadcast.cs` and search for this with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>. There's one hit:
+
+```text
+[scheduler update]
+```
+
+The update marked every line it changed with that comment. Make `Clock` look like this:
 
 ```csharp
     public static string Clock(int seconds)
@@ -303,9 +305,7 @@ Actual:   "10:5"
     }
 ```
 
-The `:00` is the whole repair — *at least two digits, pad with a zero.* The minutes deliberately don't get one, which is why `0:45` still reads `0:45`.
-
-**Run the shift again and do exactly the same thing** — `r`, `Dorothy`, song `2`, then `h`:
+**11. Save both files, then run the desk.** Type the same things as in step 5: your name, `r`, `Dorothy`, `2`, `h`, `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -315,46 +315,75 @@ dotnet run --project week-07/Lab
 7 items - 19:09 on the clock.
 ```
 
-**`19:09`.** One character, and the clock is back to `m:ss` like everything else on the board.
-
-**Yours, green:**
+**12. Run your tests again:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
-**2 passed.**
+**3 passed.** You didn't change the test. You changed the code.
 
-**Then mine:**
+**13. Run the checks:**
 
 ```bash
 dotnet test week-07/Lab.Checks
 ```
 
-**2 / 5.**
+**2 / 5.** Checks 1 and 2 are green.
 
-**Green? Commit it:**
+**14. Commit it**, with the same three clicks as in Task 1:
 
-```
+```text
 week 7 lab: the clock pads its seconds
 ```
 
 > [!NOTE]
-> **In class, stop here.** Tasks 3 to 5 come after the next part of the demo. Finished early? Try item 2 of [⭐ Done early?](#-done-early), a fact for `Broadcast.MinutesUntilSunrise`, or help the person next to you. Working at home? Carry straight on.
-
----
+> **In class, stop here.** Task 3 comes after the next part of the demo. Finished early? Try item 2 of [⭐ Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
 
 ### Task 3 in full
 
 **Check:** `Check3_ABuyNeverGoesBelowZero`
 
-Pham's Bakery bought three spots tonight.
+Pham's Bakery paid for three ads tonight. The desk will play more than that.
 
-**First, watch it happen.** Run the shift, type a DJ name, then press `a` **five times**, watching the AD line each time:
+#### Part 1: copy in your instructor's files
+
+**1. Get the newest files from the starters repo:**
+
+```bash
+git -C ../dotnet-db-starters pull
+```
+
+**2. Copy your instructor's two files into your lab:**
+
+```bash
+cp ../dotnet-db-starters/demo/week-07/Drawing.cs week-07/Lab/
+cp ../dotnet-db-starters/demo/week-07/WinnerTests.cs week-07/Lab.Tests/
+```
+
+**3. Rebuild so it uses the new files:**
+
+```bash
+dotnet build week-07/Lab.Tests --no-incremental
+```
+
+**4. Run your test project:**
+
+```bash
+dotnet test week-07/Lab.Tests
+```
+
+**4 passed.** `WinnerTests.cs` is the test your instructor wrote for the second bug.
+
+#### Part 2: test the ad, then fix it
+
+**5. See the bug.** Run the desk and type your name. Type `a` five times, and watch the ad's line. Then type `q`:
 
 ```bash
 dotnet run --project week-07/Lab
 ```
+
+The last three times, it says these:
 
 ```
   ON AIR  AD - Pham's Bakery - "open at five" (1 left)
@@ -362,25 +391,38 @@ dotnet run --project week-07/Lab
   ON AIR  AD - Pham's Bakery - "open at five" (-1 left)
 ```
 
-Pham's Bakery bought three spots and the station just aired five. Press `q`.
+**6. Write the test**, under the `TODO — Task 3` comment in `DeskTests.cs`. [It has three parts](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer), like the ones your instructor wrote:
 
-The count lives on `Ad`, and the only thing that moves it is `Play()`. You wrote a line in week 6 that stopped exactly this, and the update took it out.
-
-**Write the fact — in `Lab.Tests/DeskTests.cs`, under the `TODO — Task 3` comment.**
-
-⚠️ **This one needs all three moves, and Task 2 did not.** Task 2's asserts stood on their own, because `Broadcast.Clock` is `static` — there was nothing to make first. Here you make an object, keep it in a variable, do something to it twice, and then ask it a question. [That is the ordinary shape of a test](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer), and every fact you write from here looks like this one.
-
-- **Set the scene.** One `Ad` with a **one-run** buy, in a variable, so you can ask it about itself afterwards:
+- **Set it up.** Make an ad that's paid for **one** play, and keep it in a variable:
 
   ```csharp
   Ad ad = new Ad(sponsor: "Pham's Bakery", copy: "open at five", runs: 1);
   ```
 
-- **Do the thing.** Play it **twice** — one airing the buy can pay for, and one it cannot.
-- **Check the answer.** [`Assert.Equal`](../lecture-notes.md#the-assert-family), expected first. `Remaining` is a public property you can read. After two airings on a one-run buy it should be **0**: a buy stops at zero and never goes negative.
-- Name it after the rule it proves. Mine is `ABuyStopsAtZero`; yours doesn't have to be.
+- **Do the thing.** Play it **twice**, with `ad.Play();`. The bakery paid for the first one and not the second.
+- **Check the answer.** Use `Assert.Equal`. The ad's `Remaining` should be `0`.
 
-**Run yours, and expect red:**
+Start it with `[Fact]` and `public void`, and name it after the rule it checks. `ABuyStopsAtZero` is one good name. Yours can be different.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+[Fact]
+public void ABuyStopsAtZero()
+{
+    Ad ad = new Ad(sponsor: "Pham's Bakery", copy: "open at five", runs: 1);
+
+    ad.Play();
+    ad.Play();
+
+    Assert.Equal(0, ad.Remaining);
+}
+```
+
+</details>
+
+**7. Run your tests. This one should fail:**
 
 ```bash
 dotnet test week-07/Lab.Tests
@@ -391,9 +433,13 @@ Expected: 0
 Actual:   -1
 ```
 
-**Minus one.** Pham's Bakery bought one spot and the station just aired two — a free ad nobody paid for. You saw this on the board back in Task 1, but only because you pressed `a` five times and happened to be reading the right line. Your test asks every single time, in about a millisecond.
+**8. Fix the code.** Open `week-07/Lab/Ad.cs` and search for this with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>. There's one hit:
 
-**Now the fix.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `scheduler update` in `Lab/Ad.cs` — there is the line. An airing only spends a run [if there is a run to spend](../lecture-notes.md#red-then-green). Make `Play` read:
+```text
+[scheduler update]
+```
+
+`Play()` takes one off without asking if there are any left. Make it look like this:
 
 ```csharp
     public void Play()
@@ -405,7 +451,9 @@ Actual:   -1
     }
 ```
 
-**Run the shift again** — same keys, `a` five times:
+[The notes explain why the test comes before the fix](../lecture-notes.md#red-then-green).
+
+**9. Save both files, then run the desk.** Type your name, `a` five times, then `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -416,39 +464,37 @@ dotnet run --project week-07/Lab
   ON AIR  AD - Pham's Bakery - "open at five" (0 left)
 ```
 
-The buy runs out and *stays* out. No more free spots.
+It stops at zero and stays there.
 
-**Yours, green:**
+**10. Run your tests again:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
-**3 passed.**
+**5 passed.**
 
-**Then mine:**
+**11. Run the checks:**
 
 ```bash
 dotnet test week-07/Lab.Checks
 ```
 
-**3 / 5.**
+**3 / 5.** Checks 1, 2 and 3 are green.
 
-**Green? Commit it:**
+**12. Commit it:**
 
-```
+```text
 week 7 lab: a buy never goes below zero
 ```
-
----
 
 ### Task 4 in full
 
 **Check:** `Check4_TakeHandsBackTheCallerOnTheBoard`
 
-The sneakiest one, because the desk looks like it is working.
+This bug is the hardest one to see, because the desk looks like it's working.
 
-**First, watch the board fail to learn.** Run the shift, DJ name, then `r`, caller `Dorothy`, song `2`, then `c`:
+**1. See the bug.** Run the desk and type your name. Type `r`, then `Dorothy`, then `2`. Then type `c` for the switchboard, and `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -462,32 +508,59 @@ dotnet run --project week-07/Lab
 │ Teodoro │ 1     │ -         │
 ```
 
-The desk printed `Line 1: Dorothy asks for Slack Water` a second ago — and her row still says **3 calls** and **no song**. Her call was counted on a ghost, her request was remembered by the ghost, and the ghost was thrown away. Press `q`.
+Dorothy just called and asked for a song. **Her row still says 3 calls, and there's no song.**
 
-One door handles *"somebody is on the line"* — `Switchboard.Take`. The update made it hand out **fresh copies** of callers, "so nothing outside can mess with the board." That is week 5's copy lesson [applied in exactly the wrong place](../lecture-notes.md#the-assert-family): `All()` copies the **list** so nobody can empty the board; `Take` must hand back **the caller**, so the call lands on the person who made it.
+When somebody calls, the desk asks the switchboard for that caller with `Take`. The update changed `Take` so it makes a **new** `Caller` every time, with the same name. The call and the song went to that new one, and the Dorothy on the switchboard never changed.
 
-**Write the fact — in `Lab.Tests/DeskTests.cs`, under the `TODO — Task 4` comment.** Same three moves as Task 3:
+**2. Write the test**, under the `TODO — Task 4` comment in `DeskTests.cs`. It has the same three parts:
 
-- Scene: a fresh `Switchboard` — `var board = new Switchboard();` — and a `Caller` you keep a variable for — `var dorothy = new Caller("Dorothy");` — added to the board with its `Add` method.
-- Do: `Take("Dorothy")` on the board, and keep what comes back in a variable called `took`.
-- Check: **`Assert.Same(dorothy, took)`** — [the identity question](../lecture-notes.md#the-assert-family): the very object on the board, not a lookalike. Add `Assert.Equal(1, dorothy.CallsTonight);` if you want the consequence pinned too — with the bug, *her* count never moved.
-- Name it after the rule it proves. Mine is `TakeHandsBackTheCallerOnTheBoard`; yours doesn't have to be.
+- **Set it up.** Make a `Switchboard` in a variable called `board`. Make a `Caller` named `"Dorothy"` in a variable called `dorothy`. Put her on the board with `board.Add(dorothy);`.
+- **Do the thing.** Call `board.Take("Dorothy")`, and keep the answer in a variable called `took`.
+- **Check the answer.** `Assert.Same(dorothy, took);` asks if [these two are the same object](../lecture-notes.md#the-assert-family). Under it, `Assert.Equal(1, dorothy.CallsTonight);` checks that her call was counted.
 
-**Run yours, and expect red:**
+`TakeHandsBackTheCallerOnTheBoard` is one good name.
+
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+[Fact]
+public void TakeHandsBackTheCallerOnTheBoard()
+{
+    Switchboard board = new Switchboard();
+    Caller dorothy = new Caller("Dorothy");
+    board.Add(dorothy);
+
+    Caller took = board.Take("Dorothy");
+
+    Assert.Same(dorothy, took);
+    Assert.Equal(1, dorothy.CallsTonight);
+}
+```
+
+</details>
+
+**3. Run your tests. This one should fail:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
 ```
-  Assert.Same() Failure: Values are not the same instance
+   Assert.Same() Failure: Values are not the same instance
 Expected: Caller { CallsTonight = 0, Favorite = null, Name = "Dorothy" }
 Actual:   Caller { CallsTonight = 1, Favorite = null, Name = "Dorothy" }
 ```
 
-**Read those two lines.** Same name, same everything — and `CallsTonight` differs, because the call landed on the copy. Two Dorothys.
+**Read those two lines.** Both names are Dorothy, and the number of calls is different. So there are two Dorothys, and the call went to the wrong one.
 
-**Now the fix.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `scheduler update` in `Lab/Switchboard.cs` — there it is. `Take` asks `Find` first, and only makes a caller when `Find` comes back empty, which is the shape you wrote in week 5. Make `Take` read:
+**4. Fix the code.** Open `week-07/Lab/Switchboard.cs` and search for this with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>. There's one hit:
+
+```text
+[scheduler update]
+```
+
+`Take` should look for the caller first, and only make a new one when nobody has that name. Replace the whole `Take` method with this:
 
 ```csharp
     public Caller Take(string name)
@@ -505,9 +578,7 @@ Actual:   Caller { CallsTonight = 1, Favorite = null, Name = "Dorothy" }
     }
 ```
 
-Both roads end in the same place, which is why `Calls()` sits after the `if` rather than inside one branch of it.
-
-**Run the shift again** — same keys: `r`, `Dorothy`, song `2`, then `c`:
+**5. Save both files, then run the desk.** Type the same things as in step 1: your name, `r`, `Dorothy`, `2`, `c`, `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -517,39 +588,38 @@ dotnet run --project week-07/Lab
 │ Dorothy │ 4     │ Slack Water │
 ```
 
-Her fourth call of the night, *on her own row*, and the board finally knows what she asked for.
+Her fourth call is on her own row, and so is the song.
 
-**Yours, green:**
+**6. Run your tests again:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
-**4 passed.**
+**6 passed.**
 
-**Then mine:**
+**7. Run the checks:**
 
 ```bash
 dotnet test week-07/Lab.Checks
 ```
 
-**4 / 5.**
+**4 / 5.** Checks 1 to 4 are green.
 
-**Green? Commit it:**
+**8. Commit it:**
 
-```
+```text
 week 7 lab: take hands back the caller on the board
 ```
 
----
+> [!NOTE]
+> **In class, stop here.** Task 5 comes after the break. Finished early? Try item 1 of [⭐ Done early?](#-done-early), or help the person next to you. Working at home? Carry straight on.
 
 ### Task 5 in full
 
 **Check:** `Check5_TheDeskPrintsWhatActuallyAired`
 
-Last week you were warned about this exact bug and you dodged it. The update un-dodged it.
-
-**First, put the hour on air and read two lines.** DJ name, then `a`:
+**1. See the bug.** Run the desk and type your name. Type `a` once, then `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -564,15 +634,11 @@ dotnet run --project week-07/Lab
   ON AIR  SONG - Long Way Round - The Ferrymen
 ```
 
-**Two things there are lies.** The ad went out and the log says `3 left` — the spot it just aired is not counted. And the weather bed has been read on air, but its line doesn't say `(read)`. Both for the same reason: the desk wrote down each cue *before* the item played. Press `q`.
+**Two of those lines are wrong.** The bakery paid for three ads and one just played, so it should say `(2 left)`. And the weather was just read on the air, so its line should end with `(read)`.
 
-A station that says one thing on air and logs another has a records problem — the same disease as Haldane's board tonight, in a different building.
+It's one bug. The desk writes each line down *before* it plays the item, and it should do that after. The loop is in `Hour.Run()`.
 
-The order lives in `Hour.Run()` — the one loop that puts the hour on air.
-
-**Write the fact — in `Lab.Tests/DeskTests.cs`, under the `TODO — Task 5` comment.**
-
-⚠️ **This scene is bigger than the last three, and that is the only hard part.** It needs two objects wired together, and it keeps what a method hands back. [The notes work the same shape through on your own registry](../lecture-notes.md#asserting-on-something-a-method-hands-back). **Here are the first two moves — the check is yours:**
+**2. Write the test**, under the `TODO — Task 5` comment in `DeskTests.cs`. The setup is bigger this time, because you need an hour with an ad in it. Here are the first two parts:
 
 ```csharp
 Hour hour = new Hour();
@@ -582,41 +648,61 @@ hour.Add(ad);
 List<string> aired = hour.Run();
 ```
 
-**Before you write the check, look at `aired[0]` in the debugger.** Same tool as Task 2, and just as optional. The failure message cuts long strings short; the debugger shows the whole thing.
+**The check is yours:**
 
-1. Click in the margin left of the line number on `List<string> aired = hour.Run();`. A red dot appears.
-2. Above `public class DeskTests`, click **Debug All Tests**. The debugger stops on your red dot, *before* that line runs.
-3. Press **Step Over** (<kbd>F10</kbd>) once. Now `aired` holds what the desk printed.
-4. In the **Debug Console**, type `aired[0]` and press Enter. You'll see the whole line: `AD - Pham's Bakery - "open at five" (3 left)`. The ad has just aired, and the count hasn't moved.
-5. Press **Stop** (<kbd>⇧F5</kbd> / <kbd>Shift+F5</kbd>), and click the red dot to remove it.
+- `Run()` hands back a list of lines. **`aired[0]` is the first line**, and the ad is the only thing in this hour, so that's the ad's line. [The notes have another test that works this way](../lecture-notes.md#asserting-on-something-a-method-hands-back).
+- **Use `Assert.Contains`.** It takes two things: the piece of text you're looking for, then the whole line.
+- **Decide which piece of text to look for.** The bakery paid for three, and one just played. What should the line say?
 
-- **`aired[0]` is the line the desk printed for the ad** — the first and only thing on this hour. Square brackets, same as every `List<T>` since week 3.
-- **Check it with [`Assert.Contains`](../lecture-notes.md#the-assert-family)** — substring first, whole string second.
-- **Which substring?** The buy was three and the ad has just aired once. You watched it print `(3 left)` a minute ago. Decide what that line *should* say, and assert on that.
-- Name it after the rule it proves. Mine is `TheDeskPrintsWhatAired`; yours doesn't have to be.
+`TheDeskPrintsWhatAired` is one good name.
 
-**Run yours, and expect red:**
+<details>
+<summary><b>Stuck? Show me the shape</b></summary>
+
+```csharp
+[Fact]
+public void TheDeskPrintsWhatAired()
+{
+    Hour hour = new Hour();
+    Ad ad = new Ad(sponsor: "Pham's Bakery", copy: "open at five", runs: 3);
+    hour.Add(ad);
+
+    List<string> aired = hour.Run();
+
+    Assert.Contains("(2 left)", aired[0]);
+}
+```
+
+</details>
+
+**3. Run your tests. This one should fail:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
 ```
-  Assert.Contains() Failure: Sub-string not found
+   Assert.Contains() Failure: Sub-string not found
 String:    "AD - Pham's Bakery - "open at five" (3 le"···
 Not found: "(2 left)"
 ```
 
-It printed `(3 le`… — the count as it stood *before* the spot aired.
+The message cuts the line short, and you can still see the `3`.
 
-**Now the fix.** <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd> for `scheduler update` in `Lab/Hour.cs` — the two lines are right under it. Swap them back into week 6's order: play first, then speak.
+**4. Fix the code.** Open `week-07/Lab/Hour.cs` and search for this with <kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>. There's one hit:
+
+```text
+[scheduler update]
+```
+
+The two lines under that comment are in the wrong order. Swap them, so the item plays first:
 
 ```csharp
             item.Play();
             aired.Add($"{item.Kind} - {item.Cue}");
 ```
 
-**Run the shift again** — DJ name, then `a`:
+**5. Save both files, then run the desk.** Type your name, `a`, then `q`:
 
 ```bash
 dotnet run --project week-07/Lab
@@ -631,82 +717,80 @@ dotnet run --project week-07/Lab
   ON AIR  SONG - Long Way Round - The Ferrymen
 ```
 
-The ident plays, the hour airs, and every line matches the books — the desk prints what happened, not what was about to.
+Both lines are right now.
 
-**Yours, green:**
+**6. Run your tests again:**
 
 ```bash
 dotnet test week-07/Lab.Tests
 ```
 
-**5 passed.**
+**7 passed.** Five are in your file, and two came from your instructor.
 
-**Then mine:**
+**7. Run the checks:**
 
 ```bash
 dotnet test week-07/Lab.Checks
 ```
 
-**5 / 5.**
+**5 / 5.** All green.
 
-**Then clock out — commit the shift:**
+**8. Commit it:**
 
-```
+```text
 week 7 lab: the desk prints what aired
 ```
 
-**Five commits tonight, and ten green lines nobody can take away** — five of mine, five of yours. The difference between them, as of tonight, is whose folder they're in.
-
----
-
 ## Now try to break it
 
-The station is fixed. Prove it — and prove your *tests*:
+Your desk works, and you have tests that say so. Spend a few minutes trying to break both.
+
+**First the desk:**
 
 ```bash
 dotnet run --project week-07/Lab
 ```
 
-- Press `a` six times. Where does Pham's Bakery stop, on air and on the `h` board?
-- Take a request as `Dorothy`, then as `dorothy` — lowercase. Two rows? Is that a bug? *(Hold that thought until the database weeks — it gets stranger.)*
-- **Falsify one of your own facts** — [make it lie](../lecture-notes.md#make-it-fail-once), run your suite, read the failure it produces, put it back. A test you've never seen red is a test you're trusting on faith.
-- Break the station on purpose: take the `:00` back out of `Clock`, and run *my* checks, then *yours*. Same red? Yours caught it too? Put it back. **That's what you built tonight** — the thing that notices, forever.
+- Type `a` six times. Where does the bakery's count stop?
+- Type `r` and call as `Dorothy`. Then type `r` again and call as `dorothy`, with a small d. Type `c`. How many rows does she have? Is that a bug? The database weeks come back to this one.
+- Type `d`, then a name that isn't on the switchboard. Then type `w` and a number that's too big.
+
+**Then your tests:**
+
+1. Open `week-07/Lab/Broadcast.cs`, and take the `:00` back out of `Clock`. Save it.
+2. Run `Lab.Tests`, then `Lab.Checks`. Does your test catch it? Does check 2?
+3. Put the `:00` back, and run both again.
+
+> [!TIP]
+> **Did your test miss it?** Then it isn't checking what you think it is. [Make every test fail once](../lecture-notes.md#make-it-fail-once), so you know that it can.
 
 ## ⭐ Done early?
 
-1. **A fact for the weather bed.** `Aired` starts false; one `Play()` flips it; the cue grows `(read)`. Three asserts, born green — so [falsify it once](../lecture-notes.md#make-it-fail-once) before you trust it.
-2. **Pin the worked example harder.** `TheStationKnowsItsOwnName` checks one string — write a fact for `Broadcast.MinutesUntilSunrise` that asks about `4:30`, and about midnight exactly.
-3. **The test the update deserves.** Write one fact that would have caught *two* of tonight's bugs at once — an `Hour` holding a one-run `Ad`, `Run()` twice, assert on `Remaining` *and* the lines. When it's green, ask yourself which of the two it would report first, and why that's worth knowing at 4 AM.
-4. ⭐ **The one that pays off later:** your `Check5` in tonight's suite and the hour's `TotalSeconds` both walk a list. In **week 9** every one of those loops becomes one line — and your tests will be how you *prove* the one-liners do the same job. That's what a suite is for: permission to rewrite.
+1. **A test for the weather.** Make a `WeatherBed`, and check that `Aired` is false. Play it once, and check that `Aired` is true and that its `Cue` has `(read)` in it. This one passes the first time, so [make it fail once](../lecture-notes.md#make-it-fail-once).
+2. **A test for sunrise.** `Broadcast.MinutesUntilSunrise` takes an hour and a minute. Write a test that asks about 4:30, and another that asks about midnight.
+3. **One test, two bugs.** Make an hour with an ad in it that's paid for one play. Run the hour twice. Check the ad's `Remaining`, and check the lines. Which of tonight's bugs would this test have caught?
+4. **Keep these tests.** In **week 9** you rewrite loops like the ones in `Hour` as one line each. Tests like these tell you if the new line does the same job as the old loop.
 
 ## 🆘 Stuck?
 
 | What you see | What it means |
 |---|---|
 | `MSB1003: Specify which project` | You're at the top of your repo and didn't name the week. `dotnet test week-07/Lab.Tests`. |
-| **Your fact is green against the bug** | It asserts a value the bug answers correctly — the clock's `893`. [Feed it the value that hurts](../lecture-notes.md#what-a-test-cannot-see), and see it red once before you fix anything. |
-| `dotnet test week-07/Lab.Tests` says **0 tests** — or 1 when you've written more | A fact is missing its `[Fact]`, or has parameters. [A fact takes nothing and returns nothing.](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer) |
-| **Red squiggles under `Assert` or `[Fact]` — but `dotnet test` runs fine** | **The editor, not your code.** VS Code worked out which projects exist when you opened the window, and the test project did not exist then. Command Palette → **`Developer: Reload Window`**. ⚠️ `.NET: Restart Language Server` does **not** fix it. The compiler is the witness here: if `dotnet test` is happy, believe it. |
-| `CS0246: 'Fact'` or `'FactAttribute'` could not be found | You're writing in the wrong file — probably a `Lab/` file. Your facts live in `Lab.Tests/DeskTests.cs`, where the packages are. |
-| A failure where **Expected** is obviously the broken value | Your `Assert.Equal` arguments are swapped — [expected comes first](../lecture-notes.md#the-assert-family), and [the failure message is the product](../lecture-notes.md#reading-a-failure). It passes and fails at the right times either way; it just reports backwards. |
-| `Assert.Same() Failure: Values are not the same instance` | **The good red** in Task 4 — that's the ghost, [caught by the identity question](../lecture-notes.md#the-assert-family). If you're seeing it *after* your fix, `Take` still builds a `new Caller` on the found path. |
-| Your Task 5 fact is red after the fix | Read which line it checked — [the scene decides the answer](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer). An hour with just your ad has the ad at `lines[0]`; if your scene added songs first, it's not the first line back. |
-| My check is green but yours is red | Your test and mine disagree about the rule — read your assert against the check's. One of you is asserting the old behavior, and [tests are code that can be wrong](../lecture-notes.md#what-a-test-cannot-see). |
-| My check is red but yours is green | Your fact isn't asking the hard question — a `605`, a second `Play()`, a `Same` instead of an `Equal`. Read the check; it names what it asked. |
-| The AD line still shows the pre-air count | Cue read before `Play()` — Task 5's swap isn't in yet, or it got swapped back. |
-| Dorothy's CALLS never moves, ASKED FOR stays `-` | The ghost — her calls are landing on a thrown-away copy. That's Task 4's bug; if it persists after your fix, `Take` is still building a `new Caller` before asking `Find`. |
-| `dotnet test` passes but the shift looks wrong | Run the program, not just the suites. Neither one looks at `Program.cs`, and half of tonight is only visible on the air. |
-| Breakpoints never stop | Command Palette → **`Developer: Reload Window`**, then <kbd>F5</kbd>. `.NET: Restart Language Server` does not fix it. |
-| <kbd>F5</kbd>'s project list has no `week-07` in it | The editor learned which projects exist when you opened the folder, and this week's did not exist yet. **`Developer: Reload Window`.** |
-| Not sure what a test actually *is* | [A fact: set the scene, do the thing, check the answer](../lecture-notes.md#a-fact-set-the-scene-do-the-thing-check-the-answer) — and the file that's been grading you is [the same species](../lecture-notes.md#the-bill-for-testable-shape). |
-| Not sure why red comes first | [Red, then green](../lecture-notes.md#red-then-green) — red is the only proof your test can see the bug at all. |
-
-> [!NOTE]
-> **Source Control view empty, or Sync has nowhere to go?** Your repo setup from week 1's homework isn't done — [its Part 2](../../week-01/homework.md#part-2--put-it-under-git-before-you-write-anything-graded) sets the repo up. **The buttons are only a second view of the commands you already know**, so the terminal does the same job whenever they misbehave:
->
-> ```bash
-> git add .
-> git commit -m "week 7 lab: the clock pads its seconds"
-> ```
+| **Your test passes and the bug is still there** | It asks about a value the bug gets right, like `893` for the clock. [Pick one the bug gets wrong](../lecture-notes.md#what-a-test-cannot-see), and see it fail before you fix anything. |
+| Your new test isn't in the list | It's missing its `[Fact]`, or the file isn't saved. |
+| `Total tests` is one or two lower than this page says | You skipped the `cp` lines in Task 2 or Task 3. Your own tests are fine without them. |
+| `CS1001: Identifier expected` | There's still a `?` in the clock test. Fill in both. |
+| `CS0246: The type or namespace name 'FactAttribute' could not be found` | You're writing the test in a file in `Lab/`. Tests go in `week-07/Lab.Tests/DeskTests.cs`. |
+| `CS0106: The modifier 'public' is not valid for this item` | You pasted a test inside another test. Each one goes after the closing `}` of the one before it. |
+| Red squiggles under `Assert` or `[Fact]`, but `dotnet test` works | VS Code hasn't seen the new project yet. **`Developer: Reload Window`.** Your code is fine. |
+| `Expected` shows the wrong value and `Actual` shows the right one | The two parts of your `Assert.Equal` are swapped. [What you expect goes first](../lecture-notes.md#the-assert-family). |
+| `Assert.Same() Failure` after you fixed Task 4 | `Take` still makes a `new Caller` when it already found one. Only the `if` should make one. |
+| Your Task 5 test still fails after the fix | Look at what else is in your hour. If you added a song first, `aired[0]` is the song. |
+| Your test passes and the check fails | Your test asks an easier question than the check does. Read the check's message. It says what it asked. |
+| The check passes and your test fails | Read your own assert first. [A test can be wrong too](../lecture-notes.md#what-a-test-cannot-see). |
+| `dotnet test` passes but the desk looks wrong | Run the desk again and read the screen. No test looks at `Program.cs`. |
+| The debugger never stops | Check that the red dot is on the `return` line. If it is, run **`Developer: Reload Window`** and try again. |
+| `cp: ... No such file or directory` | The file isn't in your starters clone yet. Run the `git -C ../dotnet-db-starters pull` line again. In class, your instructor may still be pushing it. |
+| Your instructor's test fails after you copy it in | The old build is still running, or `Drawing.cs` didn't get copied. Run both `cp` lines and the `dotnet build` line again. |
 
 **Prev:** [Week 6 Lab — The Hour](../../week-06/lab/) · **Next:** [Week 7 Homework — Your Own Suite](../homework.md)

@@ -1,116 +1,116 @@
 # Week 7 — Lesson Plan
 
-**Topic:** Unit testing — testable shape collecting its debt, xUnit, red-then-green, and the reveal that the course's checks were tests all along.
+**Topic:** Unit testing — a test project, tests with `[Fact]` and `Assert`, red then green, and the news that the course's checks have been unit tests since week 1.
 **Session length:** 3h 45m
 
-> Students have been graded by test projects since week 1 and have never seen inside one. Tonight the duty board gets caught keeping two wrong records, the room discovers a rule in `Program.cs` cannot be tested by anything, and the fix — move it, then prove it — ends with them reading the file that has been grading them all semester and recognizing every line.
+> Students have fixed bugs all semester by running the program once and looking. Tonight they write the check down. They make a test fail against a real bug, fix the code, and watch the same test pass. They also find out that the files that check their labs are unit tests, and that they can read them.
 
 ## 🎯 The payoff moment — the demo's
 
-**The reveal, §4.** The first test of the night runs — one green line, named — and the question goes to the room: *"look familiar?"* Then slide 8 names what they just recognized: every checks project that has graded them is a class, `[Fact]`s and `Assert`s, the same kind of project they just watched get made. The line to land:
+**The checks are unit tests.** In §2 the instructor makes a test project, writes one test, and runs it. Then the question goes to the room: *"Where have you seen output like this before?"* The instructor opens `DeskChecks.cs` and points at the class, the `[Fact]` and the `Assert`.
 
-> *"I have been calling them checks since week one because that is what they are to you, and the word the rest of the world uses is unit tests. There is no line of a checks file you cannot read now."*
+> *"The checks are unit tests. They have been since week 1. We called them checks, and everybody else calls them unit tests. You can read any of these files now."*
 
-⚠️ **The set-up is what makes it land, so protect the order:** the room has to have *written* a fact and *run* it before slide 8 goes up. Recognition only works from the inside. **Lab C then puts a checks file in their own hands:** they open `DeskChecks.cs` and read check 3 themselves.
+⚠️ **The order is what makes it work.** They watch a test get written and run before the checks file opens. Lab A stops before it for the same reason. In Lab B they open the file themselves and read check 3.
 
 ## 🎯 The payoff moment — the lab's
 
-**Their own red, against a bug they could only see by being lucky.** Task 2's clock bug hides on the shift as loaded — every length happens to land on two-digit seconds. The lab has them surface it by taking one request: song **2** pushes the hour to 1149 seconds and the clock reads `19:9`. ⚠️ **Song 1 or 3 and it looks perfect** — which is the whole point, and it is why their fact feeds the clock `605` rather than hoping. It objects instantly:
+**Their own test fails, on a bug that's hard to see on the screen.** The clock leaves out a zero, and only when the seconds are under ten. The hour as it loads says `14:57`, which looks right. Task 2 has them ask for song 2, and the clock says `19:9`. Ask for song 1 or 3 instead, and it looks fine. Their test asks about 605 seconds on every run:
 
 ```
-Assert.Equal() Failure: Strings differ
+   Assert.Equal() Failure: Strings differ
 Expected: "10:05"
 Actual:   "10:5"
 ```
 
-**A test asks the same question every time; the screen only shows what you happened to do** — that is the moment the lab exists for, and it is theirs, at their own keyboard, before any fix. The commonest wrong reflex to catch while circulating: fixing the line first and never seeing the red.
+⚠️ **The mistake to catch while circulating is fixing the line first.** Ask *"has your test failed yet?"*
 
 ## Learning objectives
 
 By the end of this session, students can:
 
-1. Say why logic in `Program.cs` cannot be tested, and what "testable shape" has been buying them since week 1.
-2. Move behavior into a class without changing it, and say why moving and fixing are kept separate.
-3. Create an xUnit test project with `dotnet new xunit`, reference the code under test, and run it with `dotnet test`.
-4. Write a fact: set the scene, do the thing, check the answer — `Assert.Equal`, `Assert.True`/`False`, `Assert.Same`, `Assert.Contains`.
-5. Read a failure: the name, expected-versus-actual, the line.
-6. Practice red-then-green: write the test against the bug, watch it fail for the right reason, then fix.
-7. Falsify a born-green test on purpose, and say what a test that has never failed does and does not prove.
-8. Say what a check is — and read any `*.Checks` file in the course.
+1. Say what a unit test is, and why a test can't check code in `Program.cs`.
+2. Make an xUnit project with `dotnet new xunit`, connect it to the code it tests, and run it.
+3. Write a test in three parts: set it up, do the thing, check the answer.
+4. Use `Assert.Equal`, `Assert.True`, `Assert.False`, `Assert.Same` and `Assert.Contains`, with what they expect in the right place.
+5. Read a failure: the name, `Expected` and `Actual`, and the line.
+6. Go red, then green: write the test while the bug is there, watch it fail, then fix the code.
+7. Make a test that passed the first time fail once, and say why.
+8. Say what a check is, and read any `*.Checks` file in the course.
 
 > [!NOTE]
-> **Objectives 6 and 8 are the week.** 8 is the reveal and 6 is the discipline that makes it worth having. If the night runs short, protect §4's reveal and §5's red — and let §6 lose the desk demonstration at its end (the suite's green already proves it).
+> **Objectives 6 and 8 are the week.** Objective 6 comes back in every week after this one, because each of them adds a test.
 
 ## Materials
 
-- `slides.md` / `slides.html` — the deck
-- `lecture-notes.md` on your second screen
+- `slides.md` / `slides.html` — the deck, five slides
 - **Demo cue sheet:** [`demo/demo-script.md`](demo/demo-script.md) ([clickable version](https://jgrissom.github.io/dotnet-db-dev/week-07/demo/script.html))
-- **The instructor demo repo**, where week 6 left it — `week-01/` … `week-06/` in it, clean, `main` up to date after last week's merge
-- ⚠️ **Week 6's project has to RUN** — §1 opens by running it. One `dotnet run --project week-06/Haldane` before class warms the restore
-- ⚠️ **Delete `week-07/` from the demo repo if you've rehearsed** — both `Haldane` and `Haldane.Tests`; `dotnet new` refuses to overwrite either
-- **A browser tab on the lab README** (`week-07/lab/README.md` on GitHub) — it is the projector screen for Lab A–D
-- **The pace question, set up before class** — one anonymous multiple-choice question (*too slow · about right · too fast · I got lost somewhere*), somewhere every student can answer in a few seconds whatever this term's delivery mode. An ungraded anonymous Canvas survey does it
+- ⚠️ **Your `dotnet-db-coursework` where week 6 left it** — `week-01` to `week-06`, everything pushed. §0 checks it, and says how to put it back after a rehearsal
+- ⚠️ **A starters clone you can push to, next to it**, with nothing in `demo/week-07/`. §0 tests a push
+- **A browser tab on the lab README** (`week-07/lab/README.md` on GitHub) — it is the projector screen for Lab A–E
 
-## The chunked night *(pilot)*
+## The chunked night, on one station
 
-Tonight the lab is not one block at the end. **Each demo segment is followed by the lab task that practices it**, while the segment is still fresh, and the longest stretch of watching is §2's 30 minutes. The README changes are: three "In class, stop here" notes (mid-Task 1, end of Task 1, end of Task 2), a heading for Lab C to start from, a plain-words overview of check 3, and in Task 2 the test's shape with two blanks plus a short debugger walkthrough.
+Each demo segment is followed by the lab task that practices it. **The demo works on a ticket drawing while the lab works on the rest of the desk.** The drawing has two bugs and the lab has four, and all six get fixed the same way.
 
-- **Every lab block ends at a named stop**, and the cue sheet says it out loud. Only Lab E has no stop, because it absorbs whatever the night has left.
-- ⚠️ **The stop in Task 1 is load-bearing.** Its second half opens `DeskChecks.cs`, and opening that before §4 spends the week's reveal. The README's stop note sits right after *Press `q`*.
-- **Watch where students stall.** Each block ends at a known task, so by Lab D you know who is lost and where, without waiting for the homework.
-- **The pace question at the wrap is how the pilot gets judged.** Keep the answers.
+- **After §3 and §4 you push your finished files to `demo/week-07/` in the starters repo.** Part 1 of Tasks 2 and 3 is the student pulling and copying them in. Students never write in those files, so a copy can never overwrite their work.
+- ⚠️ **Nothing in the lab waits on a push.** Their bugs are in `Broadcast.cs`, `Ad.cs`, `Switchboard.cs` and `Hour.cs`. If a push stalls, they start with the task's Part 2. With both pushes copied in, their check count does not move.
+- **Push only what you just ran.** Each push comes right after the segment's last run, so nothing broken reaches the room.
+- **You make your own `Lab.Tests` live.** The starter ships one, so students don't have to make it in class. You delete yours in §2 and make a new one. They make one from nothing in the homework.
+- **`OvernightTests.cs` stays on your machine.** It's the first test you write, and you never push it. The numbers in the lab README count the two test files you do push.
+- **Every lab block ends at an "In class, stop here" note** in the README. Lab E has no stop; it absorbs what is left, and anyone finished starts the homework. *Now try to break it* and *⭐ Done early?* stay optional.
 
 ## Timed agenda
 
 | Time | Duration | Segment |
 |------|----------|---------|
-| 0:00 | 15 min | **Where we finished last week** *(demo §1)*. Run week 6, take a reading, forty seconds of refresher. 🎯 **Then the question the night runs on:** *how do I know what this console says is TRUE?* Branch, `week-07/Haldane`, all seven files carried forward, the date. |
-| 0:15 | 5 min | **Lab A: setup** *(no slide — the lab README in the browser)*. The KDXR story in two sentences, setup steps 1–4, then **1 / 5** passing. Stop there. |
-| 0:20 | 30 min | 💥 **Two bugs on the board** *(slides 2–4, demo §2)*. Okonkwo signs out twice: `4 people outside.`, three on the ice. Reyes's amend lands on a closed trip. 🎯 **Then the wall:** a check is just a caller, and the rules live in `Program.cs` where nothing can call them — week 1's rule, arriving with a bill. |
-| 0:50 | 7 min | **Lab B: Task 1, up to "Press `q`"**. Work a shift, press `a` five times, find the negative ad. ⚠️ **Stop at the README's stop note** — the rest of Task 1 opens `DeskChecks.cs`, and that file is §4's reveal. |
-| 0:57 | 12 min | **The move** *(slides 5–6, demo §3)*. `Watch.cs` pasted whole — bugs riding along, said out loud. Seeds replaced, build broken on purpose: the error list is the checklist. One line fixed live and the list gets one shorter; then the rest pasted whole and walked in the Source Control diff, with `AmendABackBy`'s two endings and its `bool`. 🎯 **Closes on the §2 break replayed: same wrong board, byte for byte.** Move ≠ fix. |
-| 1:09 | 10 min | **☕ Break** |
-| 1:19 | 25 min | 🎯 **A project that asks questions** *(slides 7–9, demo §4)*. `dotnet new xunit`, the reference, the replaced csproj. First fact: `MinusFiftyIsTheLine`, week 1's method. **The reveal** on slide 8. Then falsify-and-restore. |
-| 1:44 | 6 min | **Lab C: the rest of Task 1**. Read the worked fact, run it, then read check 3 of `DeskChecks.cs` top to bottom. Stop at the end of Task 1. |
-| 1:50 | 24 min | 💥 **Red, then green** *(slide 10, demo §5)*. The double sign-out test, written against the live bug. 🎯 **Ask for the color before the run.** Red — expected 1, actual 2 — then the guard, then green, then the desk says *"already outside"* out loud. |
-| 2:14 | 20 min | 🎯 **Lab D: Task 2** — the lab's payoff. Their own red on the clock bug, then the fix. **Circulate hard.** Stop at **2 / 5**; early finishers take item 2 of *⭐ Done early?* or help a neighbor. |
-| 2:34 | 10 min | **☕ Break** |
-| 2:44 | 20 min | **The other bug** *(slide 11, demo §6)*. Same discipline, richer scene: out, back, out again, the phone call. MarkBack had the guard for three weeks; Amend gets it now. Whole suite green. Desk proven once, by hand, for the last time. |
-| 3:04 | 31 min | **Lab E: Tasks 3–5** *(slide 12, demo §7)*. The hand-off, then the rest of the update. Circulate at Task 4 (`Assert.Same`). **In-class target: Task 2 done**; the rest finishes at home. |
-| 3:35 | 10 min | **Wrap-up** *(slide 13, demo §8)*. Fact · check · red · green. Project repo URL in Canvas, **the checks-copy line with this week's twist: two checks, not five.** Week 8 tease: the log stops being gone. Then the one-question pace check *(see Materials)*. |
+| 0:00 | 5 min | **How do you know it's right?** *(slide 1, demo §1)*. The theme slide, read aloud. You work on the drawing; they work on the rest of the desk. |
+| 0:05 | 15 min | **Lab A: Task 1, Part 1**, together. Copy week 7 in, commit it, reload the window, run the checks. **1 / 5.** Then look for the damage on the desk. |
+| 0:20 | 25 min | 🎯 **A project that checks the desk** *(slide 2, demo §2)*. Dorothy goes in the drawing twice, and you **leave it broken**. Make a test project, write one test, run it. Then the checks file. |
+| 0:45 | 8 min | **Lab B: Task 1, Part 2.** Run the test that came with the folder, then read check 3 from top to bottom. No code. |
+| 0:53 | 23 min | 🎯 **Red, then green** *(slides 3–4, demo §3)*. Make the first test fail on purpose. Then a test for Dorothy's two entries: red, the fix, green. **Push #1.** |
+| 1:16 | 25 min | 🎯 **Lab C: Task 2** — copy your files in, then the clock. **Circulate hard.** |
+| 1:41 | 10 min | **☕ Break** |
+| 1:51 | 15 min | 💥 **The second bug** *(demo §4)*. The DJ picks number 1, and number 2 wins. `Assert.Same`, red, the fix, green. **Push #2.** Done, defined. |
+| 2:06 | 45 min | 🎯 **Lab D: Tasks 3 and 4** — copy your files in, then the ad and the switchboard. **Task 4 is where people get stuck.** |
+| 2:51 | 10 min | **☕ Break** |
+| 3:01 | 34 min | **Lab E: Task 5, then try to break it.** Finished students start the homework: Part 1 and Task 2. |
+| 3:35 | 10 min | **Wrap-up** *(slide 5, demo §5)*. One picture. Project repo URL, the branch line, the checks-copy line: **two checks this week, not five.** |
 
 > [!NOTE]
-> **The table sums to exactly 225 minutes, and 55 of them are lab, in five blocks.** If the night runs long, §6 is the segment to shorten — drop its closing desk run and let the suite's green carry it, then trim §2's second bug walk to one run. **Do not take it from §4 or §5** — the reveal and the first red are the week, and do not take it from the lab. **If the demo runs fast, the time goes to Lab E.**
+> **The table sums to exactly 225 minutes: 78 of demo in five segments, 127 of lab in five blocks, and two breaks.** If the night runs long, take it from Lab E. **Do not take it from §3 or Lab C.** If the demo runs fast, the time goes to Lab E.
 
 ## Instructor notes
 
-- 🎯 **§2's two bugs are found at the desk, not in the code.** Nothing is opened in the editor until §3. The room should hold *"the board lies"* before it ever sees why — and the count question (*"count the people"*) goes to them, with a wait.
-- ⚠️ **Do not fix anything in §2, and do not fix anything during the move in §3.** The whole architecture of the night is that the first fix lands *after* a test is red against it. A room that watches move-and-fix in one act learns neither.
-- 🎯 **§3's broken build is deliberate and worth naming as a technique** — replace the seeds, build, and the error list *is* the moving checklist. Read it off the screen; don't count it out loud from the sheet.
-- ⭐ **§3 fixes ONE error live, then pastes the rest** *(changed 2026-09-26 for the chunked night)*. The one fix and the rebuild show the technique — the list gets one shorter. Working the remaining eight edits one at a time was 15 minutes of the room watching the same change, so the whole file is pasted and walked in the Source Control diff instead. The pasted file is byte-identical to where the old step-by-step edits ended.
-- 🎯 **In §4, the reveal must come after their first green run, not before.** The order is: write the fact, run it, one named green line, *"look familiar?"* — and only then slide 8. Recognition beats explanation.
-- ⚠️ **§4's falsify beat is not optional filler.** *Make it fail once* is the discipline the homework leans on (its Task 2 repeats it verbatim), and it is the answer to the room's fair question "how do I know my test tests anything?"
-- 🎯 **In §5, ask for the predicted color out loud and wait for an answer.** Half the room will say green out of habit. The red that follows does the teaching.
-- 💡 **The refused sign-out never reaching the log (`watch.Count` staying 1) is the quiet star of §5's grown test** — a silent refusal is only visible to a test, which is the week's thesis in one assert.
-- ⚠️ **§6's fix is one condition, and the beat before it matters more than the fix:** the highlight goes to `MarkBack` first — the guard has existed for three weeks, one method up. The lesson is *test the rule, not the line*; the humbling half is that the rule was already written down once.
-- **The demo commits four times, silently**, and the first is immediately after the branch — the same commit the lab's Setup asks of them. Then the move (§3), the test project (§4), the first red-then-green (§5), and the amend fix with the push (§6).
-- **The branch is spoken, briefly** — five seconds, nothing new this week.
-- ⚠️ **Say the checks-copy line at the wrap with this week's twist.** This week's `Project.Checks` holds **two** checks, not five. A student on last week's checks sees five names and 5/5 — the homework's Part 1 warning names the symptom, and the wrap should too.
-- **The lab's Task 2 is where the demo's discipline happens to them** — circulate then, and watch for students fixing the line before writing the fact. The right question to ask over a shoulder: *"what color is your test right now?"*
-- 💡 **`Lab.Tests` fact names are theirs.** The lab suggests naming a fact after the rule it proves and dictates nothing — if someone asks whether the name matters, the answer is: to the runner, no; to whoever reads the failure at 4 AM, entirely.
+- 🎯 **In §2, ask *"what's wrong with this drawing?"* and wait.** The desk says four people and lists Dorothy twice. Somebody will see it.
+- ⚠️ **Do not fix the drawing in §2.** Say that you could, and leave it. The fix comes in §3, after a test has failed on it.
+- **The two settings files in §2 come from `Lab.Checks`.** Without them the output lists only failures, and a failure prints twice. One sentence is enough.
+- 🎯 **The checks file opens after their first look at `Passed`, not before.** Ask where they've seen that output, and let them answer.
+- 🎯 **In §3, ask for pass or fail before every run, and wait for an answer.** Many will say *pass* out of habit.
+- ⚠️ **§3's first beat breaks a test that works.** Put the `22` back before you go on. If it stays at `21`, every count after it is one off.
+- **The foreach in `Enter` is on purpose.** It's the same idea as the homework's guard in `Add`, and the homework uses `Find` for it. If somebody asks, say that both work.
+- **`Assert.Same` is new in §4, and Task 4 needs it.** The failure prints both callers. Read both lines aloud, because Task 4's failure has the same two lines with the same name on both.
+- **§4's last line matters.** Three passed tests mean three things are right, and not that the program is right.
+- **You commit four times, silently:** the starter in Lab A, then once in each of §2, §3 and §4. Each push is one block with one Copy button.
+- **The drawing is for this week only.** Next week's starter doesn't have it. If somebody asks, say so.
+- **Task 2 has a short debugger part.** It comes between the failure and the fix, it takes about three minutes, and it changes no code.
+- **What a student names a test in the lab is up to them.** The homework dictates the four names, because the grader looks for them.
+- ⚠️ **Say the checks-copy line at the wrap.** This week's `Project.Checks` has two checks. A student who sees five is running last week's.
 
 ## What could go wrong
 
 | If | Then |
 |---|---|
-| `dotnet new console -o week-07/Haldane` refuses | You rehearsed and left `week-07/` behind. Delete both folders; §0 says so. |
-| `dotnet new xunit` refuses in §4 | Same cause — `week-07/Haldane.Tests` survived a rehearsal. Delete it. |
-| §3's first build shows errors you don't recognize | They should all say the name `log` does not exist: each one is a place still using the list the `Watch` replaced. If something else appears, the seeds paste landed in the wrong place — undo it and re-select from `// ── the watch log`. |
-| §3's build after the paste still has errors | The whole-file paste didn't take the whole file. Select all (<kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd>) and paste again. |
-| §5's test comes up green on the first run | The guard is already in `Watch.SignOut` — you pasted the §5 version during §3. Take the guard back out (the §3 block in the sheet is the faithful one); the red is the beat. |
-| Somebody asks "do professionals really write the test first?" | Honestly: for a bug, almost always — the red is the proof the bug is caught. For new code, it varies, and week 8 onward this course writes tests after the fact too. Both need the falsify discipline. |
-| Somebody asks why `Assert.Equal(1, ...)` and not `== 1` with `Assert.True` | Both work; `Assert.Equal` *reports* better — expected and actual, named. Show the two failure messages if there's a minute; the notes cover it. |
-| Somebody asks about `[Theory]` | Thirty seconds, no editor: a fact with parameters, so one method runs as many tests. Real, useful, not tonight's. The notes name it as the first thing to learn next. |
-| A student's lab test is green against the bug | It asserts the wrong thing — usually `Clock(893)`, the value that was never broken. Check 2's message and the lab's Task 2 both steer to `605`. |
-| A student fixed the bug before writing the test | It happens; don't unwind them. Have them falsify the fixed line instead (change `:00` to `:0`, watch their test go red, put it back) — same proof, recovered. |
+| A push is rejected or asks you to sign in | §0's push test was skipped. Sign in, push, and tell the room to start with Part 2; their work does not need your files. |
+| `cp: … demo/week-07/Drawing.cs: No such file` on a student's machine | Their pull ran before your push landed. They run the pull line again. |
+| `dotnet new xunit` refuses in §2 | Your old `Lab.Tests` is still there. Run the `rm -r` line, then try again. |
+| Your output only lists failures | The `.csproj` copy in §2 didn't run. Run both `cp` lines again. |
+| `CS0246: … 'Broadcast' could not be found` in §2 | Your test project isn't connected. The copied `.csproj` has the reference in it, so run that `cp` line again. |
+| §3's drawing test passes the first time | `Drawing.cs` is already fixed. You copied in the finished file after a rehearsal. Put the starter's copy back: `cp ../dotnet-db-starters/week-07/Lab/Drawing.cs week-07/Lab/`. |
+| A student's test passes with the bug still in | Usually the clock test asks about `893`, which the bug gets right. Task 2 says to use `605`. |
+| A student fixed the bug before writing the test | Let them keep the fix and write the test. Then have them take the fix out, watch the test fail, and put it back. |
+| A student's test count is one or two lower than the page | They skipped your files. Their own tests are fine. |
+| A copied test fails on a student's machine | `Drawing.cs` didn't get copied, or the old build is still running. Both `cp` lines, then the `dotnet build … --no-incremental` line. |
+| Somebody asks if people really write the test first | For a bug, many do, because it shows that the test can catch it. For new code it varies. This course does both after tonight. |
+| Somebody asks why not `Assert.True(count == 1)` | It works. When it fails it says *Expected True, Actual False*. `Assert.Equal` says *Expected 1, Actual 2*. |
+| The lab finishes early | *⭐ Done early?* is real. Item 3, one test that would catch two bugs, is the one that takes some thought. |

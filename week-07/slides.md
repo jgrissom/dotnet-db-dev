@@ -25,214 +25,82 @@ style: |
 
 <!-- _paginate: false -->
 
-# Week 7 — The Checks Stop Being Magic
+
+# Week 7 — You Write the Checks
+
+**Unit tests: methods that check your code for you**
+
+- a project whose only job is to test the desk
+- what the checks have been since week 1
+- **red, then green:** the test first, then the fix
+- **your lab:** an update broke four things on the desk
 
 .NET Database Development · Week 7 of 16
 
 ---
 
-<!-- _footer: '🖥️ Demo §2 · two bugs on the board' -->
+<!-- _footer: '🖥️ Demo §2 · a project that checks the desk' -->
 
-## Three people on the ice
-
-```
-│ 14:20 │ Okonkwo   │ MET RUN │ 15:00 │ OUT │ 2 │
-│ 14:57 │ Okonkwo   │ DIG OUT │ 15:30 │ OUT │ 2 │
-
-4 people outside.
-```
-
-One man. Two open trips.
-
-No error. No warning. The compiler has
-no opinion about **wrong**.
-
----
-
-<!-- _footer: '🖥️ Demo §2 · two bugs on the board' -->
-
-## How long does a fix stay fixed?
-
-Checking by hand: run it, type it, read the board.
-
-- two minutes
-- at a keyboard
-- by a person
-- **every run, every week, every rule**
-
-A fix you checked tonight has been checked once.
-
----
-
-<!-- _footer: '🖥️ Demo §2 · two bugs on the board' -->
-
-## Nothing can call Program.cs
-
-The rule *you can't go out twice* lives in
-a local function in `Program.cs`.
-
-Week 1, night one:
-
-> Code there can't be called, tested,
-> or graded by anyone.
-
-A check is just a **caller**.
-There is nothing here for it to call.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · the move' -->
-
-## Move it. Don't fix it.
-
-Two acts, kept apart on purpose:
-
-- **move** — same behavior, somewhere a test can call it
-- **fix** — new behavior, proven by a test
-
-Do both at once and you never learn
-which one worked.
-
-The bugs ride along. That's the plan.
-
----
-
-<!-- _footer: '🖥️ Demo §3 · the move' -->
-
-## Now something can call them
-
-```csharp
-public class Watch
-{
-    private readonly List<ILogEntry> _entries;
-
-    public void SignOut(...)
-    public bool AmendBackBy(...)
-    public bool MarkBack(...)
-    public int  OutsideCount
-}
-```
-
-`Program.cs` keeps the prompts and the paint.
-The rules are **public methods on a class** now —
-the only shape another project can call.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · a project that asks questions' -->
-
-## A check is a Fact
+## A test is a method with [Fact] on it
 
 ```csharp
 [Fact]
-public void MinusFiftyIsTheLine()
+public void TheOwlIsOnFromTenToSix()
 {
-    Assert.True(Conditions.IsSafeToGoOut(-49.9, false));
-    Assert.False(Conditions.IsSafeToGoOut(-50.0, false));
+    Assert.True(Broadcast.IsOvernight(hour: 22));
+    Assert.True(Broadcast.IsOvernight(hour: 5));
+    Assert.False(Broadcast.IsOvernight(hour: 6));
 }
 ```
 
-Set the scene. Do the thing. Check the answer.
-
-The runner calls every `[Fact]`, every time.
-
----
-
-<!-- _footer: '🖥️ Demo §4 · a project that asks questions' -->
-
-## You've been reading tests all semester
-
-Every `*.Checks` project since week 1:
-
-a class · methods marked `[Fact]` · `Assert`s
-
-The industry word is **unit test**.
-
-There is no line of a checks file
-you cannot read now.
+- `dotnet test` calls every method marked `[Fact]`
+- each `Assert` checks one answer
+- the name says the rule it checks
 
 ---
 
-<!-- _footer: '🖥️ Demo §4 · a project that asks questions' -->
+<!-- _footer: '🖥️ Demo §3 · red, then green' -->
 
 ## Make it fail once
 
-A test that has never failed
-proves less than you think.
+A test that passed the first time might not check anything.
 
-Make it lie, on purpose. Watch it object:
+1. make it wrong on purpose
+2. run it, and watch it fail
+3. put it back
 
 ```
-Failed  MinusFiftyIsTheLine
+Failed  TheOwlIsOnFromTenToSix
 Expected: True
 Actual:   False
 ```
 
-Then put the truth back.
-
 ---
 
-<!-- _footer: '🖥️ Demo §5 · red, then green' -->
+<!-- _footer: '🖥️ Demo §3 · red, then green' -->
 
 ## Red, then green
 
-**Test first.** Against the real bug.
+For every bug, in this order:
 
-```
-Assert.Equal() Failure: Values differ
-Expected: 1
-Actual:   2
-```
-
-Red proves the test can see the bug.
-Green proves the fix.
-
-Fix first, and you never learn what red would have told you.
+1. **write the test** while the bug is still there
+2. **run it: red.** The test can see the bug
+3. **fix the code**, not the test
+4. **run it: green.** The fix works
+5. **keep the test.** It checks again every time
 
 ---
 
-<!-- _footer: '🖥️ Demo §6 · the other bug' -->
-
-## Test the rule, not the line
-
-The scene is her afternoon:
-
-out → back → out again → *the phone call*
-
-```csharp
-Assert.Equal("16:00", watch.SignOuts()[1].Expected);
-Assert.Equal("14:45", watch.SignOuts()[0].Expected);
-```
-
-The open trip moves.
-The closed one is **history** — untouched.
-
----
-
-<!-- _footer: '🖥️ Demo §7 · hand off' -->
-
-## Lab: the update
-
-Three bugs left, and each one has the same shape as Task 2:
-
-**your test → red → the fix → green**
-
-Done is **5 green** of mine, and a fact per bug of yours.
-Whatever is left tonight, you finish at home.
-
-**⏱️ 31 minutes · target tonight: Task 2 done.**
-
----
-
-<!-- _footer: '🖥️ Demo §8 · wrap' -->
+<!-- _footer: '🖥️ Demo §5 · wrap' -->
 
 ## Tonight, in one picture
 
 | | |
 |---|---|
-| `[Fact]` | a method the runner always calls |
-| a check | a test, wearing this course's name |
-| red first | proof the test can see the bug |
-| green after | proof the fix — checked forever |
+| `[Fact]` | marks a method as a test |
+| three parts | set it up · do the thing · check the answer |
+| `Assert.Equal(1, count)` | what you expect goes first |
+| `Assert.Same(dorothy, winner)` | the same object, not a copy |
+| red, then green | the test fails first, then the fix |
 
-The log still dies at `q`. **Week 8.**
+**Next week:** the desk remembers last night.
