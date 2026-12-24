@@ -324,7 +324,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] ⚠️ **Nothing starts after you choose? Press <kbd>F5</kbd> again.** The first press can stop after you pick the project
 - [ ] 📖 **Say why the list was so long:** *"That list has every project in this folder, and this folder holds the whole semester. Your own project repo has two projects in it. You'll get the same list there, with two lines in it."*
 - [ ] ⚠️ **If `week-05` is not in the list at all,** the window reload in Lab A didn't happen. Command Palette → `Developer: Reload Window`, then <kbd>F5</kbd> again
-- [ ] ⚠️ **If the desk stops and waits at `DJ on duty:` instead of reaching the breakpoint,** type a name where the prompt is and press <kbd>Enter</kbd>. It then runs to the red dot
+- [ ] **The desk waits at `DJ on duty:`. Type a name there and press <kbd>Enter</kbd>.** It then runs to the red dot. *(On some machines it doesn't wait, and goes straight to the red dot.)*
 
 - [ ] 🎯 **Point at the Explorer: a `.vscode` folder has appeared.** *"VS Code just wrote two files in that folder. They record which project to run when I press F5. If it ever runs the wrong week, delete that folder and press F5 again."*
 
@@ -604,7 +604,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
   ```
 
 - [ ] **Press <kbd>F5</kbd>.** No list this time, because the `.vscode` folder remembers the project
-- [ ] ⚠️ **If the desk stops and waits at `DJ on duty:`,** type a name and press <kbd>Enter</kbd>, then `q`. `Unplayed` runs when the shift ends, so the breakpoint is reached after the desk closes
+- [ ] **When the desk waits at `DJ on duty:`, type a name and press <kbd>Enter</kbd>. Then type `q` and press <kbd>Enter</kbd>.** *(On some machines it doesn't wait.)* `Unplayed` runs when the shift ends, so the breakpoint is reached after the desk closes
 - [ ] **It has stopped on the red dot, before that line has run. Click `Step Over` once,** so the copy exists
 - [ ] 📖 *"Nothing has played in this run. The program is stopped just after it made the copy."*
 
@@ -641,7 +641,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] 📖 **Say what you did:** *"I just called Play on the three carts in the copy. I did not touch the real list."*
 - [ ] 🎯 **Ask, then wait:** *"Nothing has gone on the air in this run. What is the sign-off about to say for plays tonight?"*
 
-- [ ] **Click `Continue`.** The sign-off prints in the Debug Console
+- [ ] **Click `Continue`.** The sign-off prints where you typed the name. *(If the desk never waited for a name, look in the Debug Console.)*
 
   ```
   3 plays tonight.
