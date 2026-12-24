@@ -319,7 +319,8 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] **Open `week-05/Lab/Song.cs` and scroll to the constructor at the bottom.** Click in the gutter — the narrow strip left of the line numbers — **beside `Title = title;`**. A red dot appears
 - [ ] 📖 *"The red dot is a breakpoint. The program will stop on this line, before the line runs."*
 - [ ] **Press <kbd>F5</kbd>.** If it asks which debugger, choose **`.NET 5+ and .NET Core`**
-- [ ] ⚠️ **A project list appears. Type `week-05` to filter it, then choose `Lab`.** Every entry is a project name followed by its full path, and the path runs off the end of the box. Typing `week-05` leaves two: `Lab` and `Lab.Checks`
+- [ ] **A project list appears. Type `week-05` to filter it.** Every entry is a project name followed by its full path, and the path runs off the end of the box
+- [ ] ⚠️ **Two entries are left. Choose `Lab`, not `Lab.Checks`.** `Lab` is the desk. `Lab.Checks` is the tests
 - [ ] 📖 **Say why the list was so long:** *"That list has every project in this folder, and this folder holds the whole semester. Your own project repo has two projects in it. You'll get the same list there, with two lines in it."*
 - [ ] ⚠️ **If `week-05` is not in the list at all,** the window reload in Lab A didn't happen. Command Palette → `Developer: Reload Window`, then <kbd>F5</kbd> again
 - [ ] ⚠️ **If the desk stops and waits at `DJ on duty:` instead of reaching the breakpoint,** type a name where the prompt is and press <kbd>Enter</kbd>. It then runs to the red dot
