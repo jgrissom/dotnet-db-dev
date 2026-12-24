@@ -255,7 +255,7 @@ Left unplayed: nothing.
 Nothing went on the air. The only list that was touched was the copy — and the real carts' counts changed.
 
 > [!TIP]
-> **Don't take this on trust — the debugger will tell you.** Put a breakpoint on the `List<Song> left` line, press <kbd>F5</kbd>, and click `Step Over` once so the copy exists. Then add two **Watch** expressions:
+> **Don't take this on trust — the debugger will tell you.** Put a breakpoint on the `List<Song> left` line, press <kbd>F5</kbd>, and click `Step Over` once so the copy exists. Then type each of these into the **Debug Console** and press <kbd>Enter</kbd>. The answers are on the right:
 >
 > ```text
 > _songs == left           false

@@ -82,7 +82,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 | 1:51 | 20 min | 💥 **A search that can come back with nothing** *(slide 4, demo §5)*. `Find` returns `Song?`. `PlayByTitle` builds with **CS8602**, works for `Nightjar`, and crashes on `Nightjr` at the line the warning named. The `if`, and 0 warnings. **Push #2.** |
 | 2:11 | 30 min | 🎯 **Lab E: Tasks 3 and 4** — copy your file in, then `Find` and `Take` on the switchboard. **Circulate hard at Task 4.** |
 | 2:41 | 10 min | **☕ Break** |
-| 2:51 | 17 min | 💥 **Two names, one object** *(slide 5, demo §6)*. `Unplayed` crosses carts off a copy, correctly. Then the debugger: two Watch expressions, three `Play()` calls on the copy from the Debug Console, and the sign-off says `3 plays tonight`. **Push #3.** Done, defined. |
+| 2:51 | 17 min | 💥 **Two names, one object** *(slide 5, demo §6)*. `Unplayed` crosses carts off a copy, correctly. Then the debugger: two questions typed into the Debug Console, then three `Play()` calls on the copy, and the sign-off says `3 plays tonight`. **Push #3.** Done, defined. |
 | 3:08 | 27 min | **Lab F: Task 5, then try to break it.** Finished students start the homework's Part 1. |
 | 3:35 | 10 min | **Wrap-up** *(slide 6, demo §7)*. Four ideas in one picture. Project repo URL, the branch line, the checks-copy line. |
 
@@ -117,7 +117,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 | ⚠️ **`week-05` is not in <kbd>F5</kbd>'s project list** | The editor learned which projects exist when the window opened, and `week-05` was copied in later. Lab A's reload is the fix; if it was skipped, reload now. Students hit the same thing. |
 | <kbd>F5</kbd> never asks for a project | A `.vscode` folder is left from rehearsing and it remembers one. Stop, delete the folder, press <kbd>F5</kbd> again. |
 | ⚠️ Your <kbd>F5</kbd> flow doesn't look like the students' | You may have C# Dev Kit installed, and the course excludes it. Describe the choice rather than the exact wording on your screen. |
-| The debugger will not cooperate in the room | §4 survives on the notes: put `Song.cs` on screen and talk through the three stops. §6's two Watch answers and the result are on slide 5. Say you'll show it next week rather than spending ten minutes on it. |
+| The debugger will not cooperate in the room | §4 survives on the notes: put `Song.cs` on screen and talk through the three stops. §6's two answers and the result are on slide 5. Say you'll show it next week rather than spending ten minutes on it. |
 | Somebody asks "so is `static` bad?" | §3's second slide is the answer. If it comes early, say it is two minutes away. |
 | Somebody says "just don't use the copy then" | The copy is what stops anybody emptying the list, and it still does. The rule is *don't change what you were handed*, not *don't take copies*. |
 | Somebody asks whether `??` would fix §5 | It compiles and it is the wrong tool: `Find(title) ?? someOtherSong` plays a cart nobody asked for. `null` handling is a decision. |

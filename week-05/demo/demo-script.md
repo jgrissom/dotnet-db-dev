@@ -608,14 +608,14 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] **It has stopped on the red dot, before that line has run. Click `Step Over` once,** so the copy exists
 - [ ] 📖 *"Nothing has played in this run. The program is stopped just after it made the copy."*
 
-- [ ] **In the Run and Debug view, find the WATCH section, click `+`, and add this**
+- [ ] **Open the Debug Console at the bottom, and paste this into the line where you type**
 
   ```text
   _songs == left
   ```
 
 - [ ] 📖 **Before you press <kbd>Enter</kbd>:** *"This asks whether the real list and the copy are the same list."* **Then read the answer:** *"False. They are two different lists."*
-- [ ] **Click `+` again and add this**
+- [ ] **Paste this into the same place**
 
   ```text
   _songs[0] == left[0]
@@ -623,7 +623,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 - [ ] 📖 **Before you press <kbd>Enter</kbd>:** *"This asks whether the first cart in the real list and the first cart in the copy are the same cart."* **Then read the answer:** *"True. Two lists, and the same cart is in both of them."*
 
-- [ ] 💥 **Now change the copy.** Open the **Debug Console** at the bottom and type these three lines, pressing <kbd>Enter</kbd> after each
+- [ ] 💥 **Now change the copy.** Still in the Debug Console, type these three lines, pressing <kbd>Enter</kbd> after each
 
   ```text
   left[0].Play()
