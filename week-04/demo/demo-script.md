@@ -771,10 +771,10 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 - [ ] 📖 *"Your coursework repository is private. This one is public, because it is work you can show to people. I leave the README and the gitignore off, because I want it empty."*
 - [ ] **In VS Code: File → New Window. Then File → Open Folder, make a new folder called `lighthouse-log` next to `dotnet-db-coursework`, and open it**
 - [ ] 📖 *"This is a second window, with a second repository. My coursework window stays open. Each window has its own terminal, and that terminal is already in the right place."*
-- [ ] 📖 **Open the terminal in the new window. Before you run it:** *"In the labs, the project comes in ready made. This time I make it. dotnet new console makes a program, and the name after the o is the folder it goes in. It has to be called Project, with a capital P. My checks look for that name."*
+- [ ] 📖 **Open the terminal in the new window. Before you run it:** *"In the labs, the project comes in ready made. This time I make it. dotnet new console makes a program, and the name after the o is the folder it goes in. It has to be called Project, with a capital P. My checks look for that name. The f picks the version of .NET, and we all use 10."*
 
   ```bash
-  dotnet new console -o Project
+  dotnet new console -o Project -f net10.0
   ```
 
 - [ ] **Run it**

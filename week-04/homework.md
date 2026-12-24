@@ -57,8 +57,10 @@ This is your **second** repo. Your coursework repo is private. This one is **pub
 **4. Make the program:**
 
 ```bash
-dotnet new console -o Project
+dotnet new console -o Project -f net10.0
 ```
+
+The `-f net10.0` at the end picks .NET 10, the version the checks use. It matters if your computer has a newer one too.
 
 > [!CAUTION]
 > **It has to be called `Project`, exactly, with a capital P.** The checks load your program by that name. Your *repo* can be called anything you like.
@@ -602,6 +604,7 @@ Your coursework repo isn't submitted any more. The labs live there, and nobody c
 | `git push` says `src refspec main does not match any` | Either nothing is committed yet, or git named your first branch `master`. Commit first. If it still fails, run `git branch -M main` and push again. |
 | `git push` says `src refspec the-registry does not match any` | You never made the branch. Run `git checkout -b the-registry`, and push again. |
 | There's no **Compare & pull request** button | Click *Pull requests*, then *New pull request*, and choose `the-registry`. If it isn't in the list, the branch hasn't been pushed. |
+| `NU1201: Project Project is not compatible with net10.0` | Your program was made for a newer .NET. Open `Project/Project.csproj`, change the `TargetFramework` to `net10.0`, and run the checks again. |
 | `MSB1003: Specify which project` | The command is missing its last part. It's `dotnet run --project Project` and `dotnet test Project.Checks`. |
 | It can't find `Project` at all | You're in your coursework window. This homework runs in your project's window. |
 
