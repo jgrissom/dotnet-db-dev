@@ -8,7 +8,7 @@
 // WHY THIS EXISTS: the rule "plain American English, no British drift" was
 // written down after "fortnight" and it still drifted — 54 files carried
 // `neighbour`, `kinds of thing`, `behaviour`, `grey`, `recognise` and friends,
-// including a week TITLE and the banner Haldane prints on the projector every
+// including a week TITLE and the banner the demo printed on the projector every
 // single week. A rule with no command behind it is a rule nobody can run.
 // (CLAUDE.md: every pass needs a NUMBER or a COMMAND, not just a question.)
 //

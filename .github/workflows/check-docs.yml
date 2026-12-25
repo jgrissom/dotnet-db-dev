@@ -35,14 +35,14 @@ jobs:
         run: node scripts/check-commit-points.js .
       # The course is written in plain American English. This was a RULE for
       # months and drifted anyway — 54 files, a week title, and the banner
-      # Haldane prints on the projector every week. A rule with no command
+      # the demo printed on the projector every week. A rule with no command
       # behind it is a rule nobody can run.
       #
-      # ⚠️ Only THIS repo is checked out here. The keys, the starters and
-      # dutyconsole carry check messages and boards too — run it across all
-      # four locally before a handover:
+      # ⚠️ Only THIS repo is checked out here. The keys and the starters
+      # carry check messages too — run it across all three locally before a
+      # handover:
       #   node scripts/check-americanisms.js ../dotnet-db-dev-answer-keys \
-      #        ../dotnet-db-starters ../dutyconsole .
+      #        ../dotnet-db-starters .
       # A REVIEW SURFACE, not a gate — it always exits 0. Judging whether a
       # spoken line is a riddle is human work; what is automated is that the
       # numbers exist, so the pass cannot be claimed without them. A judgment

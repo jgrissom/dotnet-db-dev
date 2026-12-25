@@ -89,7 +89,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 - ⚠️ **§4's run has to press `n` twice before `q`.** One press shows `(2 left)` and proves nothing on its own.
 - 💥 **§5's `Sort` is the demo's payoff.** Press `c` *before* `n` so the room has seen Bex in second place. Then `n`, then `c` again.
 - ⚠️ **§5 deletes `switchboard.json` before the fixed run.** The wrong order was saved when you quit, and `Load` would bring it straight back. The sheet has the `rm`.
-- 🎯 **§6 is one fact and ten minutes, and it uses no debugger** — Jeff cut it 2026-10-15: two runs of the same fact, green and then red, carry the point, and stepping inside a lambda lost the room. If §6 runs short, the minutes go to Lab F.
+- 🎯 **§6 is one fact and ten minutes, and it uses no debugger** — two runs of the same fact, green and then red, carry the point. Stepping inside a lambda lost the room. If §6 runs short, the minutes go to Lab F.
 - 🎯 **§6 is one fact.** Nothing in the lab or the homework can get this wrong, because every dictated method returns a `List`. It is here so that `ToList()` is not a word they copy, and because week 10 needs it.
 - **The demo commits six times, silently** — the starter, alongside the room in Lab A, and then once at the end of each demo block, right before that block's push. Students commit once per lab task, so the demo shows the same habit. The pushes go to the starters repo; the commits stay in the demo repo.
 - ⚠️ **Say the due date plainly at the wrap.** Last week's homework had two weeks. This one has one.
