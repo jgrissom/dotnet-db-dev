@@ -92,7 +92,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 - **`Assert.Same` is new in §4, and Task 4 needs it.** The failure prints both callers. Read both lines aloud, because Task 4's failure has the same two lines with the same name on both.
 - **§4's last line matters.** Three passed tests mean three things are right, and not that the program is right.
 - **You commit four times, silently:** the starter in Lab A, then once in each of §2, §3 and §4. Each push is one block with one Copy button.
-- **The drawing is for this week only.** Next week's starter doesn't have it. If somebody asks, say so.
+- **The drawing is for this week only.** Next week's starter doesn't have it. The wrap has a line that tells the room, and next week's lab page says it too.
 - **Task 2 has a short debugger part.** It comes between the failure and the fix, it takes about three minutes, and it changes no code.
 - **What a student names a test in the lab is up to them.** The homework dictates the four names, because the grader looks for them.
 - ⚠️ **Say the checks-copy line at the wrap.** This week's `Project.Checks` has two checks. A student who sees five is running last week's.

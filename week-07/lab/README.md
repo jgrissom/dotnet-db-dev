@@ -13,6 +13,9 @@ Tonight you fix all four. For each one you **write a test first, run it and watc
 > [!NOTE]
 > **Missed week 6, or didn't finish the lab?** You're not behind. Tonight's folder comes with everything it needs, including a finished hour.
 
+> [!NOTE]
+> **Looking for the log and the meter?** They were for week 6 only, so this week's desk doesn't have them. The songs, the callers and the hour are all still here.
+
 ## The tasks
 
 **You run two test projects tonight, and they answer different questions:**

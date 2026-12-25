@@ -639,6 +639,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 - [ ] 🎞️ **GO TO SLIDE 6** — *Tonight, in one picture* · *"A class says what a thing is. An interface says what a thing can answer. A list of an interface holds every class that made the promise. And when you need the one that's different, you ask with is."*
 - [ ] 🎯 **The forward line:** *"Every night you run checks that somebody else wrote. Next week, you write your own."*
+- [ ] 📖 **Say what goes away:** *"The log and the meter were for tonight only. Next week's desk doesn't have them. Everything you wrote tonight is still there."*
 - [ ] **Homework: one URL in Canvas, your project repo**
 - [ ] 📖 **Say what the homework is** — *"Your project prints a list, and every line is one of your records. This week the list gets a heading, and your registry writes it. You write the interface, and both classes make the promise."*
 - [ ] ⚠️ **Say the branch line out loud** — *"Your homework goes on a branch, and nothing goes straight to main."*

@@ -539,6 +539,7 @@ dotnet-db-starters/        ← a clone you can push to, next to it
 
 - [ ] 🎞️ **GO TO SLIDE 5** — *Tonight, in one picture* · *"A test is a method with Fact on it. Set it up, do the thing, check the answer. For a bug, write the test first and watch it fail. Then fix the code and watch it pass. And keep the test."*
 - [ ] 🎯 **The forward line:** *"One thing is still true about this desk. When you press q, everything that happened tonight is gone. Next week we save it to a file."*
+- [ ] 📖 **Say what goes away:** *"The drawing was for tonight only. The tickets are given away, so next week's desk doesn't have it. The fixes you made tonight are still there."*
 - [ ] **Homework: one URL in Canvas, your project repo**
 - [ ] 📖 **Say what the homework is** — *"You make a test project for your own registry, and you write four tests. Three of them pass right away. The fourth one finds a bug that your registry probably has. You can add the same name twice, the same as Dorothy in the drawing."*
 - [ ] ⚠️ **Say the branch line out loud** — *"Your homework goes on a branch, and nothing goes straight to main."*

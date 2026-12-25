@@ -12,6 +12,9 @@ Your job: write the carts to a file when the shift ends, read them back when the
 > **Missed a week?** You're not behind. Every file ships finished except the two empty methods in `Rotation.cs`, one line of `Song.cs`, and three lines of `Program.cs`. Nothing tonight depends on remembering last week's code — only on reading this week's.
 
 > [!NOTE]
+> **Looking for the ticket drawing?** It was for week 7 only. The tickets are given away, so this week's desk doesn't have it. The songs, the callers and the hour are all still here.
+
+> [!NOTE]
 > **Tonight your instructor works on the same desk.** In class you watch the **switchboard** get written, then copy those finished files into your project before each task. They're your worked example: the same moves you're about to make on the **rotation**. Working at home? The files are already in the starters repo, and the copy commands work the same.
 
 ## Setup

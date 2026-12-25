@@ -104,7 +104,7 @@ Each demo segment is followed by the lab task that practices it. **The demo work
 - **§6's error comes first on purpose.** `entry.Watts` is what most people write, and the compiler's message says what's missing. `is` then answers a question the room already has.
 - ⚠️ **`LastWatts` keeps the last reading in list order.** The list is in time order because entries are added as they happen, so the last one is the newest.
 - **You commit four times, silently:** the starter in Lab A, then once before each push. Each push is one block with one Copy button.
-- **The log, the meter and the tower check are for this week only.** Next week's starter doesn't have them. If somebody asks, say so.
+- **The log, the meter and the tower check are for this week only.** Next week's starter doesn't have them. The wrap has a line that tells the room, and next week's lab page says it too.
 - **Lab D is the block to circulate in.** Two new classes, and both start with a build that fails on purpose. A student who sees four red errors may think they broke something. Say it out loud once: four errors is what you should see.
 - ⚠️ **Say the checks-copy line at the wrap.** A student who skips it runs last week's checks and sees 5 of 5 before writing anything.
 
