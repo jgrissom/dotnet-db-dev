@@ -46,14 +46,13 @@ You meet the problem in **week 3** — add three records, quit, run it again, th
 >
 > **Every graded artifact in this course is individual**, including the final project. Team git is week 15's in-class lab, on a throwaway repo, where it costs nobody points and nobody's own project gets touched.
 
-## The two worlds
+## The station
 
-The demo and the lab are deliberately **different programs**, so there is nothing to type along with while Jeff is at the front:
+The demo and the lab are the same program. It runs the overnight desk at a small radio station, **KDXR 88.1 FM, "The Owl"**: callers, requests, dedications, and what goes on the air.
 
-- 🧊 **Haldane Station** *(the demo)* — an Antarctic research base whose duty console is the only interface for five hundred kilometres. It tracks supplies, weather, and who is out on the ice and hasn't checked back in. Watched, not typed.
-- 📻 **KDXR "The Owl"** *(the lab)* — the overnight desk at a small radio station: the request queue, the rotation, the caller log, and the dedications. This is the one you build.
+In class, your instructor builds one part of the desk in front of you. Then you build a different part of it in the lab, using what you just saw.
 
-Your semester project is neither — it's yours.
+Your semester project isn't the station. You pick the topic, and it's yours.
 
 ## How to use this repo
 
@@ -100,7 +99,7 @@ Because there's no deployed URL here, **I have to run your code** — which is w
 
 **Submitting:** URLs via Canvas.
 
-- **Weeks 1–3:** one **private** coursework repo, a folder per week, with Jeff added as a collaborator. Same repo, same URL, all semester.
+- **Weeks 1–3:** one **private** coursework repo, a folder per week, with your instructor added as a collaborator. Same repo, same URL, all semester.
 - **Weeks 4–16:** that repo *plus* your **public** semester-project repo — your own topic, your own name on it, something you can show someone afterwards.
 
 ## Toolchain
